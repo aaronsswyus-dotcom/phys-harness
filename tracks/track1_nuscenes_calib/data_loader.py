@@ -39,6 +39,7 @@ class NuScenesRigRecord:
     image_width: int = 1600
     image_height: int = 900
     lidar_points_3d: np.ndarray | None = None  # (N, 3) float64 in LIDAR_TOP frame
+    points_source: str = "frustum_sampled"  # "real_pcd_bin" | "frustum_sampled"
 
 
 def quat_wxyz_to_rotation_matrix(quat_wxyz: Sequence[float]) -> np.ndarray:
@@ -297,7 +298,9 @@ def load_nuscenes_mini(
                     num_points,
                     rng,
                 )
+                points_source = "real_pcd_bin"
                 if pts_3d is None:
+                    points_source = "frustum_sampled"
                     pts_3d = _sample_frustum_lidar_points(
                         t_lidar_to_cam,
                         intrinsic,
@@ -321,6 +324,7 @@ def load_nuscenes_mini(
                         image_width=width,
                         image_height=height,
                         lidar_points_3d=pts_3d,
+                        points_source=points_source,
                     )
                 )
 

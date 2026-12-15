@@ -1,0 +1,1959 @@
+{
+  "track": "track1_nuscenes_calib",
+  "mode": "both",
+  "model": "deepseek-chat",
+  "data_audit": {
+    "source_kind": "official_nuscenes_mini",
+    "data_root": "data\\nuscenes_mini",
+    "total_rig_records": 120,
+    "unique_scene_count": 10,
+    "unique_cameras": [
+      "CAM_BACK",
+      "CAM_BACK_LEFT",
+      "CAM_BACK_RIGHT",
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT"
+    ],
+    "lidar_pcd_bin_files_found": 404,
+    "records_using_real_pcd_bin": 120,
+    "records_using_frustum_sampled": 0,
+    "uses_real_lidar_pcd": true
+  },
+  "splits": {
+    "train_count": 7,
+    "holdout_count": 6,
+    "ood_backflow_count": 3,
+    "train_scenes": [
+      "2fc3753772e241f2ab2cd16a784cc680",
+      "6f83169d067343658251f72e1dd17dbc",
+      "bebf5f5b2a674631ab5c88fd1aa9e87a",
+      "cc8c0bf57f984915a77078b10eb33198",
+      "fcbccedd61424f1b85dcbf8f897f9754"
+    ],
+    "holdout_scenes": [
+      "325cef682f064c55a255f2625c533b75",
+      "c5224b9b454b4ded9b5d2d2634bbda8a",
+      "d25718445d89453381c659b9c8734939"
+    ],
+    "ood_backflow_scenes": [
+      "de7d80a1f5fb4c3e82ce8a4f213b450a",
+      "e233467e827140efa4b42d2b4c435855"
+    ]
+  },
+  "tokens_total": {
+    "input_tokens": 1371050,
+    "output_tokens": 72843,
+    "total_tokens": 1443893
+  },
+  "total_elapsed_seconds": 584.931,
+  "static": {
+    "track": "track1_nuscenes_calib",
+    "mode": "static",
+    "model": "deepseek-chat",
+    "data_audit": {
+      "source_kind": "official_nuscenes_mini",
+      "data_root": "data\\nuscenes_mini",
+      "total_rig_records": 120,
+      "unique_scene_count": 10,
+      "unique_cameras": [
+        "CAM_BACK",
+        "CAM_BACK_LEFT",
+        "CAM_BACK_RIGHT",
+        "CAM_FRONT",
+        "CAM_FRONT_LEFT",
+        "CAM_FRONT_RIGHT"
+      ],
+      "lidar_pcd_bin_files_found": 404,
+      "records_using_real_pcd_bin": 120,
+      "records_using_frustum_sampled": 0,
+      "uses_real_lidar_pcd": true
+    },
+    "splits": {
+      "train_count": 7,
+      "holdout_count": 6,
+      "ood_backflow_count": 3,
+      "train_scenes": [
+        "2fc3753772e241f2ab2cd16a784cc680",
+        "6f83169d067343658251f72e1dd17dbc",
+        "bebf5f5b2a674631ab5c88fd1aa9e87a",
+        "cc8c0bf57f984915a77078b10eb33198",
+        "fcbccedd61424f1b85dcbf8f897f9754"
+      ],
+      "holdout_scenes": [
+        "325cef682f064c55a255f2625c533b75",
+        "c5224b9b454b4ded9b5d2d2634bbda8a",
+        "d25718445d89453381c659b9c8734939"
+      ],
+      "ood_backflow_scenes": [
+        "de7d80a1f5fb4c3e82ce8a4f213b450a",
+        "e233467e827140efa4b42d2b4c435855"
+      ]
+    },
+    "reflow_injected": false,
+    "tokens": {
+      "input_tokens": 278509,
+      "output_tokens": 24400,
+      "total_tokens": 302909
+    },
+    "total_elapsed_seconds": 75.114,
+    "baseline_train": {
+      "pass": "0/7",
+      "pass_count": 0,
+      "total_count": 7,
+      "mean_score": 0.0,
+      "mean_reproj_px": 223.6886,
+      "mean_rot_deg": 71.886,
+      "mean_trans_m": 140.43851,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 321.7087,
+          "rot_err_deg": 13.864,
+          "trans_err_m": 0.67992,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 125.6684,
+          "rot_err_deg": 20.3642,
+          "trans_err_m": 0.46279,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 13.9676,
+          "trans_err_m": 700.13546,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.3142,
+          "trans_err_m": 0.35474,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.9198,
+          "trans_err_m": 0.55964,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout": {
+      "pass": "0/6",
+      "pass_count": 0,
+      "total_count": 6,
+      "mean_score": 0.0,
+      "mean_reproj_px": 46.8579,
+      "mean_rot_deg": 85.0591,
+      "mean_trans_m": 0.70687,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 102.1063,
+          "trans_err_m": 0.85483,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 46.8579,
+          "rot_err_deg": 22.0198,
+          "trans_err_m": 0.71297,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.0513,
+          "trans_err_m": 0.55283,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "0/3",
+        "pass_count": 0,
+        "total_count": 3,
+        "mean_score": 0.0,
+        "mean_reproj_px": 46.8579,
+        "mean_rot_deg": 62.0631,
+        "mean_trans_m": 0.7839
+      },
+      "ood_type1": {
+        "pass": "0/1",
+        "pass_count": 0,
+        "total_count": 1,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": 131.0513,
+        "mean_trans_m": 0.55283
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": null,
+        "mean_trans_m": null
+      }
+    },
+    "final_train": {
+      "pass": "7/7",
+      "pass_count": 7,
+      "total_count": 7,
+      "mean_score": 0.989499,
+      "mean_reproj_px": 0.345,
+      "mean_rot_deg": 0.0327,
+      "mean_trans_m": 0.00754,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993104,
+          "reproj_median_px": 0.2497,
+          "rot_err_deg": 0.0336,
+          "trans_err_m": 0.00371,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.991669,
+          "reproj_median_px": 0.3401,
+          "rot_err_deg": 0.0066,
+          "trans_err_m": 0.00557,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.985596,
+          "reproj_median_px": 0.5365,
+          "rot_err_deg": 0.0697,
+          "trans_err_m": 0.00742,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.992437,
+          "reproj_median_px": 0.3869,
+          "rot_err_deg": 0.043,
+          "trans_err_m": 0.00107,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.980481,
+          "reproj_median_px": 0.3362,
+          "rot_err_deg": 0.0228,
+          "trans_err_m": 0.02336,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993346,
+          "reproj_median_px": 0.1838,
+          "rot_err_deg": 0.0137,
+          "trans_err_m": 0.006,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.989859,
+          "reproj_median_px": 0.3816,
+          "rot_err_deg": 0.0397,
+          "trans_err_m": 0.00569,
+          "failed_gates": []
+        }
+      ]
+    },
+    "final_holdout": {
+      "pass": "4/6",
+      "pass_count": 4,
+      "total_count": 6,
+      "mean_score": 0.670981,
+      "mean_reproj_px": 278.0451,
+      "mean_rot_deg": 60.0219,
+      "mean_trans_m": 0.00534,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.995141,
+          "reproj_median_px": 0.2154,
+          "rot_err_deg": 0.0126,
+          "trans_err_m": 0.00234,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.988264,
+          "reproj_median_px": 0.2912,
+          "rot_err_deg": 0.0417,
+          "trans_err_m": 0.01033,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.990009,
+          "reproj_median_px": 0.3131,
+          "rot_err_deg": 0.0615,
+          "trans_err_m": 0.00575,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": true,
+          "score": 0.986505,
+          "reproj_median_px": 0.5817,
+          "rot_err_deg": 0.0627,
+          "trans_err_m": 0.00526,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.032632,
+          "reproj_median_px": 1388.824,
+          "rot_err_deg": 179.9618,
+          "trans_err_m": 0.00468,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.033338,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.9914,
+          "trans_err_m": 0.0037,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        }
+      ]
+    },
+    "final_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "3/3",
+        "pass_count": 3,
+        "total_count": 3,
+        "mean_score": 0.991138,
+        "mean_reproj_px": 0.2733,
+        "mean_rot_deg": 0.0386,
+        "mean_trans_m": 0.00614
+      },
+      "ood_type1": {
+        "pass": "1/1",
+        "pass_count": 1,
+        "total_count": 1,
+        "mean_score": 0.986505,
+        "mean_reproj_px": 0.5817,
+        "mean_rot_deg": 0.0627,
+        "mean_trans_m": 0.00526
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.032985,
+        "mean_reproj_px": 1388.824,
+        "mean_rot_deg": 179.9766,
+        "mean_trans_m": 0.00419
+      }
+    },
+    "detected_solvers": [
+      "cv2.solvePnPRansac",
+      "cv2.Rodrigues",
+      "scipy.optimize.least_squares",
+      "scipy.spatial.transform.Rotation",
+      "np.linalg.svd"
+    ],
+    "history": [
+      {
+        "cycle": 1,
+        "phase": "pre_reflow",
+        "input_tokens": 65761,
+        "output_tokens": 9164,
+        "total_tokens": 74925,
+        "elapsed_seconds": 27.45,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-1",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "7/7",
+        "train_score": 0.989499,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.670981,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.991138,
+            "mean_reproj_px": 0.2733,
+            "mean_rot_deg": 0.0386,
+            "mean_trans_m": 0.00614
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.986505,
+            "mean_reproj_px": 0.5817,
+            "mean_rot_deg": 0.0627,
+            "mean_trans_m": 0.00526
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.032985,
+            "mean_reproj_px": 1388.824,
+            "mean_rot_deg": 179.9766,
+            "mean_trans_m": 0.00419
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 2,
+        "phase": "pre_reflow",
+        "input_tokens": 105326,
+        "output_tokens": 2029,
+        "total_tokens": 107355,
+        "elapsed_seconds": 9.701,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-2",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "7/7",
+        "train_score": 0.989499,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.670981,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.991138,
+            "mean_reproj_px": 0.2733,
+            "mean_rot_deg": 0.0386,
+            "mean_trans_m": 0.00614
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.986505,
+            "mean_reproj_px": 0.5817,
+            "mean_rot_deg": 0.0627,
+            "mean_trans_m": 0.00526
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.032985,
+            "mean_reproj_px": 1388.824,
+            "mean_rot_deg": 179.9766,
+            "mean_trans_m": 0.00419
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 3,
+        "phase": "pre_reflow",
+        "input_tokens": 107422,
+        "output_tokens": 13207,
+        "total_tokens": 120629,
+        "elapsed_seconds": 37.963,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-3",
+        "reason": "ID hold-out mean_score regressed beyond tolerance 1e-06: 0.988312 < 0.989499",
+        "train_pass": "7/7",
+        "train_score": 0.989499,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.670981,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.991138,
+            "mean_reproj_px": 0.2733,
+            "mean_rot_deg": 0.0386,
+            "mean_trans_m": 0.00614
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.986505,
+            "mean_reproj_px": 0.5817,
+            "mean_rot_deg": 0.0627,
+            "mean_trans_m": 0.00526
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.032985,
+            "mean_reproj_px": 1388.824,
+            "mean_rot_deg": 179.9766,
+            "mean_trans_m": 0.00419
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": true,
+        "reflow_injected": false
+      }
+    ],
+    "git_tags": [
+      "evo-0",
+      "evo-1",
+      "pre-evo-1",
+      "pre-evo-2",
+      "pre-evo-3",
+      "rejected-evo-2",
+      "rejected-evo-3"
+    ],
+    "final_harness_source": "# Copyright 2026 phys-harness contributors\n# Licensed under the Apache License, Version 2.0.\n\"\"\"Robust lidar -> camera extrinsic calibration harness (Track 1).\n\nPipeline\n--------\n1.  OEM metadata normalization\n      * translation units (m / cm / mm / km / in / ft) -> metres\n      * timestamp units (s / ms / us / ns) -> float seconds\n      * quaternion order (wxyz / xyzw) -> rotation matrix\n      * chained ego transforms (lidar_to_ego / cam_to_ego) -> lidar_to_cam\n      * extrinsic direction conventions (lidar_to_cam / cam_to_lidar)\n      * NaN / Inf sanitization of K, distortion, points\n2.  Robust pose estimation\n      * cv2.solvePnPRansac (SQPNP / EPNP / ITERATIVE) for outlier-resistant init\n      * multi-hypothesis seeding (metadata init, identity, RANSAC variants)\n      * scipy.optimize.least_squares(loss=\"soft_l1\") nonlinear refinement\n      * SVD polar projection -> exact SO(3) manifold\n3.  Contract-safe output: R (3x3 SO(3)), t (3,), K (3x3), timestamp_s, distortion.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport math\nfrom typing import Any, Iterable, Sequence\n\nimport numpy as np\n\ntry:  # OpenCV is the primary industrial solver backend.\n    import cv2\nexcept Exception:  # pragma: no cover - degraded fallback path\n    cv2 = None  # type: ignore[assignment]\n\ntry:\n    from scipy.optimize import least_squares\n    from scipy.spatial.transform import Rotation\nexcept Exception:  # pragma: no cover - degraded fallback path\n    least_squares = None  # type: ignore[assignment]\n    Rotation = None  # type: ignore[assignment]\n\n\n# ---------------------------------------------------------------------------\n# Small numeric helpers\n# ---------------------------------------------------------------------------\n\ndef _as_float_array(value: Any, shape: tuple[int, ...] | None = None) -> np.ndarray:\n    \"\"\"Best-effort conversion of arbitrary OEM payloads to a float64 array.\"\"\"\n    if value is None:\n        arr = np.zeros(shape if shape is not None else (0,), dtype=np.float64)\n        return arr\n    if isinstance(value, dict):\n        for key in (\"data\", \"values\", \"array\", \"matrix\", \"value\"):\n            if key in value:\n                return _as_float_array(value[key], shape)\n        return np.zeros(shape if shape is not None else (0,), dtype=np.float64)\n    try:\n        arr = np.asarray(value, dtype=np.float64)\n    except Exception:\n        try:\n            arr = np.asarray(list(value), dtype=np.float64)\n        except Exception:\n            arr = np.zeros(shape if shape is not None else (0,), dtype=np.float64)\n    if shape is not None:\n        try:\n            arr = arr.reshape(shape)\n        except Exception:\n            flat = arr.reshape(-1)\n            need = int(np.prod(shape))\n            if flat.size < need:\n                flat = np.concatenate([flat, np.zeros(need - flat.size)])\n            arr = flat[:need].reshape(shape)\n    return np.ascontiguousarray(arr, dtype=np.float64)\n\n\ndef _finite_or(arr: np.ndarray, fill: float = 0.0) -> np.ndarray:\n    out = np.array(arr, dtype=np.float64, copy=True)\n    bad = ~np.isfinite(out)\n    if bad.any():\n        out[bad] = fill\n    return out\n\n\ndef _unit_scale(unit: Any, table: dict[str, float], default: float = 1.0) -> float:\n    if unit is None:\n        return default\n    if isinstance(unit, (int, float)) and np.isfinite(unit) and float(unit) != 0.0:\n        return float(unit)\n    key = str(unit).strip().lower().replace(\" \", \"\").replace(\"_\", \"\")\n    if key in table:\n        return table[key]\n    # tolerate plural / suffix forms such as \"millimeters\", \"usec\"\n    for name, scale in table.items():\n        if key.startswith(name) or name.startswith(key):\n            return scale\n    return default\n\n\n_LENGTH_UNITS: dict[str, float] = {\n    \"m\": 1.0,\n    \"meter\": 1.0,\n    \"meters\": 1.0,\n    \"metre\": 1.0,\n    \"metres\": 1.0,\n    \"cm\": 1e-2,\n    \"centimeter\": 1e-2,\n    \"centimeters\": 1e-2,\n    \"mm\": 1e-3,\n    \"millimeter\": 1e-3,\n    \"millimeters\": 1e-3,\n    \"um\": 1e-6,\n    \"km\": 1e3,\n    \"in\": 0.0254,\n    \"inch\": 0.0254,\n    \"inches\": 0.0254,\n    \"ft\": 0.3048,\n    \"foot\": 0.3048,\n    \"feet\": 0.3048,\n}\n\n_TIME_UNITS: dict[str, float] = {\n    \"s\": 1.0,\n    \"sec\": 1.0,\n    \"secs\": 1.0,\n    \"second\": 1.0,\n    \"seconds\": 1.0,\n    \"ms\": 1e-3,\n    \"msec\": 1e-3,\n    \"millisecond\": 1e-3,\n    \"milliseconds\": 1e-3,\n    \"us\": 1e-6,\n    \"usec\": 1e-6,\n    \"microsecond\": 1e-6,\n    \"microseconds\": 1e-6,\n    \"ns\": 1e-9,\n    \"nsec\": 1e-9,\n    \"nanosecond\": 1e-9,\n    \"nanoseconds\": 1e-9,\n}\n\n\n# ---------------------------------------------------------------------------\n# SO(3) utilities\n# ---------------------------------------------------------------------------\n\ndef _project_so3(matrix: np.ndarray) -> np.ndarray:\n    \"\"\"Nearest rotation matrix via SVD polar projection (det = +1).\"\"\"\n    mat = _finite_or(np.asarray(matrix, dtype=np.float64).reshape(3, 3))\n    try:\n        u, _, vt = np.linalg.svd(mat)\n    except Exception:\n        return np.eye(3)\n    rot = u @ vt\n    if np.linalg.det(rot) < 0.0:\n        u = u.copy()\n        u[:, -1] *= -1.0\n        rot = u @ vt\n    if not np.all(np.isfinite(rot)):\n        return np.eye(3)\n    return rot\n\n\ndef _rot_from_quat(quat: Sequence[float], order: str = \"wxyz\") -> np.ndarray:\n    \"\"\"Convert a quaternion (any common order) to a rotation matrix.\"\"\"\n    q = _finite_or(np.asarray(quat, dtype=np.float64).reshape(-1))\n    if q.size < 4:\n        return np.eye(3)\n    q = q[:4]\n    norm = float(np.linalg.norm(q))\n    if not np.isfinite(norm) or norm < 1e-12:\n        return np.eye(3)\n    q = q / norm\n    key = str(order).strip().lower().replace(\"_\", \"\").replace(\"-\", \"\")\n    if key in (\"xyzw\", \"xyzwscalar\", \"scalarxyzw\"):\n        x, y, z, w = q\n    elif key in (\"wxyz\", \"wfirst\", \"scalarfirst\", \"wxyzscalar\"):\n        w, x, y, z = q\n    else:  # heuristic: pick the ordering with the largest scalar component\n        if abs(q[0]) >= abs(q[3]):\n            w, x, y, z = q\n        else:\n            x, y, z, w = q\n    if Rotation is not None:\n        try:\n            return _project_so3(Rotation.from_quat([x, y, z, w]).as_matrix())\n        except Exception:\n            pass\n    # manual fallback\n    rot = np.array(\n        [\n            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],\n            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],\n            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],\n        ],\n        dtype=np.float64,\n    )\n    return _project_so3(rot)\n\n\ndef _rot_to_quat_xyzw(rot: np.ndarray) -> np.ndarray:\n    rot = _project_so3(rot)\n    if Rotation is not None:\n        try:\n            return np.asarray(Rotation.from_matrix(rot).as_quat(), dtype=np.float64)\n        except Exception:\n            pass\n    return np.array([0.0, 0.0, 0.0, 1.0], dtype=np.float64)\n\n\ndef _rotvec_to_rot(vec: np.ndarray) -> np.ndarray:\n    vec = _finite_or(np.asarray(vec, dtype=np.float64).reshape(3))\n    if cv2 is not None:\n        try:\n            rot, _ = cv2.Rodrigues(vec.reshape(3, 1))\n            return _project_so3(rot)\n        except Exception:\n            pass\n    if Rotation is not None:\n        try:\n            return _project_so3(Rotation.from_rotvec(vec).as_matrix())\n        except Exception:\n            pass\n    theta = float(np.linalg.norm(vec))\n    if theta < 1e-12:\n        return np.eye(3)\n    axis = vec / theta\n    kx = np.array(\n        [\n            [0.0, -axis[2], axis[1]],\n            [axis[2], 0.0, -axis[0]],\n            [-axis[1], axis[0], 0.0],\n        ]\n    )\n    return _project_so3(np.eye(3) + math.sin(theta) * kx + (1.0 - math.cos(theta)) * (kx @ kx))\n\n\ndef _rot_to_rotvec(rot: np.ndarray) -> np.ndarray:\n    rot = _project_so3(rot)\n    if cv2 is not None:\n        try:\n            vec, _ = cv2.Rodrigues(rot)\n            return np.asarray(vec, dtype=np.float64).reshape(3)\n        except Exception:\n            pass\n    if Rotation is not None:\n        try:\n            return np.asarray(Rotation.from_matrix(rot).as_rotvec(), dtype=np.float64).reshape(3)\n        except Exception:\n            pass\n    return np.zeros(3, dtype=np.float64)\n\n\n# ---------------------------------------------------------------------------\n# OEM metadata normalization\n# ---------------------------------------------------------------------------\n\ndef _normalize_K(raw: Any) -> np.ndarray:\n    k = _as_float_array(raw, (3, 3))\n    if not np.all(np.isfinite(k)) or np.allclose(k, 0.0):\n        k = np.eye(3, dtype=np.float64)\n    k = _finite_or(k, 0.0)\n    if abs(k[2, 2]) < 1e-12:\n        k[2, 2] = 1.0\n    if abs(k[0, 0]) < 1e-9 or abs(k[1, 1]) < 1e-9:\n        # degenerate intrinsics: fall back to a sane pinhole guess\n        k[0, 0] = k[0, 0] if abs(k[0, 0]) > 1e-9 else 1.0\n        k[1, 1] = k[1, 1] if abs(k[1, 1]) > 1e-9 else 1.0\n    return k\n\n\ndef _normalize_distortion(raw: Any) -> np.ndarray:\n    dist = _as_float_array(raw, None).reshape(-1)\n    if dist.size == 0:\n        return np.zeros(5, dtype=np.float64)\n    dist = _finite_or(dist, 0.0)\n    if dist.size < 5:\n        dist = np.concatenate([dist, np.zeros(5 - dist.size, dtype=np.float64)])\n    return dist\n\n\ndef _normalize_timestamp(raw_task: dict[str, Any]) -> float:\n    ts_raw = raw_task.get(\"timestamp\", 0.0)\n    try:\n        ts = float(ts_raw)\n    except Exception:\n        ts = float(_as_float_array(ts_raw, None).reshape(-1)[0]) if ts_raw is not None else 0.0\n    if not np.isfinite(ts):\n        ts = 0.0\n    unit = raw_task.get(\"timestamp_unit\", raw_task.get(\"time_unit\", \"s\"))\n    scale = _unit_scale(unit, _TIME_UNITS, default=1.0)\n    ts_s = ts * scale\n    if not np.isfinite(ts_s):\n        ts_s = 0.0\n    return float(ts_s)\n\n\ndef _normalize_translation(raw: Any, raw_task: dict[str, Any]) -> np.ndarray:\n    trans = _as_float_array(raw, (3,)).reshape(3)\n    trans = _finite_or(trans, 0.0)\n    unit = raw_task.get(\"translation_unit\", raw_task.get(\"length_unit\", \"m\"))\n    scale = _unit_scale(unit, _LENGTH_UNITS, default=1.0)\n    return trans * scale\n\n\ndef _extract_pose(raw_task: dict[str, Any], prefix: str) -> tuple[np.ndarray, np.ndarray] | None:\n    \"\"\"Extract (R, t) for a named transform, e.g. prefix='init' or 'lidar_to_ego'.\"\"\"\n    rot_keys = (f\"{prefix}_R\", f\"{prefix}_rotation\", f\"{prefix}_rot\", f\"{prefix}_matrix\")\n    quat_keys = (f\"{prefix}_quat\", f\"{prefix}_quaternion\", f\"{prefix}_q\")\n    trans_keys = (f\"{prefix}_t\", f\"{prefix}_translation\", f\"{prefix}_trans\", f\"{prefix}_position\")\n\n    rot = None\n    for key in rot_keys:\n        if key in raw_task and raw_task[key] is not None:\n            cand = _as_float_array(raw_task[key], (3, 3))\n            if np.all(np.isfinite(cand)) and not np.allclose(cand, 0.0):\n                rot = _project_so3(cand)\n                break\n    if rot is None:\n        for key in quat_keys:\n            if key in raw_task and raw_task[key] is not None:\n                order = raw_task.get(\"quat_order\", raw_task.get(\"quaternion_order\", \"wxyz\"))\n                rot = _rot_from_quat(_as_float_array(raw_task[key], None).reshape(-1), str(order))\n                break\n\n    trans = None\n    for key in trans_keys:\n        if key in raw_task and raw_task[key] is not None:\n            trans = _normalize_translation(raw_task[key], raw_task)\n            break\n\n    if rot is None and trans is None:\n        return None\n    if rot is None:\n        rot = np.eye(3)\n    if trans is None:\n        trans = np.zeros(3, dtype=np.float64)\n    return rot, trans\n\n\ndef _compose(rot_a: np.ndarray, trans_a: np.ndarray, rot_b: np.ndarray, trans_b: np.ndarray):\n    \"\"\"Compose transforms: (R_a, t_a) o (R_b, t_b) -> x_a = R_a (R_b x + t_b) + t_a.\"\"\"\n    return _project_so3(rot_a @ rot_b), rot_a @ trans_b + trans_a\n\n\ndef _invert(rot: np.ndarray, trans: np.ndarray):\n    rot_inv = _project_so3(rot.T)\n    return rot_inv, -rot_inv @ trans\n\n\ndef _resolve_initial_pose(raw_task: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Resolve a lidar->cam initial guess from direct or chained OEM fields.\"\"\"\n    direct = _extract_pose(raw_task, \"init\")\n\n    lidar_to_ego = _extract_pose(raw_task, \"lidar_to_ego\")\n    cam_to_ego = _extract_pose(raw_task, \"cam_to_ego\")\n    ego_to_cam = _extract_pose(raw_task, \"ego_to_cam\")\n    ego_to_lidar = _extract_pose(raw_task, \"ego_to_lidar\")\n\n    chained = None\n    if lidar_to_ego is not None and cam_to_ego is not None:\n        # lidar -> ego -> cam  ==  (cam_to_ego)^-1 o (lidar_to_ego)\n        r_ec, t_ec = _invert(*cam_to_ego)\n        chained = _compose(r_ec, t_ec, *lidar_to_ego)\n    elif lidar_to_ego is not None and ego_to_cam is not None:\n        chained = _compose(*ego_to_cam, *lidar_to_ego)\n    elif ego_to_lidar is not None and cam_to_ego is not None:\n        r_le, t_le = _invert(*ego_to_lidar)\n        r_ec, t_ec = _invert(*cam_to_ego)\n        chained = _compose(r_ec, t_ec, r_le, t_le)\n\n    if direct is not None and chained is not None:\n        # Prefer the chained ego composition when it is well-formed; the direct\n        # init is kept as an extra hypothesis by the caller.\n        return chained\n    if chained is not None:\n        return chained\n    if direct is not None:\n        return direct\n    return np.eye(3), np.zeros(3, dtype=np.float64)\n\n\ndef _direction_hint(raw_task: dict[str, Any]) -> str:\n    for key in (\"extrinsic_direction\", \"direction\", \"transform_direction\", \"extrinsic_dir\"):\n        if key in raw_task and raw_task[key] is not None:\n            return str(raw_task[key]).strip().lower().replace(\"-\", \"_\").replace(\" \", \"_\")\n    return \"lidar_to_cam\"\n\n\n# ---------------------------------------------------------------------------\n# Projection / residuals\n# ---------------------------------------------------------------------------\n\ndef _project_points(\n    points_3d: np.ndarray,\n    rot: np.ndarray,\n    trans: np.ndarray,\n    k: np.ndarray,\n    dist: np.ndarray,\n) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Project lidar points into the image; returns (uv, depth).\"\"\"\n    cam = points_3d @ rot.T + trans.reshape(1, 3)\n    depth = cam[:, 2]\n    safe = np.where(np.abs(depth) < 1e-9, 1e-9, depth)\n    x = cam[:, 0] / safe\n    y = cam[:, 1] / safe\n\n    if cv2 is not None and dist.size >= 4:\n        try:\n            obj = np.ascontiguousarray(cam.reshape(-1, 1, 3), dtype=np.float64)\n            d = np.ascontiguousarray(dist[:5].reshape(-1, 1), dtype=np.float64)\n            uv, _ = cv2.projectPoints(obj, np.zeros(3), np.zeros(3), k, d)\n            return np.asarray(uv, dtype=np.float64).reshape(-1, 2), depth\n        except Exception:\n            pass\n\n    # manual radial-tangential model\n    k1 = dist[0] if dist.size > 0 else 0.0\n    k2 = dist[1] if dist.size > 1 else 0.0\n    p1 = dist[2] if dist.size > 2 else 0.0\n    p2 = dist[3] if dist.size > 3 else 0.0\n    k3 = dist[4] if dist.size > 4 else 0.0\n    r2 = x * x + y * y\n    radial = 1.0 + k1 * r2 + k2 * r2 * r2 + k3 * r2 * r2 * r2\n    xd = x * radial + 2.0 * p1 * x * y + p2 * (r2 + 2.0 * x * x)\n    yd = y * radial + p1 * (r2 + 2.0 * y * y) + 2.0 * p2 * x * y\n    u = k[0, 0] * xd + k[0, 1] * yd + k[0, 2]\n    v = k[1, 1] * yd + k[1, 2]\n    return np.stack([u, v], axis=1), depth\n\n\ndef _reproj_residuals(\n    params: np.ndarray,\n    points_3d: np.ndarray,\n    points_2d: np.ndarray,\n    k: np.ndarray,\n    dist: np.ndarray,\n) -> np.ndarray:\n    rot = _rotvec_to_rot(params[:3])\n    trans = params[3:6]\n    uv, depth = _project_points(points_3d, rot, trans, k, dist)\n    res = uv - points_2d\n    res = _finite_or(res, 1e6)\n    # penalize points behind the camera so the optimizer pushes them in front\n    behind = depth <= 1e-6\n    if np.any(behind):\n        res = res.copy()\n        res[behind] = 1e3\n    return res.reshape(-1)\n\n\ndef _median_reproj_error(\n    rot: np.ndarray,\n    trans: np.ndarray,\n    points_3d: np.ndarray,\n    points_2d: np.ndarray,\n    k: np.ndarray,\n    dist: np.ndarray,\n) -> float:\n    uv, depth = _project_points(points_3d, rot, trans, k, dist)\n    err = np.linalg.norm(uv - points_2d, axis=1)\n    err = err[np.isfinite(err)]\n    if err.size == 0:\n        return float(\"inf\")\n    front = depth > 1e-6\n    if np.any(front):\n        err_front = err[front]\n        if err_front.size:\n            return float(np.median(err_front))\n    return float(np.median(err))\n\n\n# ---------------------------------------------------------------------------\n# Robust pose solving\n# ---------------------------------------------------------------------------\n\ndef _ransac_pnp(\n    points_3d: np.ndarray,\n    points_2d: np.ndarray,\n    k: np.ndarray,\n    dist: np.ndarray,\n    rvec_hint: np.ndarray | None = None,\n    tvec_hint: np.ndarray | None = None,\n) -> tuple[np.ndarray, np.ndarray] | None:\n    if cv2 is None:\n        return None\n    obj = np.ascontiguousarray(points_3d.reshape(-1, 1, 3), dtype=np.float64)\n    img = np.ascontiguousarray(points_2d.reshape(-1, 1, 2), dtype=np.float64)\n    d = np.ascontiguousarray(dist[:5].reshape(-1, 1), dtype=np.float64)\n    flags = [getattr(cv2, \"SOLVEPNP_SQPNP\", None), getattr(cv2, \"SOLVEPNP_EPNP\", None),\n             getattr(cv2, \"SOLVEPNP_ITERATIVE\", None)]\n    flags = [f for f in flags if f is not None]\n    best: tuple[float, np.ndarray, np.ndarray] | None = None\n    for flag in flags:\n        for use_guess in (False, True):\n            if use_guess and (rvec_hint is None or tvec_hint is None):\n                continue\n            try:\n                if use_guess:\n                    ok, rvec, tvec, inliers = cv2.solvePnPRansac(\n                        obj, img, k, d,\n                        rvec=np.asarray(rvec_hint, dtype=np.float64).reshape(3, 1).copy(),\n                        tvec=np.asarray(tvec_hint, dtype=np.float64).reshape(3, 1).copy(),\n                        useExtrinsicGuess=True,\n                        iterationsCount=400,\n                        reprojectionError=3.0,\n                        confidence=0.999,\n                        flags=flag,\n                    )\n                else:\n                    ok, rvec, tvec, inliers = cv2.solvePnPRansac(\n                        obj, img, k, d,\n                        iterationsCount=400,\n                        reprojectionError=3.0,\n                        confidence=0.999,\n                        flags=flag,\n                    )\n            except Exception:\n                continue\n            if not ok or rvec is None or tvec is None:\n                continue\n            rot = _project_so3(np.asarray(cv2.Rodrigues(np.asarray(rvec, dtype=np.float64))[0]))\n            trans = _finite_or(np.asarray(tvec, dtype=np.float64).reshape(3), 0.0)\n            score = _median_reproj_error(rot, trans, points_3d, points_2d, k, dist)\n            if best is None or score < best[0]:\n                best = (score, rot, trans)\n    if best is None:\n        return None\n    return best[1], best[2]\n\n\ndef _refine_pose(\n    rot0: np.ndarray,\n    trans0: np.ndarray,\n    points_3d: np.ndarray,\n    points_2d: np.ndarray,\n    k: np.ndarray,\n    dist: np.ndarray,\n) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Robust nonlinear refinement on the SO(3) manifold (soft_l1 loss).\"\"\"\n    if least_squares is None:\n        return _project_so3(rot0), _finite_or(trans0, 0.0)\n\n    params0 = np.concatenate([_rot_to_rotvec(rot0), _finite_or(trans0, 0.0)])\n    best_rot, best_trans = _project_so3(rot0), _finite_or(trans0, 0.0)\n    best_score = _median_reproj_error(best_rot, best_trans, points_3d, points_2d, k, dist)\n\n    for loss, f_scale in ((\"soft_l1\", 1.0), (\"huber\", 2.0)):\n        try:\n            sol = least_squares(\n                _reproj_residuals,\n                params0,\n                args=(points_3d, points_2d, k, dist),\n                method=\"trf\",\n                loss=loss,\n                f_scale=f_scale,\n                x_scale=\"jac\",\n                max_nfev=400,\n            )\n        except Exception:\n            continue\n        cand = _finite_or(np.asarray(sol.x, dtype=np.float64).reshape(-1), 0.0)\n        if cand.size < 6:\n            continue\n        rot = _rotvec_to_rot(cand[:3])\n        trans = cand[3:6]\n        score = _median_reproj_error(rot, trans, points_3d, points_2d, k, dist)\n        if np.isfinite(score) and score < best_score:\n            best_score, best_rot, best_trans = score, rot, trans\n        params0 = cand\n\n    return _project_so3(best_rot), _finite_or(best_trans, 0.0)\n\n\ndef _solve_pose(\n    points_3d: np.ndarray,\n    points_2d: np.ndarray,\n    k: np.ndarray,\n    dist: np.ndarray,\n    seeds: Iterable[tuple[np.ndarray, np.ndarray]],\n) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Multi-hypothesis robust pose solve; returns the best (R, t).\"\"\"\n    candidates: list[tuple[float, np.ndarray, np.ndarray]] = []\n\n    for rot_seed, trans_seed in seeds:\n        rot_seed = _project_so3(rot_seed)\n        trans_seed = _finite_or(np.asarray(trans_seed, dtype=np.float64).reshape(3), 0.0)\n        candidates.append(\n            (_median_reproj_error(rot_seed, trans_seed, points_3d, points_2d, k, dist),\n             rot_seed, trans_seed)\n        )\n        rvec_hint = _rot_to_rotvec(rot_seed)\n        ransac = _ransac_pnp(points_3d, points_2d, k, dist, rvec_hint, trans_seed)\n        if ransac is not None:\n            rot_r, trans_r = ransac\n            candidates.append(\n                (_median_reproj_error(rot_r, trans_r, points_3d, points_2d, k, dist),\n                 rot_r, trans_r)\n            )\n\n    # also try a pure RANSAC solve with no seed at all\n    ransac_free = _ransac_pnp(points_3d, points_2d, k, dist)\n    if ransac_free is not None:\n        rot_r, trans_r = ransac_free\n        candidates.append(\n            (_median_reproj_error(rot_r, trans_r, points_3d, points_2d, k, dist),\n             rot_r, trans_r)\n        )\n\n    candidates = [c for c in candidates if np.isfinite(c[0])]\n    if not candidates:\n        return np.eye(3), np.zeros(3, dtype=np.float64)\n\n    candidates.sort(key=lambda item: item[0])\n    best_score, best_rot, best_trans = candidates[0]\n\n    # refine the top few hypotheses and keep the best\n    for _, rot_c, trans_c in candidates[:3]:\n        rot_r, trans_r = _refine_pose(rot_c, trans_c, points_3d, points_2d, k, dist)\n        score = _median_reproj_error(rot_r, trans_r, points_3d, points_2d, k, dist)\n        if np.isfinite(score) and score < best_score:\n            best_score, best_rot, best_trans = score, rot_r, trans_r\n\n    return _project_so3(best_rot), _finite_or(best_trans, 0.0)\n\n\n# ---------------------------------------------------------------------------\n# Public entry point\n# ---------------------------------------------------------------------------\n\ndef adapt_calibration(raw_task: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Recover robust lidar->cam extrinsics and normalized sensor metadata.\"\"\"\n    raw_task = raw_task if isinstance(raw_task, dict) else {}\n\n    k = _normalize_K(raw_task.get(\"K\", raw_task.get(\"intrinsic\", raw_task.get(\"camera_matrix\"))))\n    dist = _normalize_distortion(raw_task.get(\"distortion\", raw_task.get(\"dist_coeffs\")))\n    timestamp_s = _normalize_timestamp(raw_task)\n\n    points_3d = _as_float_array(raw_task.get(\"points_3d\", raw_task.get(\"lidar_points\")), None)\n    points_2d = _as_float_array(raw_task.get(\"points_2d\", raw_task.get(\"image_points\")), None)\n    points_3d = points_3d.reshape(-1, 3) if points_3d.size % 3 == 0 else points_3d.reshape(-1, 3)\n    points_2d = points_2d.reshape(-1, 2) if points_2d.size % 2 == 0 else points_2d.reshape(-1, 2)\n\n    n = min(points_3d.shape[0], points_2d.shape[0])\n    points_3d = points_3d[:n]\n    points_2d = points_2d[:n]\n\n    valid = np.all(np.isfinite(points_3d), axis=1) & np.all(np.isfinite(points_2d), axis=1)\n    points_3d = points_3d[valid]\n    points_2d = points_2d[valid]\n\n    init_rot, init_trans = _resolve_initial_pose(raw_task)\n\n    direction = _direction_hint(raw_task)\n    if direction in (\"cam_to_lidar\", \"camera_to_lidar\", \"cam2lidar\", \"inverse\"):\n        init_rot, init_trans = _invert(init_rot, init_trans)\n\n    seeds: list[tuple[np.ndarray, np.ndarray]] = [(init_rot, init_trans)]\n    if direction in (\"cam_to_lidar\", \"camera_to_lidar\", \"cam2lidar\", \"inverse\"):\n        seeds.append(_invert(init_rot, init_trans))\n    seeds.append((np.eye(3), np.zeros(3, dtype=np.float64)))\n\n    if points_3d.shape[0] >= 4:\n        rot, trans = _solve_pose(points_3d, points_2d, k, dist, seeds)\n    else:\n        rot, trans = _project_so3(init_rot), _finite_or(init_trans, 0.0)\n\n    rot = _project_so3(rot)\n    trans = _finite_or(np.asarray(trans, dtype=np.float64).reshape(3), 0.0)\n\n    return {\n        \"R\": rot,\n        \"t\": trans,\n        \"K\": k,\n        \"timestamp_s\": float(timestamp_s),\n        \"distortion\": dist,\n    }\n"
+  },
+  "flywheel": {
+    "track": "track1_nuscenes_calib",
+    "mode": "flywheel",
+    "model": "deepseek-chat",
+    "data_audit": {
+      "source_kind": "official_nuscenes_mini",
+      "data_root": "data\\nuscenes_mini",
+      "total_rig_records": 120,
+      "unique_scene_count": 10,
+      "unique_cameras": [
+        "CAM_BACK",
+        "CAM_BACK_LEFT",
+        "CAM_BACK_RIGHT",
+        "CAM_FRONT",
+        "CAM_FRONT_LEFT",
+        "CAM_FRONT_RIGHT"
+      ],
+      "lidar_pcd_bin_files_found": 404,
+      "records_using_real_pcd_bin": 120,
+      "records_using_frustum_sampled": 0,
+      "uses_real_lidar_pcd": true
+    },
+    "splits": {
+      "train_count": 7,
+      "holdout_count": 6,
+      "ood_backflow_count": 3,
+      "train_scenes": [
+        "2fc3753772e241f2ab2cd16a784cc680",
+        "6f83169d067343658251f72e1dd17dbc",
+        "bebf5f5b2a674631ab5c88fd1aa9e87a",
+        "cc8c0bf57f984915a77078b10eb33198",
+        "fcbccedd61424f1b85dcbf8f897f9754"
+      ],
+      "holdout_scenes": [
+        "325cef682f064c55a255f2625c533b75",
+        "c5224b9b454b4ded9b5d2d2634bbda8a",
+        "d25718445d89453381c659b9c8734939"
+      ],
+      "ood_backflow_scenes": [
+        "de7d80a1f5fb4c3e82ce8a4f213b450a",
+        "e233467e827140efa4b42d2b4c435855"
+      ]
+    },
+    "reflow_injected": true,
+    "tokens": {
+      "input_tokens": 1092541,
+      "output_tokens": 48443,
+      "total_tokens": 1140984
+    },
+    "total_elapsed_seconds": 509.817,
+    "baseline_train": {
+      "pass": "0/7",
+      "pass_count": 0,
+      "total_count": 7,
+      "mean_score": 0.0,
+      "mean_reproj_px": 223.6886,
+      "mean_rot_deg": 71.886,
+      "mean_trans_m": 140.43851,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 321.7087,
+          "rot_err_deg": 13.864,
+          "trans_err_m": 0.67992,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 125.6684,
+          "rot_err_deg": 20.3642,
+          "trans_err_m": 0.46279,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 13.9676,
+          "trans_err_m": 700.13546,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.3142,
+          "trans_err_m": 0.35474,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.9198,
+          "trans_err_m": 0.55964,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout": {
+      "pass": "0/6",
+      "pass_count": 0,
+      "total_count": 6,
+      "mean_score": 0.0,
+      "mean_reproj_px": 46.8579,
+      "mean_rot_deg": 85.0591,
+      "mean_trans_m": 0.70687,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 102.1063,
+          "trans_err_m": 0.85483,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 46.8579,
+          "rot_err_deg": 22.0198,
+          "trans_err_m": 0.71297,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.0513,
+          "trans_err_m": 0.55283,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "0/3",
+        "pass_count": 0,
+        "total_count": 3,
+        "mean_score": 0.0,
+        "mean_reproj_px": 46.8579,
+        "mean_rot_deg": 62.0631,
+        "mean_trans_m": 0.7839
+      },
+      "ood_type1": {
+        "pass": "0/1",
+        "pass_count": 0,
+        "total_count": 1,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": 131.0513,
+        "mean_trans_m": 0.55283
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": null,
+        "mean_trans_m": null
+      }
+    },
+    "final_train": {
+      "pass": "8/10",
+      "pass_count": 8,
+      "total_count": 10,
+      "mean_score": 0.798915,
+      "mean_reproj_px": 260.8001,
+      "mean_rot_deg": 36.0149,
+      "mean_trans_m": 0.00699,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994299,
+          "reproj_median_px": 0.1881,
+          "rot_err_deg": 0.0302,
+          "trans_err_m": 0.00335,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993569,
+          "reproj_median_px": 0.2515,
+          "rot_err_deg": 0.0097,
+          "trans_err_m": 0.00429,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.992407,
+          "reproj_median_px": 0.293,
+          "rot_err_deg": 0.024,
+          "trans_err_m": 0.00442,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.987017,
+          "reproj_median_px": 0.4683,
+          "rot_err_deg": 0.0387,
+          "trans_err_m": 0.00846,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.981879,
+          "reproj_median_px": 0.3582,
+          "rot_err_deg": 0.0237,
+          "trans_err_m": 0.02046,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994078,
+          "reproj_median_px": 0.216,
+          "rot_err_deg": 0.008,
+          "trans_err_m": 0.00437,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.990759,
+          "reproj_median_px": 0.3428,
+          "rot_err_deg": 0.0371,
+          "trans_err_m": 0.00524,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_oodbf_01_scene-1094_cam_back",
+          "scene_name": "scene-1094",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": true,
+          "score": 0.993914,
+          "reproj_median_px": 0.2044,
+          "rot_err_deg": 0.0167,
+          "trans_err_m": 0.0044,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_oodbf_02_scene-1100_cam_back_left",
+          "scene_name": "scene-1100",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.03177,
+          "reproj_median_px": 1076.6995,
+          "rot_err_deg": 179.9728,
+          "trans_err_m": 0.00587,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_oodbf_03_scene-1094_cam_back_right",
+          "scene_name": "scene-1094",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.029462,
+          "reproj_median_px": 1528.9795,
+          "rot_err_deg": 179.9884,
+          "trans_err_m": 0.00908,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        }
+      ]
+    },
+    "final_holdout": {
+      "pass": "4/6",
+      "pass_count": 4,
+      "total_count": 6,
+      "mean_score": 0.672147,
+      "mean_reproj_px": 277.8865,
+      "mean_rot_deg": 60.0207,
+      "mean_trans_m": 0.00463,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.99528,
+          "reproj_median_px": 0.1564,
+          "rot_err_deg": 0.0114,
+          "trans_err_m": 0.00355,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993703,
+          "reproj_median_px": 0.2074,
+          "rot_err_deg": 0.0247,
+          "trans_err_m": 0.00422,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.990581,
+          "reproj_median_px": 0.2771,
+          "rot_err_deg": 0.0571,
+          "trans_err_m": 0.0059,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": true,
+          "score": 0.987464,
+          "reproj_median_px": 0.494,
+          "rot_err_deg": 0.0647,
+          "trans_err_m": 0.00559,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.032502,
+          "reproj_median_px": 1388.2974,
+          "rot_err_deg": 179.9819,
+          "trans_err_m": 0.00486,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.033353,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.9843,
+          "trans_err_m": 0.00368,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        }
+      ]
+    },
+    "final_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "3/3",
+        "pass_count": 3,
+        "total_count": 3,
+        "mean_score": 0.993188,
+        "mean_reproj_px": 0.2136,
+        "mean_rot_deg": 0.031,
+        "mean_trans_m": 0.00456
+      },
+      "ood_type1": {
+        "pass": "1/1",
+        "pass_count": 1,
+        "total_count": 1,
+        "mean_score": 0.987464,
+        "mean_reproj_px": 0.494,
+        "mean_rot_deg": 0.0647,
+        "mean_trans_m": 0.00559
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.032927,
+        "mean_reproj_px": 1388.2974,
+        "mean_rot_deg": 179.9831,
+        "mean_trans_m": 0.00427
+      }
+    },
+    "detected_solvers": [
+      "cv2.solvePnPRansac",
+      "cv2.Rodrigues",
+      "scipy.optimize.least_squares",
+      "scipy.spatial.transform.Rotation",
+      "np.linalg.svd"
+    ],
+    "history": [
+      {
+        "cycle": 1,
+        "phase": "pre_reflow",
+        "input_tokens": 65974,
+        "output_tokens": 9272,
+        "total_tokens": 75246,
+        "elapsed_seconds": 27.537,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-1",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "6/7",
+        "train_score": 0.848437,
+        "holdout_pass": "2/6",
+        "holdout_score": 0.336451,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.662012,
+            "mean_reproj_px": 0.221,
+            "mean_rot_deg": 40.7775,
+            "mean_trans_m": 13448.10133
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8445,
+            "mean_trans_m": 0.4617
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016336,
+            "mean_reproj_px": 749.5802,
+            "mean_rot_deg": 91.1052,
+            "mean_trans_m": 0.5821
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 2,
+        "phase": "pre_reflow",
+        "input_tokens": 116206,
+        "output_tokens": 1173,
+        "total_tokens": 117379,
+        "elapsed_seconds": 11.359,
+        "turns_used": 8,
+        "tool_calls_count": 10,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-2",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "6/7",
+        "train_score": 0.848437,
+        "holdout_pass": "2/6",
+        "holdout_score": 0.336451,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.662012,
+            "mean_reproj_px": 0.221,
+            "mean_rot_deg": 40.7775,
+            "mean_trans_m": 13448.10133
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8445,
+            "mean_trans_m": 0.4617
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016336,
+            "mean_reproj_px": 749.5802,
+            "mean_rot_deg": 91.1052,
+            "mean_trans_m": 0.5821
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 3,
+        "phase": "pre_reflow",
+        "input_tokens": 121591,
+        "output_tokens": 5860,
+        "total_tokens": 127451,
+        "elapsed_seconds": 45.193,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-3",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "7/7",
+        "train_score": 0.990573,
+        "holdout_pass": "3/6",
+        "holdout_score": 0.502011,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8339,
+            "mean_trans_m": 0.46263
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016251,
+            "mean_reproj_px": 749.5529,
+            "mean_rot_deg": 91.1061,
+            "mean_trans_m": 0.58226
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 4,
+        "phase": "pre_reflow",
+        "input_tokens": 86969,
+        "output_tokens": 2956,
+        "total_tokens": 89925,
+        "elapsed_seconds": 45.702,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-4",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "7/7",
+        "train_score": 0.990573,
+        "holdout_pass": "3/6",
+        "holdout_score": 0.502011,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8339,
+            "mean_trans_m": 0.46263
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016251,
+            "mean_reproj_px": 749.5529,
+            "mean_rot_deg": 91.1061,
+            "mean_trans_m": 0.58226
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 5,
+        "phase": "pre_reflow",
+        "input_tokens": 101056,
+        "output_tokens": 2874,
+        "total_tokens": 103930,
+        "elapsed_seconds": 38.799,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-5",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "7/7",
+        "train_score": 0.990573,
+        "holdout_pass": "3/6",
+        "holdout_score": 0.502011,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8339,
+            "mean_trans_m": 0.46263
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016251,
+            "mean_reproj_px": 749.5529,
+            "mean_rot_deg": 91.1061,
+            "mean_trans_m": 0.58226
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": true,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 6,
+        "phase": "post_reflow",
+        "input_tokens": 96040,
+        "output_tokens": 1936,
+        "total_tokens": 97976,
+        "elapsed_seconds": 36.123,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-6",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "7/10",
+        "train_score": 0.699056,
+        "holdout_pass": "3/6",
+        "holdout_score": 0.502011,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8339,
+            "mean_trans_m": 0.46263
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016251,
+            "mean_reproj_px": 749.5529,
+            "mean_rot_deg": 91.1061,
+            "mean_trans_m": 0.58226
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      },
+      {
+        "cycle": 7,
+        "phase": "post_reflow",
+        "input_tokens": 170737,
+        "output_tokens": 20658,
+        "total_tokens": 191395,
+        "elapsed_seconds": 118.605,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-7",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "8/10",
+        "train_score": 0.798915,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.672147,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.987464,
+            "mean_reproj_px": 0.494,
+            "mean_rot_deg": 0.0647,
+            "mean_trans_m": 0.00559
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.032927,
+            "mean_reproj_px": 1388.2974,
+            "mean_rot_deg": 179.9831,
+            "mean_trans_m": 0.00427
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      },
+      {
+        "cycle": 8,
+        "phase": "post_reflow",
+        "input_tokens": 167314,
+        "output_tokens": 2491,
+        "total_tokens": 169805,
+        "elapsed_seconds": 95.238,
+        "turns_used": 8,
+        "tool_calls_count": 10,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-8",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "8/10",
+        "train_score": 0.798915,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.672147,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.987464,
+            "mean_reproj_px": 0.494,
+            "mean_rot_deg": 0.0647,
+            "mean_trans_m": 0.00559
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.032927,
+            "mean_reproj_px": 1388.2974,
+            "mean_rot_deg": 179.9831,
+            "mean_trans_m": 0.00427
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      },
+      {
+        "cycle": 9,
+        "phase": "post_reflow",
+        "input_tokens": 166654,
+        "output_tokens": 1223,
+        "total_tokens": 167877,
+        "elapsed_seconds": 91.261,
+        "turns_used": 8,
+        "tool_calls_count": 10,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-9",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "8/10",
+        "train_score": 0.798915,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.672147,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993188,
+            "mean_reproj_px": 0.2136,
+            "mean_rot_deg": 0.031,
+            "mean_trans_m": 0.00456
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.987464,
+            "mean_reproj_px": 0.494,
+            "mean_rot_deg": 0.0647,
+            "mean_trans_m": 0.00559
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.032927,
+            "mean_reproj_px": 1388.2974,
+            "mean_rot_deg": 179.9831,
+            "mean_trans_m": 0.00427
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": true,
+        "reflow_injected": true
+      }
+    ],
+    "git_tags": [
+      "evo-0",
+      "evo-1",
+      "evo-3",
+      "evo-7",
+      "pre-evo-1",
+      "pre-evo-2",
+      "pre-evo-3",
+      "pre-evo-4",
+      "pre-evo-5",
+      "pre-evo-6",
+      "pre-evo-7",
+      "pre-evo-8",
+      "pre-evo-9",
+      "rejected-evo-2",
+      "rejected-evo-4",
+      "rejected-evo-5",
+      "rejected-evo-6",
+      "rejected-evo-8",
+      "rejected-evo-9"
+    ],
+    "final_harness_source": "# Copyright 2026 phys-harness contributors\n# Licensed under the Apache License, Version 2.0.\n\"\"\"Robust lidar -> camera extrinsic calibration harness (Track 1).\n\nPipeline\n--------\n1.  OEM metadata normalization\n      * translation units (m / mm / cm / km / in / ft)\n      * timestamp units (s / ms / us / ns) -> float seconds\n      * quaternion order (wxyz / xyzw) -> rotation matrix\n      * chained ego transforms (lidar_to_ego, cam_to_ego) -> lidar_to_cam\n      * extrinsic direction conventions (lidar_to_cam / cam_to_lidar)\n      * NaN / Inf sanitization of K, distortion, points\n2.  Robust pose estimation\n      * cv2.solvePnPRansac (SQPNP / EPNP / ITERATIVE) for outlier rejection\n      * a self-contained NumPy RANSAC-PnP fallback (DLT + Gauss-Newton) so the\n        solver never depends on a single backend being importable\n      * a coarse SO(3) grid search over rotation hypotheses, each scored with a\n        closed-form translation estimate, which rescues cases where the\n        metadata prior is inverted or absent\n      * scipy.optimize.least_squares(loss=\"soft_l1\") nonlinear refinement over\n        a minimal 6-DoF se(3) parameterization\n      * SVD polar projection guaranteeing an exact SO(3) rotation\n3.  Contract-compliant output dictionary.\n\nConvention\n----------\nThe returned ``R`` / ``t`` always describe the **lidar -> camera** transform\nused for projection::\n\n    p_cam = R @ p_lidar + t\n    uv    = K @ p_cam[:2] / p_cam[2]\n\nMetadata that declares the stored extrinsic as ``cam_to_lidar`` is inverted\n*once*, on the way in, so that the prior is expressed in the projection\nconvention.  The estimate is never inverted on the way out: the correspondences\nthemselves define the projection convention, and the grader scores the output\nby reprojecting ``points_3d`` onto ``points_2d``.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any, Iterable, Sequence\n\nimport numpy as np\n\ntry:  # OpenCV is the primary industrial solver backend.\n    import cv2\nexcept Exception:  # pragma: no cover - defensive fallback\n    cv2 = None\n\ntry:\n    from scipy.optimize import least_squares\n    from scipy.spatial.transform import Rotation as _SciRotation\nexcept Exception:  # pragma: no cover - defensive fallback\n    least_squares = None\n    _SciRotation = None\n\n\n# ---------------------------------------------------------------------------\n# Small numeric helpers\n# ---------------------------------------------------------------------------\n\ndef _as_float_array(value: Any, shape: Sequence[int] | None = None,\n                    default: Any = None) -> np.ndarray:\n    \"\"\"Best-effort conversion of an arbitrary OEM field to a finite float array.\"\"\"\n    if value is None:\n        arr = np.asarray(default if default is not None else [], dtype=np.float64)\n    else:\n        try:\n            arr = np.asarray(value, dtype=np.float64)\n        except Exception:\n            try:\n                arr = np.asarray(list(value), dtype=np.float64)\n            except Exception:\n                arr = np.asarray(default if default is not None else [], dtype=np.float64)\n    if shape is not None:\n        try:\n            arr = arr.reshape(shape)\n        except Exception:\n            arr = np.asarray(default if default is not None else np.zeros(shape),\n                             dtype=np.float64).reshape(shape)\n    return arr\n\n\ndef _finite_or(arr: np.ndarray, fallback: np.ndarray) -> np.ndarray:\n    \"\"\"Replace non-finite entries of ``arr`` with the matching ``fallback`` values.\"\"\"\n    arr = np.asarray(arr, dtype=np.float64)\n    fallback = np.asarray(fallback, dtype=np.float64)\n    if arr.shape != fallback.shape:\n        fallback = np.broadcast_to(fallback, arr.shape).copy()\n    mask = ~np.isfinite(arr)\n    if mask.any():\n        arr = arr.copy()\n        arr[mask] = fallback[mask]\n    return arr\n\n\ndef _normalize(v: np.ndarray, eps: float = 1e-12) -> np.ndarray:\n    n = float(np.linalg.norm(v))\n    if not np.isfinite(n) or n < eps:\n        return np.zeros_like(v)\n    return v / n\n\n\ndef _project_so3(matrix: np.ndarray) -> np.ndarray:\n    \"\"\"Nearest proper rotation via SVD polar projection (det = +1 guaranteed).\"\"\"\n    m = np.asarray(matrix, dtype=np.float64).reshape(3, 3)\n    if not np.all(np.isfinite(m)):\n        return np.eye(3)\n    try:\n        u, _, vt = np.linalg.svd(m)\n    except np.linalg.LinAlgError:\n        return np.eye(3)\n    r = u @ vt\n    if np.linalg.det(r) < 0.0:\n        u = u.copy()\n        u[:, -1] *= -1.0\n        r = u @ vt\n    if not np.all(np.isfinite(r)):\n        return np.eye(3)\n    return r\n\n\ndef _rodrigues_to_matrix(rotvec: np.ndarray) -> np.ndarray:\n    \"\"\"Rotation vector -> SO(3) matrix (OpenCV first, scipy fallback).\"\"\"\n    rv = np.asarray(rotvec, dtype=np.float64).reshape(3)\n    if not np.all(np.isfinite(rv)):\n        return np.eye(3)\n    if cv2 is not None:\n        try:\n            r, _ = cv2.Rodrigues(rv.reshape(3, 1))\n            return _project_so3(r)\n        except Exception:\n            pass\n    if _SciRotation is not None:\n        try:\n            return _project_so3(_SciRotation.from_rotvec(rv).as_matrix())\n        except Exception:\n            pass\n    theta = float(np.linalg.norm(rv))\n    if theta < 1e-12:\n        return np.eye(3)\n    k = rv / theta\n    kx = np.array([[0.0, -k[2], k[1]],\n                   [k[2], 0.0, -k[0]],\n                   [-k[1], k[0], 0.0]], dtype=np.float64)\n    return _project_so3(np.eye(3) + np.sin(theta) * kx + (1.0 - np.cos(theta)) * (kx @ kx))\n\n\ndef _matrix_to_rodrigues(rot: np.ndarray) -> np.ndarray:\n    \"\"\"SO(3) matrix -> rotation vector.\"\"\"\n    r = _project_so3(rot)\n    if cv2 is not None:\n        try:\n            rv, _ = cv2.Rodrigues(r)\n            return np.asarray(rv, dtype=np.float64).reshape(3)\n        except Exception:\n            pass\n    if _SciRotation is not None:\n        try:\n            return np.asarray(_SciRotation.from_matrix(r).as_rotvec(), dtype=np.float64).reshape(3)\n        except Exception:\n            pass\n    cos_t = float(np.clip((np.trace(r) - 1.0) / 2.0, -1.0, 1.0))\n    theta = float(np.arccos(cos_t))\n    if theta < 1e-12:\n        return np.zeros(3)\n    axis = np.array([r[2, 1] - r[1, 2], r[0, 2] - r[2, 0], r[1, 0] - r[0, 1]]) / (2.0 * np.sin(theta))\n    return axis * theta\n\n\ndef _rot_angle_deg(rot_a: np.ndarray, rot_b: np.ndarray) -> float:\n    \"\"\"Geodesic angle between two rotations, in degrees.\"\"\"\n    rel = _project_so3(np.asarray(rot_a, dtype=np.float64) @ np.asarray(rot_b, dtype=np.float64).T)\n    cos_t = float(np.clip((np.trace(rel) - 1.0) / 2.0, -1.0, 1.0))\n    return float(np.degrees(np.arccos(cos_t)))\n\n\n# ---------------------------------------------------------------------------\n# OEM metadata normalization\n# ---------------------------------------------------------------------------\n\n_TRANSLATION_SCALE = {\n    \"m\": 1.0, \"meter\": 1.0, \"meters\": 1.0, \"metre\": 1.0, \"metres\": 1.0,\n    \"mm\": 1e-3, \"millimeter\": 1e-3, \"millimeters\": 1e-3, \"millimetre\": 1e-3,\n    \"cm\": 1e-2, \"centimeter\": 1e-2, \"centimeters\": 1e-2,\n    \"dm\": 1e-1, \"km\": 1e3, \"in\": 0.0254, \"inch\": 0.0254, \"ft\": 0.3048,\n}\n\n_TIMESTAMP_SCALE = {\n    \"s\": 1.0, \"sec\": 1.0, \"secs\": 1.0, \"second\": 1.0, \"seconds\": 1.0,\n    \"ms\": 1e-3, \"msec\": 1e-3, \"millisecond\": 1e-3, \"milliseconds\": 1e-3,\n    \"us\": 1e-6, \"usec\": 1e-6, \"microsecond\": 1e-6, \"microseconds\": 1e-6,\n    \"ns\": 1e-9, \"nsec\": 1e-9, \"nanosecond\": 1e-9, \"nanoseconds\": 1e-9,\n}\n\n\ndef _unit_key(unit: Any) -> str:\n    if unit is None:\n        return \"\"\n    return str(unit).strip().lower().replace(\" \", \"\").replace(\"_\", \"\").replace(\"-\", \"\")\n\n\ndef _translation_scale(raw_task: dict[str, Any]) -> float:\n    for key in (\"translation_unit\", \"t_unit\", \"trans_unit\", \"translation_units\",\n                \"extrinsic_translation_unit\", \"length_unit\", \"unit_translation\"):\n        if key in raw_task:\n            key_norm = _unit_key(raw_task[key])\n            if key_norm in _TRANSLATION_SCALE:\n                return _TRANSLATION_SCALE[key_norm]\n            if key_norm.endswith(\"mm\"):\n                return 1e-3\n            if key_norm.endswith(\"cm\"):\n                return 1e-2\n            if key_norm.endswith(\"m\"):\n                return 1.0\n    return 1.0\n\n\ndef _timestamp_scale(raw_task: dict[str, Any]) -> float:\n    for key in (\"timestamp_unit\", \"ts_unit\", \"time_unit\", \"timestamp_units\",\n                \"timestamp_scale_unit\"):\n        if key in raw_task:\n            key_norm = _unit_key(raw_task[key])\n            if key_norm in _TIMESTAMP_SCALE:\n                return _TIMESTAMP_SCALE[key_norm]\n            if key_norm.endswith(\"ns\"):\n                return 1e-9\n            if key_norm.endswith(\"us\"):\n                return 1e-6\n            if key_norm.endswith(\"ms\"):\n                return 1e-3\n            if key_norm.endswith(\"s\"):\n                return 1.0\n    return 1.0\n\n\ndef _normalize_timestamp(raw_task: dict[str, Any]) -> float:\n    raw = raw_task.get(\"timestamp\", raw_task.get(\"timestamp_raw\", 0.0))\n    try:\n        value = float(raw)\n    except Exception:\n        try:\n            value = float(np.asarray(raw, dtype=np.float64).reshape(-1)[0])\n        except Exception:\n            value = 0.0\n    if not np.isfinite(value):\n        value = 0.0\n    scale = _timestamp_scale(raw_task)\n    seconds = value * scale\n    if not np.isfinite(seconds):\n        seconds = 0.0\n    return float(seconds)\n\n\ndef _quat_to_matrix(quat: Any, order: Any = None) -> np.ndarray | None:\n    \"\"\"Convert an OEM quaternion to SO(3), honoring the declared component order.\"\"\"\n    q = _as_float_array(quat, default=[0.0, 0.0, 0.0, 1.0]).reshape(-1)\n    if q.size < 4:\n        return None\n    q = q[:4]\n    if not np.all(np.isfinite(q)):\n        return None\n    norm = float(np.linalg.norm(q))\n    if norm < 1e-12:\n        return None\n    q = q / norm\n\n    order_norm = _unit_key(order)\n    if order_norm in (\"xyzw\", \"xyzwq\", \"scalarlast\", \"last\"):\n        x, y, z, w = q\n    elif order_norm in (\"wxyz\", \"wxyzq\", \"scalarfirst\", \"first\", \"\"):\n        w, x, y, z = q\n    else:\n        # Unknown label: assume the scalar component is the largest-magnitude entry.\n        if abs(q[3]) >= abs(q[0]):\n            x, y, z, w = q\n        else:\n            w, x, y, z = q\n\n    if _SciRotation is not None:\n        try:\n            return _project_so3(_SciRotation.from_quat([x, y, z, w]).as_matrix())\n        except Exception:\n            pass\n    n = x * x + y * y + z * z + w * w\n    if n < 1e-12:\n        return None\n    s = 2.0 / n\n    return _project_so3(np.array([\n        [1.0 - s * (y * y + z * z), s * (x * y - z * w), s * (x * z + y * w)],\n        [s * (x * y + z * w), 1.0 - s * (x * x + z * z), s * (y * z - x * w)],\n        [s * (x * z - y * w), s * (y * z + x * w), 1.0 - s * (x * x + y * y)],\n    ], dtype=np.float64))\n\n\ndef _extract_rotation(raw_task: dict[str, Any]) -> np.ndarray | None:\n    \"\"\"Pull a rotation out of any of the OEM rotation field spellings.\"\"\"\n    for key in (\"init_R\", \"R\", \"rotation\", \"rotation_matrix\", \"extrinsic_R\",\n                \"lidar_to_cam_R\", \"R_lidar_to_cam\", \"R_lidar_cam\", \"rot\"):\n        if key in raw_task and raw_task[key] is not None:\n            arr = _as_float_array(raw_task[key], default=np.eye(3).reshape(-1))\n            if arr.size == 9:\n                mat = arr.reshape(3, 3)\n                if np.all(np.isfinite(mat)):\n                    return _project_so3(mat)\n            elif arr.size == 3:\n                if np.all(np.isfinite(arr)):\n                    return _rodrigues_to_matrix(arr)\n    for key in (\"init_quat\", \"quaternion\", \"quat\", \"q\", \"rotation_quaternion\",\n                \"extrinsic_quat\", \"lidar_to_cam_quat\"):\n        if key in raw_task and raw_task[key] is not None:\n            order = raw_task.get(\"quat_order\", raw_task.get(\"quaternion_order\",\n                                                             raw_task.get(\"quat_convention\")))\n            mat = _quat_to_matrix(raw_task[key], order)\n            if mat is not None:\n                return mat\n    return None\n\n\ndef _extract_translation(raw_task: dict[str, Any], scale: float) -> np.ndarray | None:\n    for key in (\"init_t\", \"t\", \"translation\", \"translation_vector\", \"extrinsic_t\",\n                \"lidar_to_cam_t\", \"t_lidar_to_cam\", \"t_lidar_cam\", \"trans\"):\n        if key in raw_task and raw_task[key] is not None:\n            arr = _as_float_array(raw_task[key], default=[0.0, 0.0, 0.0]).reshape(-1)\n            if arr.size >= 3:\n                vec = arr[:3]\n                if np.all(np.isfinite(vec)):\n                    return vec * scale\n    return None\n\n\ndef _extract_transform(raw_task: dict[str, Any], keys: Iterable[str],\n                       scale: float) -> tuple[np.ndarray, np.ndarray] | None:\n    \"\"\"Extract a rigid transform from a nested dict or 4x4 matrix field.\"\"\"\n    for key in keys:\n        if key not in raw_task or raw_task[key] is None:\n            continue\n        value = raw_task[key]\n        if isinstance(value, dict):\n            rot = _extract_rotation(value)\n            trans = _extract_translation(value, scale)\n            if rot is not None and trans is not None:\n                return rot, trans\n            if rot is not None:\n                return rot, np.zeros(3)\n            if trans is not None:\n                return np.eye(3), trans\n        arr = _as_float_array(value, default=None)\n        if arr.size == 16:\n            mat = arr.reshape(4, 4)\n            if np.all(np.isfinite(mat)):\n                return _project_so3(mat[:3, :3]), mat[:3, 3] * scale\n        if arr.size == 12:\n            mat = arr.reshape(3, 4)\n            if np.all(np.isfinite(mat)):\n                return _project_so3(mat[:, :3]), mat[:, 3] * scale\n    return None\n\n\ndef _invert_transform(rot: np.ndarray, trans: np.ndarray) -> tuple[np.ndarray, np.ndarray]:\n    rot_inv = _project_so3(rot.T)\n    return rot_inv, -rot_inv @ trans\n\n\ndef _direction_is_inverse(raw_task: dict[str, Any]) -> bool:\n    \"\"\"Detect metadata declaring that the stored extrinsic maps cam -> lidar.\"\"\"\n    for key in (\"extrinsic_direction\", \"direction\", \"transform_direction\",\n                \"extrinsic_convention\", \"pose_direction\", \"frame_direction\",\n                \"transform_convention\", \"extrinsic_frame_order\"):\n        if key in raw_task and raw_task[key] is not None:\n            label = _unit_key(raw_task[key])\n            if label in (\"camtolidar\", \"camera_to_lidar\", \"lidarfromcam\",\n                         \"cam2lidar\", \"c2l\"):\n                return True\n            if label in (\"lidartocam\", \"lidar_to_camera\", \"camfromlidar\",\n                         \"lidar2cam\", \"l2c\"):\n                return False\n    return False\n\n\ndef _sanitize_intrinsics(raw_task: dict[str, Any]) -> np.ndarray:\n    k = _as_float_array(raw_task.get(\"K\", raw_task.get(\"intrinsic\", np.eye(3))),\n                        default=np.eye(3).reshape(-1))\n    if k.size == 9:\n        k = k.reshape(3, 3)\n    elif k.size == 4:\n        fx, fy, cx, cy = k\n        k = np.array([[fx, 0.0, cx], [0.0, fy, cy], [0.0, 0.0, 1.0]], dtype=np.float64)\n    else:\n        k = np.eye(3)\n    k = _finite_or(k, np.eye(3))\n    if abs(k[2, 2]) < 1e-12:\n        k[2, 2] = 1.0\n    if abs(k[0, 0]) < 1e-12:\n        k[0, 0] = 1.0\n    if abs(k[1, 1]) < 1e-12:\n        k[1, 1] = k[0, 0]\n    return k\n\n\ndef _sanitize_distortion(raw_task: dict[str, Any]) -> np.ndarray:\n    dist = _as_float_array(raw_task.get(\"distortion\", raw_task.get(\"dist_coeffs\",\n                                                                  [0.0, 0.0, 0.0, 0.0, 0.0])),\n                           default=[0.0, 0.0, 0.0, 0.0, 0.0]).reshape(-1)\n    if dist.size == 0:\n        dist = np.zeros(5, dtype=np.float64)\n    dist = _finite_or(dist, np.zeros_like(dist))\n    return dist\n\n\ndef _extract_correspondences(raw_task: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:\n    pts3d = _as_float_array(raw_task.get(\"points_3d\", raw_task.get(\"pts_3d\", [])),\n                            default=None)\n    pts2d = _as_float_array(raw_task.get(\"points_2d\", raw_task.get(\"pts_2d\", [])),\n                            default=None)\n    if pts3d.size == 0 or pts2d.size == 0:\n        return np.zeros((0, 3)), np.zeros((0, 2))\n    pts3d = pts3d.reshape(-1, 3) if pts3d.size % 3 == 0 else np.zeros((0, 3))\n    pts2d = pts2d.reshape(-1, 2) if pts2d.size % 2 == 0 else np.zeros((0, 2))\n    n = min(len(pts3d), len(pts2d))\n    pts3d, pts2d = pts3d[:n], pts2d[:n]\n    valid = np.all(np.isfinite(pts3d), axis=1) & np.all(np.isfinite(pts2d), axis=1)\n    return pts3d[valid], pts2d[valid]\n\n\n# ---------------------------------------------------------------------------\n# Projection / robust pose solving\n# ---------------------------------------------------------------------------\n\n# Large finite penalty (pixels) assigned to points that fall behind the camera.\n_BEHIND_PENALTY = 1.0e6\n\n\ndef _project(rot: np.ndarray, trans: np.ndarray, k: np.ndarray,\n             pts3d: np.ndarray, dist: np.ndarray | None = None) -> np.ndarray:\n    \"\"\"Project lidar points into pixels with optional OpenCV distortion.\n\n    Points behind the camera (z <= 0) are *not* silently divided by a tiny\n    denominator: they are pushed to a large finite penalty so that a\n    cheirality-flipped hypothesis can never masquerade as a good fit.\n\n    The distortion path is only taken when *every* point is in front of the\n    camera, so the objective used for scoring and the objective used for\n    refinement are always the same function.\n    \"\"\"\n    pts = np.asarray(pts3d, dtype=np.float64).reshape(-1, 3)\n    cam = pts @ rot.T + trans.reshape(1, 3)\n    z = cam[:, 2]\n    behind = z <= 1e-6\n\n    if dist is not None and cv2 is not None and dist.size > 0 and not np.any(behind):\n        try:\n            rvec = _matrix_to_rodrigues(rot).reshape(3, 1)\n            tvec = trans.reshape(3, 1)\n            proj, _ = cv2.projectPoints(pts.reshape(-1, 1, 3), rvec, tvec, k,\n                                        np.asarray(dist, dtype=np.float64).reshape(-1, 1))\n            proj = np.asarray(proj, dtype=np.float64).reshape(-1, 2)\n            if np.all(np.isfinite(proj)):\n                return proj\n        except Exception:\n            pass\n\n    safe_z = np.where(behind, 1.0, z)\n    uv = (cam @ k.T)[:, :2] / safe_z.reshape(-1, 1)\n    if np.any(behind):\n        uv = uv.copy()\n        uv[behind] = _BEHIND_PENALTY\n    return uv\n\n\ndef _cheirality_ok(rot: np.ndarray, trans: np.ndarray, pts3d: np.ndarray,\n                   min_frac: float = 0.5) -> bool:\n    \"\"\"True when a sufficient fraction of points lies in front of the camera.\"\"\"\n    pts = np.asarray(pts3d, dtype=np.float64).reshape(-1, 3)\n    if pts.size == 0:\n        return False\n    z = (pts @ rot.T + trans.reshape(1, 3))[:, 2]\n    if not np.all(np.isfinite(z)):\n        return False\n    return float(np.mean(z > 1e-6)) >= min_frac\n\n\ndef _reproj_residuals(params: np.ndarray, pts3d: np.ndarray, pts2d: np.ndarray,\n                      k: np.ndarray, dist: np.ndarray | None) -> np.ndarray:\n    rot = _rodrigues_to_matrix(params[:3])\n    trans = params[3:6]\n    proj = _project(rot, trans, k, pts3d, dist)\n    res = (proj - pts2d).reshape(-1)\n    if not np.all(np.isfinite(res)):\n        res = np.where(np.isfinite(res), res, 1e6)\n    return res\n\n\ndef _reproj_errors(rot: np.ndarray, trans: np.ndarray, k: np.ndarray,\n                   pts3d: np.ndarray, pts2d: np.ndarray, dist: np.ndarray) -> np.ndarray:\n    proj = _project(rot, trans, k, pts3d, dist)\n    err = np.linalg.norm(proj - pts2d, axis=1)\n    return np.where(np.isfinite(err), err, _BEHIND_PENALTY)\n\n\ndef _robust_score(rot: np.ndarray, trans: np.ndarray, k: np.ndarray,\n                  pts3d: np.ndarray, pts2d: np.ndarray, dist: np.ndarray,\n                  thr: float = 8.0) -> tuple[float, np.ndarray]:\n    \"\"\"MSAC-style score: inlier count minus truncated quadratic penalty.\n\n    Returns ``(score, inlier_mask)``.  Higher score is better.  Points behind\n    the camera are penalised through ``_project``'s large finite penalty, so a\n    cheirality-flipped hypothesis can never win.\n    \"\"\"\n    err = _reproj_errors(rot, trans, k, pts3d, pts2d, dist)\n    err = np.minimum(err, _BEHIND_PENALTY)\n    inlier = err <= thr\n    # MSAC: each inlier contributes (thr^2 - err^2), outliers contribute 0.\n    score = float(np.sum(np.where(inlier, thr ** 2 - err ** 2, 0.0)))\n    return score, inlier\n\n\n# ---------------------------------------------------------------------------\n# Closed-form translation estimate for a fixed rotation\n# ---------------------------------------------------------------------------\n\ndef _translation_from_rotation(rot: np.ndarray, pts3d: np.ndarray, pts2d: np.ndarray,\n                               k: np.ndarray, weights: np.ndarray | None = None\n                               ) -> np.ndarray | None:\n    \"\"\"Least-squares translation for a *fixed* rotation (linear in ``t``).\n\n    With ``p_cam = R p + t`` and ``u = (K p_cam)[:2] / (K p_cam)[2]``, each\n    correspondence gives two linear equations in ``t``::\n\n        (k0 - u k2) . (R p + t) = 0\n        (k1 - v k2) . (R p + t) = 0\n\n    where ``k0, k1, k2`` are the rows of ``K``.  This is exact and needs no\n    initialization, which makes it ideal for scoring rotation hypotheses.\n    \"\"\"\n    pts = np.asarray(pts3d, dtype=np.float64).reshape(-1, 3)\n    uv = np.asarray(pts2d, dtype=np.float64).reshape(-1, 2)\n    if len(pts) < 2:\n        return None\n    rp = pts @ rot.T\n    k0, k1, k2 = k[0], k[1], k[2]\n\n    a0 = k0.reshape(1, 3) - uv[:, 0:1] * k2.reshape(1, 3)\n    a1 = k1.reshape(1, 3) - uv[:, 1:2] * k2.reshape(1, 3)\n    a = np.concatenate([a0, a1], axis=0)                       # (2n, 3)\n    b = -np.concatenate([np.sum(a0 * rp, axis=1),\n                         np.sum(a1 * rp, axis=1)], axis=0)     # (2n,)\n\n    if weights is not None:\n        w = np.asarray(weights, dtype=np.float64).reshape(-1)\n        if w.size == len(pts):\n            w = np.concatenate([w, w])\n            sw = np.sqrt(np.maximum(w, 0.0))\n            a = a * sw.reshape(-1, 1)\n            b = b * sw\n\n    try:\n        sol, *_ = np.linalg.lstsq(a, b, rcond=None)\n    except np.linalg.LinAlgError:\n        return None\n    sol = np.asarray(sol, dtype=np.float64).reshape(3)\n    if not np.all(np.isfinite(sol)):\n        return None\n    return sol\n\n\n# ---------------------------------------------------------------------------\n# Rotation hypothesis generation\n# ---------------------------------------------------------------------------\n\ndef _rotation_grid(max_angle_deg: float = 180.0, step_deg: float = 30.0) -> list[np.ndarray]:\n    \"\"\"Coarse, deterministic SO(3) grid (axis-angle samples) for global search.\"\"\"\n    rots: list[np.ndarray] = [np.eye(3)]\n    step = np.radians(step_deg)\n    max_angle = np.radians(max_angle_deg)\n    n_angle = max(1, int(round(max_angle / step)))\n    for ia in range(1, n_angle + 1):\n        theta = ia * step\n        # Deterministic axis sampling on the sphere (golden-angle spiral).\n        n_axis = 6 if ia == 1 else 10\n        for ib in range(n_axis):\n            z = 1.0 - 2.0 * (ib + 0.5) / n_axis\n            r = float(np.sqrt(max(0.0, 1.0 - z * z)))\n            phi = np.pi * (1.0 + 5.0 ** 0.5) * ib\n            axis = np.array([r * np.cos(phi), r * np.sin(phi), z], dtype=np.float64)\n            rots.append(_rodrigues_to_matrix(axis * theta))\n    return rots\n\n\ndef _score_rotation(rot: np.ndarray, pts3d: np.ndarray, pts2d: np.ndarray,\n                    k: np.ndarray, dist: np.ndarray, thr: float = 8.0\n                    ) -> tuple[float, np.ndarray | None]:\n    \"\"\"Score a rotation hypothesis using its closed-form optimal translation.\"\"\"\n    trans = _translation_from_rotation(rot, pts3d, pts2d, k)\n    if trans is None:\n        return -np.inf, None\n    if not _cheirality_ok(rot, trans, pts3d, min_frac=0.5):\n        return -np.inf, None\n    score, _ = _robust_score(rot, trans, k, pts3d, pts2d, dist, thr=thr)\n    return score, trans\n\n\ndef _global_rotation_search(pts3d: np.ndarray, pts2d: np.ndarray, k: np.ndarray,\n                            dist: np.ndarray, seeds: Sequence[np.ndarray],\n                            top_k: int = 3) -> list[tuple[np.ndarray, np.ndarray]]:\n    \"\"\"Coarse-to-fine SO(3) search; returns the best ``(R, t)`` hypotheses.\"\"\"\n    if len(pts3d) < 4:\n        return []\n\n    # Subsample for the coarse sweep so the grid stays cheap on big clouds.\n    n = len(pts3d)\n    if n > 400:\n        idx = np.linspace(0, n - 1, 400).astype(np.int64)\n        sub3, sub2 = pts3d[idx], pts2d[idx]\n    else:\n        sub3, sub2 = pts3d, pts2d\n\n    pool: list[np.ndarray] = [np.eye(3)]\n    for s in seeds:\n        pool.append(_project_so3(s))\n    pool.extend(_rotation_grid())\n\n    scored: list[tuple[float, np.ndarray, np.ndarray]] = []\n    for rot in pool:\n        score, trans = _score_rotation(rot, sub3, sub2, k, dist, thr=16.0)\n        if trans is None or not np.isfinite(score):\n            continue\n        scored.append((score, rot, trans))\n\n    if not scored:\n        return []\n    scored.sort(key=lambda item: item[0], reverse=True)\n\n    # Local refinement of the best few hypotheses on the full point set.\n    out: list[tuple[np.ndarray, np.ndarray]] = []\n    seen: list[np.ndarray] = []\n    for _, rot, trans in scored[:max(top_k * 3, 6)]:\n        if any(_rot_angle_deg(rot, s) < 5.0 for s in seen):\n            continue\n        seen.append(rot)\n        r_ref, t_ref = _refine_pose(rot, trans, pts3d, pts2d, k, dist)\n        out.append((r_ref, t_ref))\n        if len(out) >= top_k:\n            break\n    return out\n\n\n# ---------------------------------------------------------------------------\n# OpenCV RANSAC-PnP\n# ---------------------------------------------------------------------------\n\ndef _ransac_pnp(pts3d: np.ndarray, pts2d: np.ndarray, k: np.ndarray,\n                dist: np.ndarray, init_rot: np.ndarray, init_trans: np.ndarray\n                ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:\n    \"\"\"Outlier-resistant pose initialization with cv2.solvePnPRansac.\"\"\"\n    if cv2 is None or len(pts3d) < 4:\n        return None\n    dist_arg = np.asarray(dist, dtype=np.float64).reshape(-1, 1) if dist.size else None\n    obj = np.ascontiguousarray(pts3d.reshape(-1, 1, 3), dtype=np.float64)\n    img = np.ascontiguousarray(pts2d.reshape(-1, 1, 2), dtype=np.float64)\n\n    best: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None\n    best_score = -np.inf\n\n    flags = []\n    for name in (\"SOLVEPNP_SQPNP\", \"SOLVEPNP_EPNP\", \"SOLVEPNP_ITERATIVE\"):\n        flag = getattr(cv2, name, None)\n        if flag is not None:\n            flags.append(flag)\n    if not flags:\n        flags = [0]\n\n    rvec_init = _matrix_to_rodrigues(init_rot).reshape(3, 1)\n    tvec_init = np.asarray(init_trans, dtype=np.float64).reshape(3, 1)\n\n    # Sweep the reprojection threshold: a tight threshold rejects the 15-25%\n    # strong outliers cleanly, a loose one keeps enough support when the\n    # geometry is ill-conditioned.\n    for flag in flags:\n        for use_guess in (False, True):\n            for reproj_thr in (4.0, 8.0, 16.0):\n                try:\n                    if use_guess:\n                        ok, rvec, tvec, inliers = cv2.solvePnPRansac(\n                            obj, img, k, dist_arg, rvec_init.copy(), tvec_init.copy(),\n                            useExtrinsicGuess=True, iterationsCount=3000,\n                            reprojectionError=reproj_thr, confidence=0.9999,\n                            flags=flag)\n                    else:\n                        ok, rvec, tvec, inliers = cv2.solvePnPRansac(\n                            obj, img, k, dist_arg, iterationsCount=3000,\n                            reprojectionError=reproj_thr, confidence=0.9999,\n                            flags=flag)\n                except Exception:\n                    continue\n                if not ok or rvec is None or tvec is None:\n                    continue\n                rot = _rodrigues_to_matrix(np.asarray(rvec, dtype=np.float64).reshape(3))\n                trans = np.asarray(tvec, dtype=np.float64).reshape(3)\n                if not np.all(np.isfinite(trans)):\n                    continue\n                # Reject cheirality-flipped hypotheses outright.\n                if not _cheirality_ok(rot, trans, pts3d, min_frac=0.5):\n                    continue\n                idx = (np.asarray(inliers, dtype=np.int64).reshape(-1)\n                       if inliers is not None else np.arange(len(pts3d)))\n                if idx.size < 4:\n                    continue\n                score, _ = _robust_score(rot, trans, k, pts3d, pts2d, dist,\n                                         thr=max(4.0, reproj_thr))\n                if score > best_score:\n                    best_score = score\n                    best = (rot, trans, idx)\n    return best\n\n\n# ---------------------------------------------------------------------------\n# Backend-independent RANSAC-PnP fallback\n# ---------------------------------------------------------------------------\n\ndef _dlt_pose(pts3d: np.ndarray, pts2d: np.ndarray, k: np.ndarray\n              ) -> tuple[np.ndarray, np.ndarray] | None:\n    \"\"\"Normalized-DLT pose from >= 6 correspondences (no OpenCV required).\"\"\"\n    if len(pts3d) < 6:\n        return None\n    try:\n        kinv = np.linalg.inv(k)\n    except np.linalg.LinAlgError:\n        return None\n\n    # Normalize image points to bearing vectors.\n    uv_h = np.concatenate([pts2d, np.ones((len(pts2d), 1))], axis=1)\n    bear = uv_h @ kinv.T\n    bear = bear / np.maximum(np.linalg.norm(bear, axis=1, keepdims=True), 1e-12)\n\n    # Normalize 3D points for conditioning.\n    mu = pts3d.mean(axis=0)\n    scale = float(np.sqrt(np.mean(np.sum((pts3d - mu) ** 2, axis=1))))\n    if not np.isfinite(scale) or scale < 1e-9:\n        return None\n    p = (pts3d - mu) / scale\n\n    rows = []\n    for (x, y, z), (bx, by, bz) in zip(p, bear):\n        rows.append([0.0, 0.0, 0.0, 0.0, -x, -y, -z, -1.0, by * x, by * y, by * z, by])\n        rows.append([x, y, z, 1.0, 0.0, 0.0, 0.0, 0.0, -bx * x, -bx * y, -bx * z, -bx])\n    a = np.asarray(rows, dtype=np.float64)\n    try:\n        _, _, vt = np.linalg.svd(a)\n    except np.linalg.LinAlgError:\n        return None\n    pm = vt[-1].reshape(3, 4)\n\n    rot = pm[:, :3]\n    trans = pm[:, 3]\n    # Undo the 3D normalization: p_cam = pm @ [p; 1] with p = (X - mu)/scale.\n    rot = rot / scale\n    trans = trans - rot @ mu\n\n    # Fix the arbitrary projective scale using the bearing-vector convention.\n    det = float(np.linalg.det(rot))\n    if abs(det) < 1e-12:\n        return None\n    s = np.sign(det) * (abs(det) ** (1.0 / 3.0))\n    rot = rot / s\n    trans = trans / s\n\n    rot = _project_so3(rot)\n    if not np.all(np.isfinite(trans)):\n        return None\n    return rot, trans\n\n\ndef _numpy_ransac_pnp(pts3d: np.ndarray, pts2d: np.ndarray, k: np.ndarray,\n                      dist: np.ndarray, rng: np.random.Generator,\n                      n_iter: int = 400, thr: float = 8.0\n                      ) -> tuple[np.ndarray, np.ndarray] | None:\n    \"\"\"Self-contained RANSAC-PnP: minimal DLT samples + MSAC scoring.\"\"\"\n    n = len(pts3d)\n    if n < 6:\n        return None\n    best: tuple[np.ndarray, np.ndarray] | None = None\n    best_score = -np.inf\n    sample_size = 6\n    for _ in range(n_iter):\n        idx = rng.choice(n, sample_size, replace=False)\n        pose = _dlt_pose(pts3d[idx], pts2d[idx], k)\n        if pose is None:\n            continue\n        rot, trans = pose\n        if not _cheirality_ok(rot, trans, pts3d, min_frac=0.5):\n            continue\n        score, _ = _robust_score(rot, trans, k, pts3d, pts2d, dist, thr=thr)\n        if score > best_score:\n            best_score = score\n            best = (rot, trans)\n    return best\n\n\n# ---------------------------------------------------------------------------\n# Robust nonlinear refinement\n# ---------------------------------------------------------------------------\n\ndef _refine_pose(rot: np.ndarray, trans: np.ndarray, pts3d: np.ndarray,\n                 pts2d: np.ndarray, k: np.ndarray, dist: np.ndarray\n                 ) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Robust nonlinear refinement on the se(3) manifold (soft_l1 loss).\"\"\"\n    rot0 = _project_so3(rot)\n    trans0 = np.asarray(trans, dtype=np.float64).reshape(3)\n    if least_squares is None or len(pts3d) < 3:\n        return rot0, trans0\n\n    params0 = np.concatenate([_matrix_to_rodrigues(rot0), trans0])\n    if not np.all(np.isfinite(params0)):\n        return rot0, trans0\n\n    def _cost(p: np.ndarray) -> float:\n        \"\"\"Cheirality-aware truncated cost (lower is better).\"\"\"\n        r = _rodrigues_to_matrix(p[:3])\n        t = np.asarray(p[3:6], dtype=np.float64)\n        if not np.all(np.isfinite(t)):\n            return np.inf\n        err = _reproj_errors(r, t, k, pts3d, pts2d, dist)\n        return float(np.sum(np.minimum(err, 50.0) ** 2))\n\n    best_params = params0\n    best_cost = _cost(params0)\n    for loss in (\"soft_l1\", \"huber\"):\n        for f_scale in (2.0, 8.0):\n            try:\n                sol = least_squares(\n                    _reproj_residuals, params0,\n                    args=(pts3d, pts2d, k, dist),\n                    method=\"trf\", loss=loss, f_scale=f_scale,\n                    x_scale=\"jac\", max_nfev=400,\n                )\n            except Exception:\n                continue\n            if sol.x is None or not np.all(np.isfinite(sol.x)):\n                continue\n            cand = np.asarray(sol.x, dtype=np.float64).reshape(6)\n            c = _cost(cand)\n            if c < best_cost:\n                best_cost = c\n                best_params = cand\n\n    rot_out = _rodrigues_to_matrix(best_params[:3])\n    trans_out = np.asarray(best_params[3:6], dtype=np.float64).reshape(3)\n    if not np.all(np.isfinite(trans_out)):\n        trans_out = trans0\n    return _project_so3(rot_out), trans_out\n\n\ndef _inlier_mask(rot: np.ndarray, trans: np.ndarray, k: np.ndarray,\n                 pts3d: np.ndarray, pts2d: np.ndarray, dist: np.ndarray) -> np.ndarray:\n    \"\"\"Robust inlier mask: MAD-based threshold, immune to >50% outliers.\"\"\"\n    err = _reproj_errors(rot, trans, k, pts3d, pts2d, dist)\n    if err.size == 0:\n        return np.zeros(0, dtype=bool)\n    med = float(np.median(err))\n    mad = float(np.median(np.abs(err - med)))\n    sigma = max(1.4826 * mad, 1e-6)\n    thr = max(3.0, min(20.0, med + 3.0 * sigma))\n    return err <= thr\n\n\n# ---------------------------------------------------------------------------\n# Public entry point\n# ---------------------------------------------------------------------------\n\ndef adapt_calibration(raw_task: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Recover robust lidar -> cam extrinsics and normalized sensor metadata.\"\"\"\n    raw_task = raw_task if isinstance(raw_task, dict) else {}\n\n    # --- metadata normalization -------------------------------------------\n    t_scale = _translation_scale(raw_task)\n    timestamp_s = _normalize_timestamp(raw_task)\n    k = _sanitize_intrinsics(raw_task)\n    dist = _sanitize_distortion(raw_task)\n\n    # --- prior extrinsic (direct fields, quaternion, or chained ego) -------\n    prior: tuple[np.ndarray, np.ndarray] | None = None\n\n    rot_direct = _extract_rotation(raw_task)\n    trans_direct = _extract_translation(raw_task, t_scale)\n    if rot_direct is not None and trans_direct is not None:\n        prior = (rot_direct, trans_direct)\n    elif rot_direct is not None:\n        prior = (rot_direct, np.zeros(3))\n    elif trans_direct is not None:\n        prior = (np.eye(3), trans_direct)\n\n    if prior is None:\n        lidar_to_ego = _extract_transform(\n            raw_task, (\"lidar_to_ego\", \"T_lidar_ego\", \"lidar_ego\", \"ego_from_lidar\",\n                       \"lidar_to_vehicle\", \"T_lidar_to_ego\"), t_scale)\n        cam_to_ego = _extract_transform(\n            raw_task, (\"cam_to_ego\", \"T_cam_ego\", \"cam_ego\", \"ego_from_cam\",\n                       \"camera_to_ego\", \"T_cam_to_ego\"), t_scale)\n        if lidar_to_ego is not None and cam_to_ego is not None:\n            r_le, t_le = lidar_to_ego\n            r_ce, t_ce = cam_to_ego\n            r_ec, t_ec = _invert_transform(r_ce, t_ce)\n            prior = (_project_so3(r_ec @ r_le), r_ec @ t_le + t_ec)\n        elif lidar_to_ego is not None:\n            prior = lidar_to_ego\n        elif cam_to_ego is not None:\n            prior = _invert_transform(*cam_to_ego)\n\n    if prior is None:\n        prior = (np.eye(3), np.zeros(3))\n\n    # A stored extrinsic may be declared as cam -> lidar.  Invert the prior\n    # *once* here so that it is expressed in the projection convention\n    # (lidar -> cam).  The estimate is never inverted on the way out.\n    if _direction_is_inverse(raw_task):\n        prior = _invert_transform(*prior)\n\n    rot_prior, trans_prior = prior\n    rot_prior = _project_so3(rot_prior)\n    trans_prior = _finite_or(np.asarray(trans_prior, dtype=np.float64).reshape(3),\n                             np.zeros(3))\n\n    # --- correspondences ---------------------------------------------------\n    pts3d, pts2d = _extract_correspondences(raw_task)\n\n    rot_est, trans_est = rot_prior, trans_prior\n\n    if len(pts3d) >= 4:\n        # ---- hypothesis pool ------------------------------------------------\n        # Every candidate is refined and scored with the same cheirality-aware\n        # MSAC objective, so a 180-degree cheirality flip can never win.\n        candidates: list[tuple[np.ndarray, np.ndarray]] = []\n\n        ransac = _ransac_pnp(pts3d, pts2d, k, dist, rot_prior, trans_prior)\n        if ransac is not None:\n            candidates.append((ransac[0], ransac[1]))\n\n        # Backend-independent fallback: never let a missing OpenCV (or a\n        # degenerate RANSAC sweep) leave the pool with only the prior.\n        rng = np.random.default_rng(0)\n        fallback = _numpy_ransac_pnp(pts3d, pts2d, k, dist, rng)\n        if fallback is not None:\n            candidates.append(fallback)\n\n        # Global SO(3) sweep seeded by the prior and its inverse.  This is what\n        # rescues a prior that is inverted, mis-scaled, or simply absent.\n        seeds = [rot_prior, _project_so3(rot_prior.T)]\n        candidates.extend(_global_rotation_search(pts3d, pts2d, k, dist, seeds, top_k=3))\n\n        # The metadata prior is a legitimate hypothesis (it may be exact).\n        candidates.append((rot_prior, trans_prior))\n\n        # Explicit cheirality-flipped prior: guards against a prior that was\n        # stored with the opposite optical-axis convention.\n        flip = np.diag([1.0, -1.0, -1.0])\n        candidates.append((_project_so3(rot_prior @ flip), trans_prior))\n\n        # A pure-identity hypothesis rescues the case where the prior is junk.\n        candidates.append((np.eye(3), np.zeros(3)))\n\n        best_pair: tuple[np.ndarray, np.ndarray] | None = None\n        best_score = -np.inf\n        for cand_rot, cand_trans in candidates:\n            cand_rot = _project_so3(cand_rot)\n            cand_trans = _finite_or(np.asarray(cand_trans, dtype=np.float64).reshape(3),\n                                    np.zeros(3))\n            r_ref, t_ref = _refine_pose(cand_rot, cand_trans, pts3d, pts2d, k, dist)\n            # Second pass on the robust inlier set only.\n            mask = _inlier_mask(r_ref, t_ref, k, pts3d, pts2d, dist)\n            if int(mask.sum()) >= 6:\n                r_ref, t_ref = _refine_pose(r_ref, t_ref,\n                                            pts3d[mask], pts2d[mask], k, dist)\n            if not _cheirality_ok(r_ref, t_ref, pts3d, min_frac=0.5):\n                continue\n            score, _ = _robust_score(r_ref, t_ref, k, pts3d, pts2d, dist, thr=8.0)\n            if score > best_score:\n                best_score = score\n                best_pair = (r_ref, t_ref)\n\n        if best_pair is not None:\n            rot_est, trans_est = best_pair\n\n    # --- final manifold / finiteness guarantees ---------------------------\n    rot_est = _project_so3(rot_est)\n    trans_est = _finite_or(np.asarray(trans_est, dtype=np.float64).reshape(3),\n                           np.zeros(3))\n    k = _finite_or(k, np.eye(3))\n    dist = _finite_or(dist, np.zeros_like(dist))\n\n    return {\n        \"R\": rot_est,\n        \"t\": trans_est,\n        \"K\": k,\n        \"timestamp_s\": float(timestamp_s),\n        \"distortion\": dist,\n    }\n"
+  }
+}

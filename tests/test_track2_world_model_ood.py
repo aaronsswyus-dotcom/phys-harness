@@ -48,7 +48,7 @@ def trained_track2_fixture() -> tuple[
         n_ood_holdout=80,
     )
     adapter = DualSubspaceJEPASADLAdapter()
-    fp = adapter.fit_and_freeze(bundle.pool0_train_backbone, steps=160, batch_size=64, seed=42)
+    fp = adapter.fit_and_freeze(bundle.pool0_train_backbone, steps=210, batch_size=64, seed=42)
     return bundle, adapter, fp
 
 

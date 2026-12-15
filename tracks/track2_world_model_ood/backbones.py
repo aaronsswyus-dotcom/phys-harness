@@ -172,6 +172,12 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
 
+        # Deterministically initialize weights under ``seed`` for bit-exact reproducibility.
+        for module in self._model.modules():
+            reset_fn = getattr(module, "reset_parameters", None)
+            if callable(reset_fn):
+                reset_fn()
+
         self._model.train()
         for param in self._model.parameters():
             param.requires_grad_(True)

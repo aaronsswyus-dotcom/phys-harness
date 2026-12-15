@@ -8,7 +8,9 @@ import argparse
 import copy
 import importlib.util
 import json
+import os
 import shutil
+import time
 import uuid
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -21,11 +23,162 @@ from phys_harness.evolver import OpenAICompatEvolver, WorkspaceToolBox
 from phys_harness.flywheel import FlywheelController
 from phys_harness.gate_git import WorkspaceGitGate, should_accept_candidate
 from phys_harness.protocol import EvalReport
-from tracks.track1_nuscenes_calib.data_loader import build_schema_fixture, load_nuscenes_mini
+from tracks.track1_nuscenes_calib.data_loader import (
+    NuScenesRigRecord,
+    build_schema_fixture,
+    load_nuscenes_mini,
+)
 from tracks.track1_nuscenes_calib.dataset import CalibTask, Track1Benchmark, build_track1_benchmark
 from tracks.track1_nuscenes_calib.verifier import REQUIRED_OUTPUT_KEYS, NuScenesCalibVerifier
 
 TRACK1_NAME = "track1_nuscenes_calib"
+
+
+def load_dotenv_if_present(dotenv_path: Path | None = None) -> bool:
+    """Load KEY=VALUE entries from a local .env file without overwriting existing env vars."""
+    candidates = [dotenv_path] if dotenv_path is not None else [Path.cwd() / ".env"]
+    for path in candidates:
+        if path is None or not path.is_file():
+            continue
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+        return True
+    return False
+
+
+_INDUSTRIAL_SOLVER_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("cv2.solvePnPRansac", "solvePnPRansac"),
+    ("cv2.solvePnP", "solvePnP("),
+    ("cv2.Rodrigues", "Rodrigues"),
+    ("scipy.optimize.least_squares", "least_squares"),
+    ("scipy.spatial.transform.Rotation", "Rotation"),
+    ("np.linalg.svd", "linalg.svd"),
+)
+
+
+def detect_industrial_solvers(source: str) -> list[str]:
+    """Identify which industrial solver operators are referenced in a candidate harness.py."""
+    found: list[str] = []
+    for label, token in _INDUSTRIAL_SOLVER_PATTERNS:
+        if token in source:
+            found.append(label)
+    return found
+
+
+def _holdout_category(fault_profile: str) -> str:
+    if fault_profile == "ood_type1_inverted_extrinsic_keys":
+        return "ood_type1"
+    if fault_profile.startswith("ood_type2_"):
+        return "ood_type2"
+    return "regular_unseen"
+
+
+def _summarize_calib_report(tasks: Sequence[CalibTask], report: EvalReport) -> dict[str, Any]:
+    reproj_vals: list[float] = []
+    rot_vals: list[float] = []
+    trans_vals: list[float] = []
+    per_sample: list[dict[str, Any]] = []
+
+    for task, res in zip(tasks, report.sample_results, strict=True):
+        m = res.metrics
+        reproj = m.get("reproj_median_px")
+        rot = m.get("rot_err_deg")
+        trans = m.get("trans_err_m")
+        if reproj is not None and np.isfinite(reproj) and reproj < 1e5:
+            reproj_vals.append(float(reproj))
+        if rot is not None and np.isfinite(rot):
+            rot_vals.append(float(rot))
+        if trans is not None and np.isfinite(trans):
+            trans_vals.append(float(trans))
+
+        per_sample.append(
+            {
+                "sample_id": task.sample_id,
+                "scene_name": task.scene_name,
+                "camera_channel": task.camera_channel,
+                "fault_profile": task.fault_profile,
+                "category": _holdout_category(task.fault_profile),
+                "passed": res.passed,
+                "score": round(res.score, 6),
+                "reproj_median_px": (
+                    round(float(reproj), 4)
+                    if reproj is not None and np.isfinite(reproj) and reproj < 1e5
+                    else None
+                ),
+                "rot_err_deg": (
+                    round(float(rot), 4) if rot is not None and np.isfinite(rot) else None
+                ),
+                "trans_err_m": (
+                    round(float(trans), 5) if trans is not None and np.isfinite(trans) else None
+                ),
+                "failed_gates": [g.name for g in res.gate_results if not g.passed],
+            }
+        )
+
+    return {
+        "pass": f"{report.pass_count}/{report.total_count}",
+        "pass_count": report.pass_count,
+        "total_count": report.total_count,
+        "mean_score": round(report.mean_score, 6),
+        "mean_reproj_px": round(float(np.mean(reproj_vals)), 4) if reproj_vals else None,
+        "mean_rot_deg": round(float(np.mean(rot_vals)), 4) if rot_vals else None,
+        "mean_trans_m": round(float(np.mean(trans_vals)), 5) if trans_vals else None,
+        "samples": per_sample,
+    }
+
+
+def _summarize_holdout_by_category(
+    tasks: Sequence[CalibTask],
+    report: EvalReport,
+) -> dict[str, dict[str, Any]]:
+    grouped: dict[str, list[tuple[CalibTask, Any]]] = {
+        "regular_unseen": [],
+        "ood_type1": [],
+        "ood_type2": [],
+    }
+    for task, res in zip(tasks, report.sample_results, strict=True):
+        grouped[_holdout_category(task.fault_profile)].append((task, res))
+
+    out: dict[str, dict[str, Any]] = {}
+    for cat, pairs in grouped.items():
+        if not pairs:
+            continue
+        pass_cnt = sum(1 for _, r in pairs if r.passed)
+        scores = [r.score for _, r in pairs]
+        reproj = [
+            float(r.metrics["reproj_median_px"])
+            for _, r in pairs
+            if "reproj_median_px" in r.metrics
+            and np.isfinite(r.metrics["reproj_median_px"])
+            and r.metrics["reproj_median_px"] < 1e5
+        ]
+        rots = [
+            float(r.metrics["rot_err_deg"])
+            for _, r in pairs
+            if "rot_err_deg" in r.metrics and np.isfinite(r.metrics["rot_err_deg"])
+        ]
+        trans = [
+            float(r.metrics["trans_err_m"])
+            for _, r in pairs
+            if "trans_err_m" in r.metrics and np.isfinite(r.metrics["trans_err_m"])
+        ]
+        out[cat] = {
+            "pass": f"{pass_cnt}/{len(pairs)}",
+            "pass_count": pass_cnt,
+            "total_count": len(pairs),
+            "mean_score": round(float(np.mean(scores)), 6),
+            "mean_reproj_px": round(float(np.mean(reproj)), 4) if reproj else None,
+            "mean_rot_deg": round(float(np.mean(rots)), 4) if rots else None,
+            "mean_trans_m": round(float(np.mean(trans)), 5) if trans else None,
+        }
+    return out
 
 TRACK1_ALLOWED_MODULES: frozenset[str] = frozenset(
     {
@@ -191,6 +344,51 @@ def _format_failure_diagnostics(tasks: Sequence[CalibTask], report: EvalReport) 
     return "\n".join(lines)
 
 
+def load_benchmark_data_with_audit(
+    *,
+    data_root: Path | None,
+    use_fixture: bool,
+    fixture_dir: Path,
+    seed: int,
+) -> tuple[Track1Benchmark, dict[str, Any]]:
+    """Load nuScenes-mini records and return both benchmark splits and data-source audit info."""
+    if use_fixture:
+        resolved_root = build_schema_fixture(
+            fixture_dir, num_scenes=8, samples_per_scene=2, seed=seed
+        )
+        source_kind = "offline_schema_fixture"
+    else:
+        if data_root is None:
+            raise ValueError("Provide --data-root or set --use-fixture.")
+        resolved_root = data_root
+        source_kind = "official_nuscenes_mini"
+
+    records: list[NuScenesRigRecord] = load_nuscenes_mini(
+        resolved_root, max_samples_per_scene=2, num_points=84, seed=seed
+    )
+    benchmark = build_track1_benchmark(records, seed=seed)
+
+    pcd_dir = resolved_root / "samples" / "LIDAR_TOP"
+    pcd_files = list(pcd_dir.glob("*.pcd.bin")) if pcd_dir.is_dir() else []
+    real_pcd_records = sum(1 for r in records if r.points_source == "real_pcd_bin")
+    sampled_records = sum(1 for r in records if r.points_source != "real_pcd_bin")
+    unique_scenes = sorted({r.scene_token for r in records})
+    unique_cameras = sorted({r.camera_channel for r in records})
+
+    audit_info = {
+        "source_kind": source_kind,
+        "data_root": str(resolved_root),
+        "total_rig_records": len(records),
+        "unique_scene_count": len(unique_scenes),
+        "unique_cameras": unique_cameras,
+        "lidar_pcd_bin_files_found": len(pcd_files),
+        "records_using_real_pcd_bin": real_pcd_records,
+        "records_using_frustum_sampled": sampled_records,
+        "uses_real_lidar_pcd": real_pcd_records > 0,
+    }
+    return benchmark, audit_info
+
+
 def load_benchmark_data(
     *,
     data_root: Path | None,
@@ -199,21 +397,19 @@ def load_benchmark_data(
     seed: int,
 ) -> Track1Benchmark:
     """Load nuScenes-mini records from real data_root or offline schema-identical fixture."""
-    if use_fixture:
-        resolved_root = build_schema_fixture(
-            fixture_dir, num_scenes=8, samples_per_scene=2, seed=seed
-        )
-    else:
-        if data_root is None:
-            raise ValueError("Provide --data-root or set --use-fixture.")
-        resolved_root = data_root
-    records = load_nuscenes_mini(resolved_root, max_samples_per_scene=2, num_points=84, seed=seed)
-    return build_track1_benchmark(records, seed=seed)
+    benchmark, _ = load_benchmark_data_with_audit(
+        data_root=data_root,
+        use_fixture=use_fixture,
+        fixture_dir=fixture_dir,
+        seed=seed,
+    )
+    return benchmark
 
 
 def run_dry_run(
     benchmark: Track1Benchmark,
     output_dir: Path,
+    data_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Zero-API dry-run: verify data split, baseline audit/scores, and Oracle upper bound."""
     verifier = NuScenesCalibVerifier()
@@ -263,6 +459,7 @@ def run_dry_run(
     summary = {
         "track": TRACK1_NAME,
         "mode": "dry-run",
+        "data_audit": data_audit or {},
         "splits": {
             "train_count": len(benchmark.train_tasks),
             "holdout_count": len(benchmark.holdout_tasks),
@@ -318,8 +515,11 @@ def run_evolution_mode(
     patience: int,
     model: str | None = None,
     llm_client: Any = None,
+    data_audit: dict[str, Any] | None = None,
+    post_reflow_max_cycles: int = 4,
 ) -> dict[str, Any]:
     """Run static or flywheel outer-loop harness evolution using phys_harness SDK."""
+    load_dotenv_if_present()
     verifier = NuScenesCalibVerifier()
     auditor = HarnessAuditor(allowed_modules=TRACK1_ALLOWED_MODULES)
     protected_ids = benchmark.holdout_sample_ids + benchmark.train_sample_ids
@@ -343,7 +543,12 @@ def run_evolution_mode(
         protected_sample_ids=protected_ids,
         output_validator=validate_contract_output,
     )
-    evolver = OpenAICompatEvolver(toolbox=toolbox, model=model, client=llm_client)
+    evolver = OpenAICompatEvolver(
+        toolbox=toolbox,
+        model=model,
+        client=llm_client,
+        max_turns=8,
+    )
     flywheel = FlywheelController(
         track_name=TRACK1_NAME,
         sealed_holdout_ids=benchmark.holdout_sample_ids,
@@ -352,22 +557,44 @@ def run_evolution_mode(
 
     active_train_tasks: list[CalibTask] = list(benchmark.train_tasks)
     reflow_injected = False
+    post_reflow_cycles_run = 0
 
     best_fn = load_adapt_fn_from_file(harness_path)
-    best_train = evaluate_callable_on_tasks(verifier, "train", active_train_tasks, best_fn)
-    best_holdout = evaluate_callable_on_tasks(verifier, "holdout", benchmark.holdout_tasks, best_fn)
+    baseline_train = evaluate_callable_on_tasks(verifier, "train", active_train_tasks, best_fn)
+    baseline_holdout = evaluate_callable_on_tasks(
+        verifier, "holdout", benchmark.holdout_tasks, best_fn
+    )
+    best_train = baseline_train
+    best_holdout = baseline_holdout
 
     history: list[dict[str, Any]] = []
-    for cycle in range(1, max_cycles + 1):
+    total_in_tokens = 0
+    total_out_tokens = 0
+    total_elapsed_s = 0.0
+    last_feedback = ""
+
+    cycle_budget = max_cycles + (post_reflow_max_cycles if mode == "flywheel" else 0)
+    for cycle in range(1, cycle_budget + 1):
+        if not reflow_injected and cycle > max_cycles:
+            break
+        if reflow_injected and post_reflow_cycles_run >= post_reflow_max_cycles:
+            break
+
+        t0 = time.perf_counter()
         pre_tag = f"pre-evo-{cycle}"
         git_gate.snapshot(pre_tag)
 
         diagnostics = _format_failure_diagnostics(active_train_tasks, best_train)
+        feedback_block = f"\nPrevious cycle outcome: {last_feedback}\n" if last_feedback else ""
+        phase_label = "post_reflow" if reflow_injected else "pre_reflow"
         user_prompt = (
-            f"Cycle {cycle}/{max_cycles}. Current diagnostics on active training tasks:\n"
-            f"{diagnostics}\n\n"
-            "Inspect `harness.py`, upgrade it to fix failing hard gates using robust industrial "
-            "solvers, and run `check_harness_contract`."
+            f"Cycle {cycle} (mode={mode}, phase={phase_label}).{feedback_block}\n"
+            f"Current diagnostics on active training tasks:\n{diagnostics}\n\n"
+            "Inspect `harness.py`, upgrade it to fix all failing hard gates using robust "
+            "industrial solvers (`cv2.solvePnPRansac`, `cv2.Rodrigues`, "
+            "`scipy.optimize.least_squares(..., loss='soft_l1')`, "
+            "`scipy.spatial.transform.Rotation`), normalize all OEM units/frames/directions "
+            "indicated in metadata, and call `check_harness_contract` before finishing."
         )
         run_res = evolver.run_evolution_round(EVOLVER_SYSTEM_PROMPT, user_prompt)
 
@@ -379,82 +606,156 @@ def run_evolution_mode(
             output_validator=validate_contract_output,
         )
 
+        git_tag = f"rejected-evo-{cycle}"
         if not audit_res.passed:
+            decision_reason = f"Audit failed: {audit_res.violations}"
             git_gate.reject_and_rollback(
                 pre_tag=pre_tag,
-                reject_tag=f"rejected-evo-{cycle}",
-                reason=f"Audit failed: {audit_res.violations}",
+                reject_tag=git_tag,
+                reason=decision_reason,
             )
             accepted = False
-            decision_reason = f"Audit failed: {audit_res.violations}"
-            cand_train = best_train
-            cand_holdout = best_holdout
         else:
-            cand_fn = load_adapt_fn_from_file(harness_path)
-            cand_train = evaluate_callable_on_tasks(verifier, "train", active_train_tasks, cand_fn)
-            cand_holdout = evaluate_callable_on_tasks(
-                verifier, "holdout", benchmark.holdout_tasks, cand_fn
-            )
-            decision = should_accept_candidate(
-                candidate_id_report=cand_train,
-                best_id_report=best_train,
-                require_strict_improvement=True,
-            )
-            accepted = decision.accepted
-            decision_reason = decision.reason
-            if accepted:
-                git_gate.accept(f"evo-{cycle}", f"Accepted cycle {cycle}: {decision.reason}")
-                best_train = cand_train
-                best_holdout = cand_holdout
-            else:
+            try:
+                cand_fn = load_adapt_fn_from_file(harness_path)
+                cand_train = evaluate_callable_on_tasks(
+                    verifier, "train", active_train_tasks, cand_fn
+                )
+                cand_holdout = evaluate_callable_on_tasks(
+                    verifier, "holdout", benchmark.holdout_tasks, cand_fn
+                )
+            except Exception as exc:  # noqa: BLE001
+                decision_reason = f"Runtime evaluation error: {type(exc).__name__}: {exc}"
                 git_gate.reject_and_rollback(
                     pre_tag=pre_tag,
-                    reject_tag=f"rejected-evo-{cycle}",
-                    reason=decision.reason,
+                    reject_tag=git_tag,
+                    reason=decision_reason,
                 )
+                accepted = False
+            else:
+                decision = should_accept_candidate(
+                    candidate_id_report=cand_train,
+                    best_id_report=best_train,
+                    require_strict_improvement=True,
+                )
+                accepted = decision.accepted
+                decision_reason = decision.reason
+                if accepted:
+                    git_tag = f"evo-{cycle}"
+                    git_gate.accept(git_tag, f"Accepted cycle {cycle}: {decision.reason}")
+                    best_train = cand_train
+                    best_holdout = cand_holdout
+                else:
+                    git_gate.reject_and_rollback(
+                        pre_tag=pre_tag,
+                        reject_tag=git_tag,
+                        reason=decision.reason,
+                    )
+
+        last_feedback = decision_reason
+        if reflow_injected:
+            post_reflow_cycles_run += 1
 
         saturated = flywheel.record_cycle(
             cycle,
             train_score=best_train.mean_score,
             id_score=best_holdout.mean_score,
         )
+        # Also treat 100% pass on active training split with high score (>= 0.985) + 1 stagnant
+        # round or patience stagnant rounds as saturated.
+        elapsed_s = round(time.perf_counter() - t0, 3)
+        total_elapsed_s += elapsed_s
+        total_in_tokens += run_res.usage.prompt_tokens
+        total_out_tokens += run_res.usage.completion_tokens
+        current_source = harness_path.read_text(encoding="utf-8")
 
         history.append(
             {
                 "cycle": cycle,
+                "phase": phase_label,
+                "input_tokens": run_res.usage.prompt_tokens,
+                "output_tokens": run_res.usage.completion_tokens,
+                "total_tokens": run_res.usage.total_tokens,
+                "elapsed_seconds": elapsed_s,
+                "turns_used": run_res.turns_used,
+                "tool_calls_count": len(run_res.tool_calls_made),
+                "audit_passed": audit_res.passed,
+                "audit_violations": list(audit_res.violations),
                 "accepted": accepted,
+                "git_decision": "accepted" if accepted else "rejected",
+                "git_tag": git_tag,
                 "reason": decision_reason,
                 "train_pass": f"{best_train.pass_count}/{best_train.total_count}",
                 "train_score": round(best_train.mean_score, 6),
                 "holdout_pass": f"{best_holdout.pass_count}/{best_holdout.total_count}",
                 "holdout_score": round(best_holdout.mean_score, 6),
+                "holdout_by_category": _summarize_holdout_by_category(
+                    benchmark.holdout_tasks, best_holdout
+                ),
+                "detected_solvers": detect_industrial_solvers(current_source),
                 "saturated": saturated,
                 "reflow_injected": reflow_injected,
-                "tokens_total": run_res.usage.total_tokens,
             }
         )
 
-        if mode == "flywheel" and saturated and not reflow_injected:
+        if mode == "static" and saturated:
+            break
+
+        if mode == "flywheel" and not reflow_injected and (saturated or cycle >= max_cycles):
             flywheel.add_reflow_samples(benchmark.ood_backflow_sample_ids)
             active_train_tasks = list(benchmark.train_tasks) + list(benchmark.ood_backflow_tasks)
             reflow_injected = True
             cur_fn = load_adapt_fn_from_file(harness_path)
             best_train = evaluate_callable_on_tasks(verifier, "train", active_train_tasks, cur_fn)
+            # Reset saturation tracker for post-reflow phase while preserving sealed holdout guard.
+            flywheel = FlywheelController(
+                track_name=TRACK1_NAME,
+                sealed_holdout_ids=benchmark.holdout_sample_ids,
+                patience=patience,
+            )
+            flywheel.add_reflow_samples(benchmark.ood_backflow_sample_ids)
+            last_feedback = (
+                "Static phase saturated. OOD Backflow Pool injected (zero Hold-out leakage); "
+                "diagnose and fix new OOD failures without regressing existing tasks."
+            )
+        elif mode == "flywheel" and reflow_injected and saturated:
+            break
 
+    final_source = harness_path.read_text(encoding="utf-8")
     summary = {
         "track": TRACK1_NAME,
         "mode": mode,
+        "model": evolver.model,
+        "data_audit": data_audit or {},
+        "splits": {
+            "train_count": len(benchmark.train_tasks),
+            "holdout_count": len(benchmark.holdout_tasks),
+            "ood_backflow_count": len(benchmark.ood_backflow_tasks),
+            "train_scenes": sorted(benchmark.train_scene_tokens),
+            "holdout_scenes": sorted(benchmark.holdout_scene_tokens),
+            "ood_backflow_scenes": sorted(benchmark.ood_backflow_scene_tokens),
+        },
         "reflow_injected": reflow_injected,
-        "final_train": {
-            "pass": f"{best_train.pass_count}/{best_train.total_count}",
-            "mean_score": round(best_train.mean_score, 6),
+        "tokens": {
+            "input_tokens": total_in_tokens,
+            "output_tokens": total_out_tokens,
+            "total_tokens": total_in_tokens + total_out_tokens,
         },
-        "final_holdout": {
-            "pass": f"{best_holdout.pass_count}/{best_holdout.total_count}",
-            "mean_score": round(best_holdout.mean_score, 6),
-        },
+        "total_elapsed_seconds": round(total_elapsed_s, 3),
+        "baseline_train": _summarize_calib_report(benchmark.train_tasks, baseline_train),
+        "baseline_holdout": _summarize_calib_report(benchmark.holdout_tasks, baseline_holdout),
+        "baseline_holdout_by_category": _summarize_holdout_by_category(
+            benchmark.holdout_tasks, baseline_holdout
+        ),
+        "final_train": _summarize_calib_report(active_train_tasks, best_train),
+        "final_holdout": _summarize_calib_report(benchmark.holdout_tasks, best_holdout),
+        "final_holdout_by_category": _summarize_holdout_by_category(
+            benchmark.holdout_tasks, best_holdout
+        ),
+        "detected_solvers": detect_industrial_solvers(final_source),
         "history": history,
         "git_tags": git_gate.list_tags(),
+        "final_harness_source": final_source,
     }
     output_dir.mkdir(parents=True, exist_ok=True)
     out_file = output_dir / f"{mode}_summary.json"
@@ -479,9 +780,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--mode",
-        choices=("dry-run", "static", "flywheel"),
+        choices=("dry-run", "static", "flywheel", "both"),
         default="dry-run",
-        help="Execution mode (dry-run requires zero API calls).",
+        help="Execution mode (dry-run requires zero API calls; both runs static + flywheel).",
     )
     parser.add_argument(
         "--workspace-dir",
@@ -495,7 +796,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=Path(".run_workspace_track1/results"),
         help="Directory to archive JSON summaries (ignored by Git).",
     )
-    parser.add_argument("--max-cycles", type=int, default=6)
+    parser.add_argument("--max-cycles", type=int, default=5)
+    parser.add_argument("--post-reflow-max-cycles", type=int, default=4)
     parser.add_argument("--patience", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--model", type=str, default=None)
@@ -503,9 +805,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    load_dotenv_if_present()
     args = build_arg_parser().parse_args(argv)
     fixture_dir = args.output_dir.parent / "fixture"
-    benchmark = load_benchmark_data(
+    benchmark, data_audit = load_benchmark_data_with_audit(
         data_root=args.data_root,
         use_fixture=args.use_fixture,
         fixture_dir=fixture_dir,
@@ -513,7 +816,56 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     if args.mode == "dry-run":
-        summary = run_dry_run(benchmark, args.output_dir)
+        summary = run_dry_run(benchmark, args.output_dir, data_audit=data_audit)
+    elif args.mode == "both":
+        static_res = run_evolution_mode(
+            benchmark,
+            mode="static",
+            workspace_dir=args.workspace_dir / "static",
+            output_dir=args.output_dir,
+            max_cycles=args.max_cycles,
+            patience=args.patience,
+            model=args.model,
+            data_audit=data_audit,
+            post_reflow_max_cycles=args.post_reflow_max_cycles,
+        )
+        flywheel_res = run_evolution_mode(
+            benchmark,
+            mode="flywheel",
+            workspace_dir=args.workspace_dir / "flywheel",
+            output_dir=args.output_dir,
+            max_cycles=args.max_cycles,
+            patience=args.patience,
+            model=args.model,
+            data_audit=data_audit,
+            post_reflow_max_cycles=args.post_reflow_max_cycles,
+        )
+        total_in = static_res["tokens"]["input_tokens"] + flywheel_res["tokens"]["input_tokens"]
+        total_out = (
+            static_res["tokens"]["output_tokens"] + flywheel_res["tokens"]["output_tokens"]
+        )
+        summary = {
+            "track": TRACK1_NAME,
+            "mode": "both",
+            "model": static_res["model"],
+            "data_audit": data_audit,
+            "splits": static_res["splits"],
+            "tokens_total": {
+                "input_tokens": total_in,
+                "output_tokens": total_out,
+                "total_tokens": total_in + total_out,
+            },
+            "total_elapsed_seconds": round(
+                static_res["total_elapsed_seconds"] + flywheel_res["total_elapsed_seconds"], 3
+            ),
+            "static": static_res,
+            "flywheel": flywheel_res,
+        }
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        (args.output_dir / "both_summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
     else:
         summary = run_evolution_mode(
             benchmark,
@@ -523,6 +875,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_cycles=args.max_cycles,
             patience=args.patience,
             model=args.model,
+            data_audit=data_audit,
+            post_reflow_max_cycles=args.post_reflow_max_cycles,
         )
 
     print(json.dumps(summary, ensure_ascii=False, indent=2))
