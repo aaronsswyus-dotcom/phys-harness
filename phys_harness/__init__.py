@@ -9,6 +9,14 @@ from phys_harness.audit import (
     HarnessAuditor,
     HookCall,
 )
+from phys_harness.dual_rsi import (
+    BlindDualRSIRouter,
+    EvolvableSlowLoopExecutor,
+    HarnessRepairTicket,
+    RouterCalibrationProfile,
+    RoutingDecision,
+    SlowLoopRecipe,
+)
 from phys_harness.evolver import (
     EvolutionRunResult,
     OpenAICompatEvolver,
@@ -21,6 +29,20 @@ from phys_harness.gate_git import (
     GitGateError,
     WorkspaceGitGate,
     should_accept_candidate,
+)
+from phys_harness.intent_adapter import (
+    VALID_EXECUTION_MODES,
+    IntentPolicyAdapter,
+    IntentStepContext,
+    LatentTelemetry,
+    PolicyStepOutput,
+    validate_causal_history,
+)
+from phys_harness.production_gates import (
+    FuzzCase,
+    FuzzSafetyGate,
+    LatencyGate,
+    build_default_numeric_fuzz_cases,
 )
 from phys_harness.protocol import (
     EscalationTicket,
@@ -38,30 +60,46 @@ from phys_harness.verifier import TwoStageHardGateVerifier, clamp
 
 __all__ = [
     "AuditResult",
+    "BlindDualRSIRouter",
     "CycleObservation",
     "DEFAULT_FORBIDDEN_CALLS",
     "DEFAULT_FORBIDDEN_MODULES",
     "EscalationTicket",
     "EvalReport",
     "EvalSampleResult",
+    "EvolvableSlowLoopExecutor",
     "EvolutionRunResult",
     "FlywheelController",
     "FrozenModelAdapter",
+    "FuzzCase",
+    "FuzzSafetyGate",
     "GateCheckResult",
     "GateDecision",
     "GitGateError",
     "HarnessAuditor",
+    "HarnessRepairTicket",
     "HookCall",
+    "IntentPolicyAdapter",
+    "IntentStepContext",
+    "LatencyGate",
+    "LatentTelemetry",
     "OpenAICompatEvolver",
+    "PolicyStepOutput",
+    "RouterCalibrationProfile",
+    "RoutingDecision",
     "SlowLoopExecutor",
+    "SlowLoopRecipe",
     "TokenUsage",
     "TwoStageHardGateVerifier",
+    "VALID_EXECUTION_MODES",
     "WeightGateDecision",
     "WeightTransitionRecord",
     "WorkspaceGitGate",
     "WorkspaceToolBox",
+    "build_default_numeric_fuzz_cases",
     "clamp",
     "should_accept_candidate",
+    "validate_causal_history",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0-kernel"
