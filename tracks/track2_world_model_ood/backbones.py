@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import copy
 import math
 from typing import Any
 
@@ -66,8 +67,8 @@ class _DualSubspaceJEPASADLNet(nn.Module):
         # Fixed normalized 16x16 coordinate grids for spatial centroid extraction.
         coords = torch.linspace(0.0, 1.0, steps=16)
         grid_y, grid_x = torch.meshgrid(coords, coords, indexing="ij")
-        self.register_buffer("grid_x", grid_x.view(1, 1, 16, 16))
-        self.register_buffer("grid_y", grid_y.view(1, 1, 16, 16))
+        self.register_buffer("grid_x", grid_x.view(1, 1, 16, 16).contiguous().clone())
+        self.register_buffer("grid_y", grid_y.view(1, 1, 16, 16).contiguous().clone())
 
         self.sem_proj = nn.Sequential(
             nn.Linear(32, 48),
@@ -124,6 +125,62 @@ class _DualSubspaceJEPASADLNet(nn.Module):
         }
 
 
+def _extract_frame_kinematics(x: torch.Tensor) -> torch.Tensor:
+    """Deterministically extract 6D kinematic state [p_{t-1}, p_t, v_t] from (B, 2, H, W)."""
+    bsz, _, h, w = x.shape
+    coords_y = torch.linspace(0.0, 1.0, steps=h, device=x.device, dtype=x.dtype).view(1, 1, h, 1)
+    coords_x = torch.linspace(0.0, 1.0, steps=w, device=x.device, dtype=x.dtype).view(1, 1, 1, w)
+    # Focus mass on foreground object pixels (> 0.5) to ignore low-intensity background distractors.
+    fg = F.relu(x[:, :2] - 0.5)
+    mass = fg.sum(dim=(2, 3), keepdim=True) + 1e-6
+    weights = fg / mass
+    cx = (weights * coords_x).sum(dim=(2, 3))  # (B, 2)
+    cy = (weights * coords_y).sum(dim=(2, 3))  # (B, 2)
+    p0 = torch.stack([cx[:, 0], cy[:, 0]], dim=1)
+    p1 = torch.stack([cx[:, 1], cy[:, 1]], dim=1)
+    vel = p1 - p0
+    return torch.cat([p0, p1, vel], dim=1).view(bsz, 6)
+
+
+class DynResidualAdapter(nn.Module):
+    """Modular slow-loop dynamics residual branch preserving frozen v1 base weights.
+
+    Operates strictly on dynamics subspace features ``[H_dyn, H_dyn_next_pred, dyn_pred_base,
+    kin_state]`` and leaves the convolutional stem and semantic subspace ``H_sem`` untouched.
+    Output heads are zero-initialized so the un-trained adapter is an exact identity residual.
+    """
+
+    def __init__(self, dyn_dim: int = 16, hidden_dim: int = 32, kin_dim: int = 6) -> None:
+        super().__init__()
+        self.dyn_dim = dyn_dim
+        self.hidden_dim = hidden_dim
+        self.kin_dim = kin_dim
+        self.trunk = nn.Sequential(
+            nn.Linear(dyn_dim * 2 + 2 + kin_dim, hidden_dim),
+            nn.ReLU(inplace=True),
+            nn.Linear(hidden_dim, hidden_dim),
+            nn.ReLU(inplace=True),
+            nn.Dropout(p=0.05),
+        )
+        self.delta_h_head = nn.Linear(hidden_dim, dyn_dim)
+        self.delta_pos_head = nn.Linear(hidden_dim, 2)
+        nn.init.zeros_(self.delta_h_head.weight)
+        nn.init.zeros_(self.delta_h_head.bias)
+        nn.init.zeros_(self.delta_pos_head.weight)
+        nn.init.zeros_(self.delta_pos_head.bias)
+
+    def forward(
+        self,
+        h_dyn: torch.Tensor,
+        h_dyn_next_pred: torch.Tensor,
+        base_dyn_pred: torch.Tensor,
+        kin_state: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        feat = torch.cat([h_dyn, h_dyn_next_pred, base_dyn_pred, kin_state], dim=1)
+        hidden = self.trunk(feat)
+        return self.delta_h_head(hidden), self.delta_pos_head(hidden)
+
+
 class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
     """Local CPU frozen JEPA+SADL world model strictly implementing FrozenModelAdapter."""
 
@@ -143,6 +200,8 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
             sem_dim=sem_dim,
             dyn_dim=dyn_dim,
         )
+        self._dyn_adapters: dict[str, nn.Module] = {}
+        self._active_regime: str = "base"
         self._is_frozen: bool = False
         self._frozen_fingerprint: str | None = None
         self.training_diagnostics: dict[str, float] = {}
@@ -150,6 +209,87 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
     @property
     def model_id(self) -> str:
         return self._model_id
+
+    @property
+    def active_regime(self) -> str:
+        return self._active_regime
+
+    @property
+    def registered_regimes(self) -> tuple[str, ...]:
+        return ("base", *sorted(self._dyn_adapters.keys()))
+
+    def register_dyn_adapter(self, regime_name: str, adapter_module: nn.Module) -> None:
+        """Attach a modular slow-loop dynamics adapter under ``regime_name``."""
+        if not regime_name or regime_name == "base":
+            raise ValueError("regime_name must be a non-empty name distinct from 'base'.")
+        self._dyn_adapters[regime_name] = adapter_module
+
+    def has_dyn_adapter(self, regime_name: str) -> bool:
+        return regime_name in self._dyn_adapters
+
+    def set_active_regime(self, regime_name: str) -> None:
+        if regime_name != "base" and regime_name not in self._dyn_adapters:
+            raise ValueError(
+                f"Unknown regime '{regime_name}'. Registered: {self.registered_regimes}"
+            )
+        self._active_regime = regime_name
+
+    def freeze(self) -> str:
+        """Set eval() and requires_grad_(False) on base model + all adapters, return SHA-256."""
+        self._model.eval()
+        for param in self._model.parameters():
+            param.requires_grad_(False)
+        for mod in self._dyn_adapters.values():
+            mod.eval()
+            for param in mod.parameters():
+                param.requires_grad_(False)
+        self._is_frozen = True
+        self._frozen_fingerprint = self.weight_fingerprint()
+        return self._frozen_fingerprint
+
+    def all_parameters_frozen(self) -> bool:
+        """Return True iff base model and all attached adapters are eval() & requires_grad=False."""
+        if self._model.training:
+            return False
+        if any(p.requires_grad for p in self._model.parameters()):
+            return False
+        for mod in self._dyn_adapters.values():
+            if mod.training:
+                return False
+            if any(p.requires_grad for p in mod.parameters()):
+                return False
+        return True
+
+    def snapshot_weights(self) -> dict[str, Any]:
+        """Deep-copy all base weights, attached adapters, and metadata for atomic rollback."""
+        return {
+            "model_id": self._model_id,
+            "base_state_dict": {
+                k: v.detach().cpu().clone() for k, v in self._model.state_dict().items()
+            },
+            "dyn_adapters": {
+                name: copy.deepcopy(mod).cpu() for name, mod in self._dyn_adapters.items()
+            },
+            "active_regime": self._active_regime,
+            "is_frozen": self._is_frozen,
+            "frozen_fingerprint": self._frozen_fingerprint,
+        }
+
+    def restore_weights(self, snapshot: dict[str, Any]) -> None:
+        """Atomically restore base weights and modular adapters from ``snapshot``."""
+        self._model_id = str(snapshot["model_id"])
+        self._model.load_state_dict(
+            {
+                k: v.detach().cpu().contiguous().clone()
+                for k, v in snapshot["base_state_dict"].items()
+            }
+        )
+        self._dyn_adapters = {
+            name: copy.deepcopy(mod).cpu() for name, mod in snapshot["dyn_adapters"].items()
+        }
+        self._active_regime = str(snapshot["active_regime"])
+        self._is_frozen = bool(snapshot["is_frozen"])
+        self._frozen_fingerprint = snapshot["frozen_fingerprint"]
 
     @property
     def is_frozen(self) -> bool:
@@ -243,7 +383,7 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
         return self._frozen_fingerprint
 
     def weight_fingerprint(self) -> str:
-        """Compute bit-exact SHA-256 fingerprint across all model parameters and buffers."""
+        """Compute bit-exact SHA-256 fingerprint across base model and attached adapters."""
         chunks: list[bytes] = []
         state = self._model.state_dict()
         for key in sorted(state.keys()):
@@ -252,11 +392,33 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
             chunks.append(str(tuple(tensor.shape)).encode("utf-8"))
             chunks.append(str(tensor.dtype).encode("utf-8"))
             chunks.append(tensor.numpy().tobytes())
+        for regime_name in sorted(self._dyn_adapters.keys()):
+            chunks.append(f"::dyn_adapter::{regime_name}".encode())
+            mod_state = self._dyn_adapters[regime_name].state_dict()
+            for key in sorted(mod_state.keys()):
+                tensor = mod_state[key].detach().cpu().contiguous()
+                chunks.append(key.encode("utf-8"))
+                chunks.append(str(tuple(tensor.shape)).encode("utf-8"))
+                chunks.append(str(tensor.dtype).encode("utf-8"))
+                chunks.append(tensor.numpy().tobytes())
         return self.sha256_from_chunks(chunks)
 
-    def predict(self, inputs: np.ndarray | torch.Tensor, **kwargs: Any) -> dict[str, Any]:
+    def predict(
+        self,
+        inputs: np.ndarray | torch.Tensor,
+        *,
+        regime: str | None = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
         """Run read-only inference returning logits, dynamics prediction, H, erank, and k_tr."""
         del kwargs
+        selected_regime = self._active_regime if regime is None else regime
+        if selected_regime != "base" and selected_regime not in self._dyn_adapters:
+            raise ValueError(
+                f"Unknown inference regime '{selected_regime}'. "
+                f"Registered: {self.registered_regimes}"
+            )
+
         if isinstance(inputs, torch.Tensor):
             x = inputs.detach().to(dtype=torch.float32)
         else:
@@ -265,13 +427,22 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
         self._model.eval()
         with torch.no_grad():
             out = self._model(x)
+            h_dyn_next = out["H_dyn_next_pred"]
+            dyn_pred = out["dyn_pred"]
+            if selected_regime != "base":
+                mod = self._dyn_adapters[selected_regime]
+                mod.eval()
+                kin_state = _extract_frame_kinematics(x)
+                delta_h, delta_pos = mod(out["H_dyn"], h_dyn_next, dyn_pred, kin_state)
+                h_dyn_next = h_dyn_next + delta_h
+                dyn_pred = dyn_pred + delta_pos
 
         h_np = out["H"].cpu().numpy()
         h_sem_np = out["H_sem"].cpu().numpy()
         h_dyn_np = out["H_dyn"].cpu().numpy()
-        h_dyn_next_np = out["H_dyn_next_pred"].cpu().numpy()
+        h_dyn_next_np = h_dyn_next.cpu().numpy()
         sem_logits_np = out["sem_logits"].cpu().numpy()
-        dyn_pred_np = out["dyn_pred"].cpu().numpy()
+        dyn_pred_np = dyn_pred.cpu().numpy()
 
         return {
             "sem_logits": sem_logits_np,
@@ -281,6 +452,7 @@ class DualSubspaceJEPASADLAdapter(FrozenModelAdapter):
             "H_dyn": h_dyn_np,
             "erank": compute_erank_np(h_np),
             "k_tr": compute_erank_np(h_dyn_next_np),
+            "active_regime": selected_regime,
         }
 
 

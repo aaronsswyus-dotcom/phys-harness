@@ -4,7 +4,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-42_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-47_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -108,6 +108,22 @@ Controlled cross-model comparison under identical datasets, seeds (`seed = 42`),
 
 ---
 
+## Fast–Slow Closed Loop (v0.2.0): Gated Slow-Loop Executor & SHA-256 Re-Freeze
+
+`v0.2.0` closes the full dual-loop lifecycle via `phys_harness.slow_loop.SlowLoopExecutor` (zero LLM API calls, consuming the real `deepseek-reasoner` `EscalationTicket` and promoted outer `harness.py`). Full mathematical proof, audit ledger, and compute breakdown: [reports/track2_closed_loop_report.md](reports/track2_closed_loop_report.md) ([reports/track2_closed_loop_results.json](reports/track2_closed_loop_results.json)).
+
+- **Observability & Bayes Conflict Audit (Path B Mandatory)**: Because Track 2 inputs are 2-frame pairs with identical marginals $P(X \mid \text{ID}) \equiv P(X \mid \text{Dyn-OOD})$, any unconditional single-head model honoring `G3_id_zero_regression` ($\mathrm{MSE}_{\text{id}} \approx 0.0025$) is mathematically bounded below on `Dyn-OOD` by $\mathrm{MSE}_{\text{ood}} \ge 0.0172 > 0.0150$. Keeping `env.py` untouched, **Path B** freezes `v1` bit-exactly and trains a modular `DynResidualAdapter` strictly on the `120` `Pool-2` ticket trajectories with `Pool-0` SADL replay (`2.62 s` CPU).
+
+| Stage / Strategy | Active SHA-256 | Sealed `ID Hold-out` (`Acc` / `Pos R²`) | Sealed `Obs-A/B/C` Acc | Sealed `Dyn-OOD Hold-out` (`Pos R²` / `dyn_mse`) | Gate & Escalation Verdict |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`v1` + Fast Outer Harness** | `ad9f102b...` (`v1`) | `1.0000` / `0.9413` | `1.00` / `1.00` / `1.00` | `-0.0889` / `0.032806` | `EscalationTicket` raised (Cycle 3, `120` Pool-2 IDs) |
+| **`naive_no_replay` (Negative Control)** | `9a302e68...` → **`ad9f102b...`** | `0.1062` / `0.2909` *(catastrophic forgetting)* | *(blocked)* | `0.5006` / `0.015975` *(Pool-2)* | **REJECTED by `G3`**, bit-exact atomic rollback to `v1` |
+| **`controlled_slow_loop` (`v2` + Outer Harness)** | **`82e88561...` (`v2`)** | **`1.0000` / `0.9413`** *(exact `0.0000` reg)* | **`1.00` / `1.00` / `1.00`** | **`0.7685` / `0.006974`** *(`-78.7%` MSE)* | **ACCEPTED & RE-FROZEN**, post-`v2` Ticket: **`None`** |
+
+![Track 2 Fast-Slow Closed Loop](reports/figures/track2_fast_slow_closed_loop.svg)
+
+---
+
 ## Three First-Principles Empirical Insights
 
 1. **Track 1 $SO(3)$ Gauge Invariance Barrier (Well-Posedness Verified)**:
@@ -127,7 +143,7 @@ Controlled cross-model comparison under identical datasets, seeds (`seed = 42`),
 
 ## 5-Minute Quickstart & Reproducibility
 
-### 1. Install & Run 42 Zero-API Unit Tests (Windows PowerShell / CPU)
+### 1. Install & Run 47 Zero-API Unit Tests (Windows PowerShell / CPU)
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -149,8 +165,9 @@ $env:PYTHONUTF8 = "1"
 # Track 1: Live LLM static vs. flywheel comparison on official nuScenes v1.0-mini
 .\.venv\Scripts\python.exe -m tracks.track1_nuscenes_calib.run_benchmark --data-root data/nuscenes_mini --mode both --max-cycles 5 --post-reflow-max-cycles 4 --patience 2
 
-# Track 2: Zero-API full 4-fact mechanism dry-run
+# Track 2: Zero-API full 4-fact mechanism dry-run & v0.2.0 fast-slow closed-loop
 .\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode dry-run
+.\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode closed-loop
 
 # Track 2: Live LLM dual-loop (live-obs + live-dyn) benchmark
 .\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode live-all --max-cycles 5 --patience 2

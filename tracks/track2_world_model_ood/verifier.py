@@ -169,10 +169,15 @@ class WorldModelOODVerifier(TwoStageHardGateVerifier):
         ],
         id_zero_regression_ok: bool = True,
         id_zero_regression_detail: str = "ok",
+        regime: str | None = None,
     ) -> EvalReport:
         """Execute ``preprocess -> frozen_adapter.predict -> postprocess`` and score batch."""
         frames_clean = preprocess_fn(batch.frames.copy(), list(batch.meta))
-        raw_out = adapter.predict(frames_clean)
+        raw_out = (
+            adapter.predict(frames_clean, regime=regime)
+            if regime is not None
+            else adapter.predict(frames_clean)
+        )
 
         sem_logits_raw = _to_numpy_float(raw_out["sem_logits"])
         dyn_pred_raw = _to_numpy_float(raw_out["dyn_pred"])

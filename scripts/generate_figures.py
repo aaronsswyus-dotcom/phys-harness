@@ -910,6 +910,282 @@ def generate_track2_escalation_figure(t2: dict[str, Any], out_path: Path) -> Non
     out_path.write_text(_svg_close(lines), encoding="utf-8")
 
 
+def generate_track2_closed_loop_figure(cl: dict[str, Any], out_path: Path) -> None:
+    """Figure 4: Track 2 Fast-Slow closed-loop lifecycle, naive rollback, and v2 joint recovery."""
+    width, height = 1220, 560
+    lc = cl["backbone_lifecycle"]
+    s0 = cl["stage0_v1_identity_baseline"]
+    s1 = cl["stage1_v1_plus_outer_harness"]
+    s2 = cl["stage2_naive_no_replay"]
+    s3 = cl["stage3_controlled_slow_loop"]
+    s4 = cl["stage4_v2_plus_outer_harness_sealed"]
+    obs_audit = cl["observability_and_bayes_audit"]
+
+    title = "Track 2 (v0.2.0): Fast-Slow Closed Loop — Gated Weight Evolution & SHA-256 Re-Freeze"
+    bayes_lb = obs_audit["g3_constrained_unconditional_ood_mse_lower_bound"]
+    subtitle = (
+        f"Zero LLM API calls | Consumed {cl['provenance']['source_model']} EscalationTicket "
+        f"(120 Pool-2 IDs) | Path B Bayes LB = {bayes_lb:.4f} > 0.0150 "
+        f"| v1 -> v2 in {s3['elapsed_seconds']:.2f} s CPU"
+    )
+    lines = _svg_open(width, height, title, subtitle)
+
+    # ------------------------------------------------------------------
+    # Left Panel: Sealed Hold-out Performance Across Closed-Loop Stages
+    # ------------------------------------------------------------------
+    lx0, ly0, lw, lh = 76, 128, 530, 290
+    lines.append(
+        f'  <text x="{lx0}" y="106" font-size="13.5" font-weight="700" fill="{C_TEXT}">'
+        "A. Sealed Hold-out Performance Across Closed-Loop Stages (Pos R2 &amp; Acc)</text>"
+    )
+
+    for tick in (0.0, 0.25, 0.50, 0.75, 1.0):
+        y = ly0 + lh * (1.0 - tick)
+        lines.append(
+            f'  <line x1="{lx0}" y1="{y:.1f}" x2="{lx0 + lw}" y2="{y:.1f}" '
+            f'stroke="{C_GRID}" stroke-width="1"/>'
+        )
+        lines.append(
+            f'  <text x="{lx0 - 8}" y="{y + 4:.1f}" text-anchor="end" font-size="10.5" '
+            f'fill="{C_MUTED}">{tick:.2f}</text>'
+        )
+    lines.append(
+        f'  <line x1="{lx0}" y1="{ly0}" x2="{lx0}" y2="{ly0 + lh}" '
+        f'stroke="{C_AXIS}" stroke-width="1.2"/>'
+    )
+    lines.append(
+        f'  <line x1="{lx0}" y1="{ly0 + lh}" x2="{lx0 + lw}" y2="{ly0 + lh}" '
+        f'stroke="{C_AXIS}" stroke-width="1.2"/>'
+    )
+
+    leg_items = [
+        ("v1 Identity", C_SLATE),
+        ("v1 + Fast Harness", C_BLUE),
+        ("naive_no_replay (Rejected)", C_RED),
+        ("v2 + Outer Harness", C_GREEN),
+    ]
+    leg_x = lx0
+    for lbl, col in leg_items:
+        lines.append(
+            f'  <rect x="{leg_x}" y="82" width="12" height="10" rx="2" fill="{col}"/>'
+        )
+        lines.append(
+            f'  <text x="{leg_x + 17}" y="91" font-size="10.5" font-weight="600" '
+            f'fill="{C_TEXT}">{_esc(lbl)}</text>'
+        )
+        leg_x += max(106, len(lbl) * 6 + 24)
+
+    groups = [
+        (
+            "ID Pos R2",
+            [
+                (float(s0["id_holdout"]["pos_r2"]), f"{s0['id_holdout']['pos_r2']:.3f}", C_SLATE),
+                (float(s1["id_holdout"]["pos_r2"]), f"{s1['id_holdout']['pos_r2']:.3f}", C_BLUE),
+                (
+                    float(s2["id_metrics_after"]["pos_r2"]),
+                    f"{s2['id_metrics_after']['pos_r2']:.3f}",
+                    C_RED,
+                ),
+                (float(s4["id_holdout"]["pos_r2"]), f"{s4['id_holdout']['pos_r2']:.3f}", C_GREEN),
+            ],
+        ),
+        (
+            "ID Acc",
+            [
+                (float(s0["id_holdout"]["acc"]), f"{s0['id_holdout']['acc']:.2f}", C_SLATE),
+                (float(s1["id_holdout"]["acc"]), f"{s1['id_holdout']['acc']:.2f}", C_BLUE),
+                (
+                    float(s2["id_metrics_after"]["acc"]),
+                    f"{s2['id_metrics_after']['acc']:.2f}",
+                    C_RED,
+                ),
+                (float(s4["id_holdout"]["acc"]), f"{s4['id_holdout']['acc']:.2f}", C_GREEN),
+            ],
+        ),
+        (
+            "Obs-B eRank",
+            [
+                (
+                    float(s0["obs_b_holdout"]["erank_ratio"]),
+                    f"{s0['obs_b_holdout']['erank_ratio']:.2f}",
+                    C_SLATE,
+                ),
+                (
+                    float(s1["obs_b_holdout"]["erank_ratio"]),
+                    f"{s1['obs_b_holdout']['erank_ratio']:.2f}",
+                    C_BLUE,
+                ),
+                (0.0, "N/A", C_RED_BG),
+                (
+                    float(s4["obs_b_holdout"]["erank_ratio"]),
+                    f"{s4['obs_b_holdout']['erank_ratio']:.2f}",
+                    C_GREEN,
+                ),
+            ],
+        ),
+        (
+            "Dyn-OOD Pos R2",
+            [
+                (
+                    float(s0["dyn_ood_holdout"]["pos_r2"]),
+                    f"{s0['dyn_ood_holdout']['pos_r2']:.2f}",
+                    C_SLATE,
+                ),
+                (
+                    float(s1["dyn_ood_holdout"]["pos_r2"]),
+                    f"{s1['dyn_ood_holdout']['pos_r2']:.2f}",
+                    C_BLUE,
+                ),
+                (
+                    float(s2["ood_metrics_after"]["pos_r2"]),
+                    f"{s2['ood_metrics_after']['pos_r2']:.2f}*",
+                    C_RED,
+                ),
+                (
+                    float(s4["dyn_ood_holdout"]["pos_r2"]),
+                    f"{s4['dyn_ood_holdout']['pos_r2']:.3f}",
+                    C_GREEN,
+                ),
+            ],
+        ),
+    ]
+
+    gw = lw / len(groups)
+    bw = 25.0
+    for g_idx, (g_name, bars) in enumerate(groups):
+        gx_center = lx0 + gw * (g_idx + 0.5)
+        start_x = gx_center - (bw * 4 + 4 * 3) / 2.0
+        for b_idx, (val, label_txt, col) in enumerate(bars):
+            bx = start_x + b_idx * (bw + 4.0)
+            clamped = max(0.0, min(1.0, val))
+            bh = max(4.0, clamped * lh)
+            by = ly0 + lh - bh
+            stroke = C_RED if col == C_RED_BG else col
+            lines.append(
+                f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" '
+                f'rx="3" fill="{col}" stroke="{stroke}" stroke-width="1"/>'
+            )
+            lines.append(
+                f'  <text x="{bx + bw / 2.0:.1f}" y="{by - 6.0:.1f}" text-anchor="middle" '
+                f'font-size="8.5" font-weight="600" fill="{C_TEXT}">{_esc(label_txt)}</text>'
+            )
+        lines.append(
+            f'  <text x="{gx_center:.1f}" y="{ly0 + lh + 20}" text-anchor="middle" '
+            f'font-size="11" font-weight="600" fill="{C_TEXT}">{_esc(g_name)}</text>'
+        )
+
+    v1_mse = float(s1["dyn_ood_holdout"]["dyn_mse"])
+    v2_mse = float(s4["dyn_ood_holdout"]["dyn_mse"])
+    mse_drop_pct = (1.0 - v2_mse / max(v1_mse, 1e-9)) * 100.0
+    lines.append(
+        f'  <rect x="{lx0}" y="454" width="{lw}" height="82" rx="8" '
+        f'fill="#F8FAFC" stroke="{C_BORDER}" stroke-width="1"/>'
+    )
+    lines.append(
+        f'  <text x="{lx0 + 14}" y="476" font-size="11" font-weight="700" fill="{C_TEXT}">'
+        f"Sealed Pool-3 Dyn-OOD MSE: {v1_mse:.6f} (v1) -&gt; "
+        f'<tspan fill="{C_GREEN}">{v2_mse:.6f} (v2, -{mse_drop_pct:.1f}%)</tspan>'
+        " | Tol &lt;= 0.0150</text>"
+    )
+    lines.append(
+        f'  <text x="{lx0 + 14}" y="498" font-size="10.5" fill="{C_TEXT}">'
+        f"All 5 Sealed Splits Pass on v2: ID={s4['id_holdout']['acc']:.2f}, "
+        f"Obs-A={s4['obs_a_holdout']['acc']:.2f}, Obs-B={s4['obs_b_holdout']['acc']:.2f}, "
+        f"Obs-C={s4['obs_c_holdout']['acc']:.2f}, Dyn-OOD={s4['dyn_ood_holdout']['acc']:.2f}"
+        "</text>"
+    )
+    lines.append(
+        f'  <text x="{lx0 + 14}" y="520" font-size="9.8" fill="{C_MUTED}">'
+        "*naive_no_replay Dyn-OOD shown on Pool-2 before G3 rollback (ID Acc crashed 1.00 -&gt; "
+        "0.11; blocked from deployment).</text>"
+    )
+
+    # ------------------------------------------------------------------
+    # Right Panel: SHA-256 Weight Lifecycle & Atomic Rollback Ledger
+    # ------------------------------------------------------------------
+    rx0, ry0, rw = 648, 128, 540
+    lines.append(
+        f'  <text x="{rx0}" y="106" font-size="13.5" font-weight="700" fill="{C_TEXT}">'
+        "B. SlowLoopExecutor Transaction Ledger &amp; SHA-256 Lifecycle</text>"
+    )
+
+    id_b = s2["id_metrics_before"]
+    id_a = s2["id_metrics_after"]
+    cards = [
+        (
+            C_BLUE,
+            "#EFF6FF",
+            "1. Frozen Base v1 (jepa-sadl-dual16-cpu-v1)",
+            [
+                f"SHA-256: {lc['sha256_v1'][:24]}... (bit-exact match with v0.1.1)",
+                f"ID Hold-out: Acc={s1['id_holdout']['acc']:.4f}, "
+                f"Pos R2={s1['id_holdout']['pos_r2']:.4f}, Obs-A/B/C solved by outer harness",
+                f"EscalationTicket (Cycle {cl['consumed_ticket']['cycle']}): "
+                "120 leak-checked Pool-2 Dyn-OOD trajectories",
+            ],
+        ),
+        (
+            C_RED,
+            C_RED_BG,
+            "2. Negative Control: naive_no_replay -> REJECTED & ROLLED BACK",
+            [
+                f"Candidate SHA-256: {s2['candidate_sha256'][:24]}... "
+                f"(Pool-2=120, Pool-0 replay=0, {s2['elapsed_seconds']:.1f} s)",
+                f"Catastrophic ID Forgetting: Acc {id_b['acc']:.2f} -> {id_a['acc']:.4f}, "
+                f"Pos R2 {id_b['pos_r2']:.4f} -> {id_a['pos_r2']:.4f}",
+                f"Atomic Rollback Verified: active SHA-256 == "
+                f"{s2['final_active_sha256'][:24]}... (v1)",
+            ],
+        ),
+        (
+            C_GREEN,
+            C_GREEN_BG,
+            "3. Path B: controlled_slow_loop -> ACCEPTED & RE-FROZEN (v2)",
+            [
+                f"New SHA-256 v2: {lc['sha256_v2'][:24]}... "
+                f"(Pool-2=120, Pool-0 replay=640, {s3['elapsed_seconds']:.2f} s)",
+                f"Frozen Base v1 + Modular DynResidualAdapter "
+                f"(SADL k_tr={s3['ood_metrics_after']['k_tr']:.3f})",
+                f"ID Regression: 0.0000 | Sealed Pool-3 Dyn-OOD MSE={v2_mse:.6f} "
+                "| Post-v2 Ticket: None",
+            ],
+        ),
+    ]
+
+    cy = ry0
+    card_h = 114
+    gap = 26
+    for idx, (stroke_col, bg_col, heading, body_lines) in enumerate(cards):
+        lines.append(
+            f'  <rect x="{rx0}" y="{cy}" width="{rw}" height="{card_h}" rx="10" '
+            f'fill="{bg_col}" stroke="{stroke_col}" stroke-width="1.5"/>'
+        )
+        lines.append(
+            f'  <text x="{rx0 + 16}" y="{cy + 25}" font-size="12.2" font-weight="700" '
+            f'fill="{stroke_col}">{_esc(heading)}</text>'
+        )
+        for j, bl in enumerate(body_lines):
+            lines.append(
+                f'  <text x="{rx0 + 16}" y="{cy + 49 + j * 21}" font-size="10.4" '
+                f'font-weight="{"600" if j == 2 else "400"}" fill="{C_TEXT}">{_esc(bl)}</text>'
+            )
+        if idx < len(cards) - 1:
+            ax = rx0 + rw / 2.0
+            ay0 = cy + card_h + 2
+            ay1 = cy + card_h + gap - 3
+            lines.append(
+                f'  <line x1="{ax:.1f}" y1="{ay0}" x2="{ax:.1f}" y2="{ay1 - 5}" '
+                f'stroke="{C_AXIS}" stroke-width="2"/>'
+            )
+            lines.append(
+                f'  <polygon points="{ax:.1f},{ay1} {ax - 5:.1f},{ay1 - 8} '
+                f'{ax + 5:.1f},{ay1 - 8}" fill="{C_AXIS}"/>'
+            )
+        cy += card_h + gap
+
+    out_path.write_text(_svg_close(lines), encoding="utf-8")
+
+
 def validate_svg_xml(svg_path: Path) -> None:
     """Parse generated SVG with xml.etree.ElementTree to guarantee valid well-formed XML."""
     tree = ET.parse(svg_path)
@@ -936,6 +1212,13 @@ def main() -> int:
     generate_track1_figure(t1, outputs[0])
     generate_track2_erank_figure(t2, outputs[1])
     generate_track2_escalation_figure(t2, outputs[2])
+
+    cl_path = repo_root / "reports" / "track2_closed_loop_results.json"
+    if cl_path.is_file():
+        cl = json.loads(cl_path.read_text(encoding="utf-8"))
+        cl_fig = fig_dir / "track2_fast_slow_closed_loop.svg"
+        generate_track2_closed_loop_figure(cl, cl_fig)
+        outputs.append(cl_fig)
 
     for path in outputs:
         validate_svg_xml(path)

@@ -29,6 +29,11 @@ from phys_harness.protocol import (
     FrozenModelAdapter,
     GateCheckResult,
 )
+from phys_harness.slow_loop import (
+    SlowLoopExecutor,
+    WeightGateDecision,
+    WeightTransitionRecord,
+)
 from phys_harness.verifier import TwoStageHardGateVerifier, clamp
 
 __all__ = [
@@ -48,12 +53,15 @@ __all__ = [
     "HarnessAuditor",
     "HookCall",
     "OpenAICompatEvolver",
+    "SlowLoopExecutor",
     "TokenUsage",
     "TwoStageHardGateVerifier",
+    "WeightGateDecision",
+    "WeightTransitionRecord",
     "WorkspaceGitGate",
     "WorkspaceToolBox",
     "clamp",
     "should_accept_candidate",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -4,7 +4,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-42_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-47_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -108,6 +108,22 @@ flowchart TD
 
 ---
 
+## 快慢双环完整闭环（v0.2.0）：受控慢环执行器与新一代 SHA-256 重冻结
+
+`v0.2.0` 通过净室原语 `phys_harness.slow_loop.SlowLoopExecutor` 跑通完整的快慢双环闭环（零 LLM API 消耗，直接消费实盘归档的 `deepseek-reasoner` `EscalationTicket` 与已晋级外环 `harness.py`）。完整数学推导、门控账本与算力边界见 [reports/track2_closed_loop_report.md](reports/track2_closed_loop_report.md)（机器可读归档：[reports/track2_closed_loop_results.json](reports/track2_closed_loop_results.json)）。
+
+- **动力学可观性与贝叶斯冲突核查（路径 B 必然性）**：由于 Track 2 输入为 2 帧观测且边缘分布恒同 $P(X \mid \text{ID}) \equiv P(X \mid \text{Dyn-OOD})$，任意满足 `G3_id_zero_regression`（$\mathrm{MSE}_{\text{id}} \approx 0.0025$）的无条件单一预测头在 `Dyn-OOD` 上均受不可消除的贝叶斯/三角不等式下界约束 $\mathrm{MSE}_{\text{ood}} \ge 0.0172 > 0.0150$。我们在保持 `env.py` 零改动前提下采用 **路径 B**：比特级冻结 `v1` 基座并训练模块化动力学残差分支 `DynResidualAdapter`（仅消费 `120` 条 `Pool-2` 工单样本与 `Pool-0` SADL 回放，纯 CPU 仅耗时 `2.62 s`）。
+
+| 阶段 / 策略 | 当前生效 SHA-256 | 密封 `ID Hold-out`（`Acc` / `Pos R²`） | 密封 `Obs-A/B/C` Acc | 密封 `Dyn-OOD Hold-out`（`Pos R²` / `dyn_mse`） | 门控与升级协议判定 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`v1` + 快环外围 `harness.py`** | `ad9f102b...` (`v1`) | `1.0000` / `0.9413` | `1.00` / `1.00` / `1.00` | `-0.0889` / `0.032806` | 签发 `EscalationTicket`（Cycle 3，`120` 条 Pool-2 样本） |
+| **`naive_no_replay`（反面无回放对照）** | `9a302e68...` → **`ad9f102b...`** | `0.1062` / `0.2909` *(灾难性遗忘)* | *(拦截未部署)* | `0.5006` / `0.015975` *(Pool-2)* | **被 `G3` 门控拒收**，原子回滚恢复比特级 `v1` |
+| **`controlled_slow_loop`（`v2` + 外环联合）** | **`82e88561...` (`v2`)** | **`1.0000` / `0.9413`** *(精确 `0.0000` 退化)* | **`1.00` / `1.00` / `1.00`** | **`0.7685` / `0.006974`** *(`-78.7%` MSE)* | **验收晋级并重冻结**，复核 `EscalationTicket`：**`None`** |
+
+![Track 2 快慢双环完整闭环](reports/figures/track2_fast_slow_closed_loop.svg)
+
+---
+
 ## 三个第一性原理核心实证洞见
 
 1. **Track 1 $SO(3)$ 规范不变性势垒（已核查 100% 良定）**：
@@ -127,7 +143,7 @@ flowchart TD
 
 ## 5 分钟快速上手与复现指南
 
-### 1. 安装与运行 42 项零 API 单元测试（Windows PowerShell / 纯 CPU）
+### 1. 安装与运行 47 项零 API 单元测试（Windows PowerShell / 纯 CPU）
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -149,8 +165,9 @@ $env:PYTHONUTF8 = "1"
 # Track 1：官方 nuScenes v1.0-mini 实盘 static vs. flywheel 双对照
 .\.venv\Scripts\python.exe -m tracks.track1_nuscenes_calib.run_benchmark --data-root data/nuscenes_mini --mode both --max-cycles 5 --post-reflow-max-cycles 4 --patience 2
 
-# Track 2：零 API 四项硬事实干跑
+# Track 2：零 API 四项硬事实干跑与 v0.2.0 快慢双环完整闭环
 .\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode dry-run
+.\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode closed-loop
 
 # Track 2：实盘 LLM 双闭环（live-obs + live-dyn）
 .\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode live-all --max-cycles 5 --patience 2

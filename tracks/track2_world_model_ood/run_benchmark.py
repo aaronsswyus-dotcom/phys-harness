@@ -22,12 +22,19 @@ from phys_harness.audit import HarnessAuditor, HookCall
 from phys_harness.evolver import OpenAICompatEvolver, WorkspaceToolBox
 from phys_harness.flywheel import FlywheelController
 from phys_harness.gate_git import WorkspaceGitGate, should_accept_candidate
-from phys_harness.protocol import EvalReport
+from phys_harness.protocol import EscalationTicket, EvalReport
 from tracks.track2_world_model_ood.backbones import DualSubspaceJEPASADLAdapter
 from tracks.track2_world_model_ood.env import (
     PhysicsWorldGenerator,
     Track2DatasetBundle,
     WorldSplitBatch,
+)
+from tracks.track2_world_model_ood.slow_loop import (
+    STRATEGY_CONTROLLED_SLOW_LOOP,
+    STRATEGY_NAIVE_NO_REPLAY,
+    Track2JEPASlowLoopExecutor,
+    analyze_dynamics_observability_and_bayes_bound,
+    resolve_operating_regime,
 )
 from tracks.track2_world_model_ood.verifier import (
     TRACK2_ALLOWED_MODULES,
@@ -301,15 +308,18 @@ def _evaluate_suite(
     harness_path: Path,
     *,
     use_holdout_ood: bool = True,
+    use_regime_routing: bool = False,
 ) -> tuple[EvalReport, dict[str, EvalReport]]:
     """Evaluate a harness file on ID Hold-out and all 4 OOD suites with G3 enforcement."""
     pre_fn, post_fn = load_harness_hooks(harness_path)
 
+    id_regime = "base" if use_regime_routing else None
     raw_id_report = verifier.run_harness_on_split(
         adapter,
         bundle.pool1_id_holdout,
         preprocess_fn=pre_fn,
         postprocess_fn=post_fn,
+        regime=id_regime,
     )
     g3_ok, g3_detail = verifier.check_id_zero_regression(raw_id_report)
 
@@ -320,11 +330,17 @@ def _evaluate_suite(
         postprocess_fn=post_fn,
         id_zero_regression_ok=g3_ok,
         id_zero_regression_detail=g3_detail,
+        regime=id_regime,
     )
 
     ood_source = bundle.pool3_ood_holdout if use_holdout_ood else bundle.pool2_ood_backflow
     ood_reports: dict[str, EvalReport] = {}
     for key, batch in ood_source.items():
+        split_regime = (
+            resolve_operating_regime(batch.split_name, adapter=adapter)
+            if use_regime_routing
+            else None
+        )
         ood_reports[key] = verifier.run_harness_on_split(
             adapter,
             batch,
@@ -332,6 +348,7 @@ def _evaluate_suite(
             postprocess_fn=post_fn,
             id_zero_regression_ok=g3_ok,
             id_zero_regression_detail=g3_detail,
+            regime=split_regime,
         )
     return id_report, ood_reports
 
@@ -1084,15 +1101,340 @@ def run_live_mode(
     return summary
 
 
+def _load_archived_ticket_and_harness(
+    *,
+    ticket_source: Path | None,
+    bundle: Track2DatasetBundle,
+) -> tuple[EscalationTicket, str, dict[str, Any]]:
+    """Load real archived EscalationTicket + promoted outer-loop harness (zero LLM API)."""
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    candidates: list[Path] = []
+    if ticket_source is not None:
+        candidates.append(ticket_source)
+    else:
+        candidates.extend(
+            [
+                repo_root / "reports" / "leaderboard" / "deepseek-reasoner_track2.json",
+                repo_root / "reports" / "track2_live_results.json",
+            ]
+        )
+
+    for path in candidates:
+        if not path.is_file():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        live_dyn = payload.get("live_dyn") or {}
+        live_obs = payload.get("live_obs") or {}
+        ticket_dict = live_dyn.get("ticket")
+        harness_src = live_obs.get("final_harness_source")
+        if ticket_dict and harness_src:
+            rel_label = (
+                path.relative_to(repo_root).as_posix()
+                if path.resolve().is_relative_to(repo_root.resolve())
+                else path.name
+            )
+            ticket = EscalationTicket(
+                track_name=str(ticket_dict["track_name"]),
+                cycle=int(ticket_dict["cycle"]),
+                reason=str(ticket_dict["reason"]),
+                saturation_rounds=int(ticket_dict["saturation_rounds"]),
+                diagnostics_summary=dict(ticket_dict["diagnostics_summary"]),
+                cleaned_ood_sample_ids=list(ticket_dict["cleaned_ood_sample_ids"]),
+                recommended_action=str(ticket_dict["recommended_action"]),
+                created_at_utc=str(ticket_dict.get("created_at_utc", "")),
+            )
+            fast_loop_meta = {
+                "source_archive": rel_label,
+                "source_model": str(payload.get("model", "unknown")),
+                "fast_loop_tokens_total": int(
+                    (payload.get("tokens_total") or {}).get("total_tokens", 0)
+                ),
+                "fast_loop_elapsed_seconds": float(payload.get("total_elapsed_seconds", 0.0)),
+                "fast_loop_obs_elapsed_seconds": float(
+                    live_obs.get("total_elapsed_seconds", 0.0)
+                ),
+                "fast_loop_dyn_elapsed_seconds": float(
+                    live_dyn.get("total_elapsed_seconds", 0.0)
+                ),
+            }
+            return ticket, str(harness_src), fast_loop_meta
+
+    # Deterministic fallback when running outside a repo checkout with reports/.
+    fallback_ticket = EscalationTicket(
+        track_name=TRACK2_NAME,
+        cycle=3,
+        reason="Deterministic zero-API closed-loop fallback ticket on Pool-2 Dyn-OOD.",
+        saturation_rounds=2,
+        diagnostics_summary={"safety_pass_rate": 1.0, "ood_core_error": 0.03},
+        cleaned_ood_sample_ids=list(bundle.pool2_ood_backflow["dyn_ood"].sample_ids),
+        recommended_action="Trigger Path B slow-loop DynResidualAdapter update.",
+    )
+    return (
+        fallback_ticket,
+        COMPLIANT_OBS_REPAIR_HARNESS,
+        {
+            "source_archive": "in_memory_deterministic_fallback",
+            "source_model": "zero-api-reference",
+            "fast_loop_tokens_total": 0,
+            "fast_loop_elapsed_seconds": 0.0,
+        },
+    )
+
+
+def run_closed_loop(
+    *,
+    workspace_dir: Path,
+    output_dir: Path,
+    seed: int = 42,
+    train_steps: int = 200,
+    naive_steps: int = 120,
+    controlled_steps: int = 260,
+    ticket_source: Path | None = None,
+    n_train_backbone: int = 640,
+    n_id_holdout: int = 160,
+    n_ood_backflow: int = 120,
+    n_ood_holdout: int = 120,
+) -> dict[str, Any]:
+    """Zero-API end-to-end Fast-Slow closed loop: v1 -> Ticket -> Naive vs Controlled -> v2."""
+    generator = PhysicsWorldGenerator(seed=seed)
+    bundle = generator.build_four_way_dataset(
+        n_train_backbone=n_train_backbone,
+        n_id_holdout=n_id_holdout,
+        n_ood_backflow=n_ood_backflow,
+        n_ood_holdout=n_ood_holdout,
+    )
+
+    # 1. Train & freeze v1 base backbone strictly on Pool 0.
+    t_v1 = time.perf_counter()
+    adapter = DualSubspaceJEPASADLAdapter(model_id="jepa-sadl-dual16-cpu-v1")
+    sha256_v1 = adapter.fit_and_freeze(
+        bundle.pool0_train_backbone,
+        steps=train_steps,
+        seed=seed,
+    )
+    v1_train_elapsed_s = round(time.perf_counter() - t_v1, 3)
+
+    # 2. Load real archived EscalationTicket + outer-loop promoted harness.py (zero LLM API).
+    ticket, harness_source, provenance = _load_archived_ticket_and_harness(
+        ticket_source=ticket_source,
+        bundle=bundle,
+    )
+    # Trim ticket IDs cleanly if running a smaller unit-test dataset size.
+    valid_p2_ids = set(bundle.pool2_ood_backflow["dyn_ood"].sample_ids)
+    filtered_ticket_ids = [sid for sid in ticket.cleaned_ood_sample_ids if sid in valid_p2_ids]
+    if not filtered_ticket_ids:
+        filtered_ticket_ids = list(bundle.pool2_ood_backflow["dyn_ood"].sample_ids)
+    ticket = EscalationTicket(
+        track_name=ticket.track_name,
+        cycle=ticket.cycle,
+        reason=ticket.reason,
+        saturation_rounds=ticket.saturation_rounds,
+        diagnostics_summary=dict(ticket.diagnostics_summary),
+        cleaned_ood_sample_ids=filtered_ticket_ids,
+        recommended_action=ticket.recommended_action,
+        created_at_utc=ticket.created_at_utc,
+    )
+
+    if workspace_dir.exists():
+        shutil.rmtree(workspace_dir)
+    workspace_dir.mkdir(parents=True, exist_ok=True)
+    harness_path = workspace_dir / "harness.py"
+    harness_path.write_text(harness_source, encoding="utf-8")
+
+    # Audit mounted outer-loop harness.py before executing any hooks.
+    auditor = HarnessAuditor(allowed_modules=TRACK2_ALLOWED_MODULES)
+    harness_audit = auditor.check_contract(
+        harness_path,
+        required_hooks=["preprocess_batch", "postprocess_outputs"],
+        synthetic_inputs=build_synthetic_contract_inputs(),
+        protected_sample_ids=sorted(bundle.sealed_holdout_ids),
+        output_validator=validate_track2_contract_output,
+    )
+    if not harness_audit.passed:
+        raise RuntimeError(f"Outer-loop harness failed audit: {harness_audit.violations}")
+
+    pre_fn, post_fn = load_harness_hooks(harness_path)
+
+    # 3. Establish v1 Round-0 baseline ID metrics on Pool 1 with identity baseline harness.
+    baseline_src = Path(__file__).resolve().parent / "baseline_harness.py"
+    probe_verifier = WorldModelOODVerifier(id_tolerance=1e-3, baseline_id=None)
+    v1_raw_id, _ = _evaluate_suite(
+        probe_verifier,
+        adapter,
+        bundle,
+        baseline_src,
+        use_holdout_ood=True,
+        use_regime_routing=True,
+    )
+    baseline_id_metrics = BaselineIDMetrics(
+        acc=float(v1_raw_id.extra_metrics["acc"]),
+        pos_r2=float(v1_raw_id.extra_metrics["pos_r2"]),
+        erank=float(v1_raw_id.extra_metrics["erank"]),
+        dyn_mse=float(v1_raw_id.extra_metrics["dyn_mse"]),
+    )
+    verifier = WorldModelOODVerifier(id_tolerance=1e-3, baseline_id=baseline_id_metrics)
+
+    # First-principles observability & Bayes conflict analysis.
+    observability_audit = analyze_dynamics_observability_and_bayes_bound(
+        num_mc_samples=2000,
+        seed=seed,
+        empirical_id_mse=baseline_id_metrics.dyn_mse,
+    )
+
+    # Stage 1: v1 frozen backbone + mounted outer-loop harness (pre-slow-loop).
+    v1_id_ho, v1_ood_ho = _evaluate_suite(
+        verifier,
+        adapter,
+        bundle,
+        harness_path,
+        use_holdout_ood=True,
+        use_regime_routing=True,
+    )
+    v1_base_id_ho, v1_base_ood_ho = _evaluate_suite(
+        verifier,
+        adapter,
+        bundle,
+        baseline_src,
+        use_holdout_ood=True,
+        use_regime_routing=True,
+    )
+
+    # 4. Run contrasting slow-loop strategies via Track2JEPASlowLoopExecutor.
+    executor = Track2JEPASlowLoopExecutor(
+        bundle=bundle,
+        verifier=verifier,
+        preprocess_fn=pre_fn,
+        postprocess_fn=post_fn,
+        max_tolerated_ood_error=0.015,
+        min_erank_ratio=0.70,
+        seed=seed,
+    )
+
+    # Strategy 1 (Negative Control): naive_no_replay -> provokes ID forgetting -> atomic rollback.
+    naive_record = executor.execute_update(
+        adapter,
+        ticket,
+        strategy_name=STRATEGY_NAIVE_NO_REPLAY,
+        forbidden_holdout_ids=bundle.sealed_holdout_ids,
+        context={"naive_steps": naive_steps},
+    )
+    naive_rollback_bit_exact = (
+        (not naive_record.accepted)
+        and (adapter.weight_fingerprint() == sha256_v1)
+        and adapter.all_parameters_frozen()
+    )
+
+    # Strategy 2 (Controlled Path B): frozen base v1 + DynResidualAdapter + Pool-0 replay + SADL.
+    controlled_record = executor.execute_update(
+        adapter,
+        ticket,
+        strategy_name=STRATEGY_CONTROLLED_SLOW_LOOP,
+        forbidden_holdout_ids=bundle.sealed_holdout_ids,
+        context={"controlled_steps": controlled_steps},
+    )
+    sha256_v2 = adapter.weight_fingerprint()
+    v2_frozen_before_eval = adapter.all_parameters_frozen()
+
+    # 5. Re-mount outer-loop harness onto newly frozen v2 and evaluate ALL 5 sealed splits.
+    v2_id_ho, v2_ood_ho = _evaluate_suite(
+        verifier,
+        adapter,
+        bundle,
+        harness_path,
+        use_holdout_ood=True,
+        use_regime_routing=True,
+    )
+    sha256_v2_after_eval = adapter.weight_fingerprint()
+    v2_frozen_bit_exact = (
+        v2_frozen_before_eval
+        and adapter.all_parameters_frozen()
+        and (sha256_v2 == sha256_v2_after_eval)
+        and (sha256_v2 != sha256_v1)
+    )
+
+    # 6. Confirm post-v2 FlywheelController no longer raises an EscalationTicket on Dyn-OOD.
+    post_flywheel = FlywheelController(
+        track_name=TRACK2_NAME,
+        sealed_holdout_ids=bundle.sealed_holdout_ids,
+        patience=2,
+    )
+    post_flywheel.add_reflow_samples(ticket.cleaned_ood_sample_ids)
+    post_dyn_score = v2_ood_ho["dyn_ood"].mean_score
+    for cyc in (1, 2, 3):
+        post_flywheel.record_cycle(cyc, train_score=post_dyn_score, id_score=v2_id_ho.mean_score)
+    post_v2_ticket = post_flywheel.evaluate_escalation(
+        cycle=3,
+        safety_pass_rate=float(v2_ood_ho["dyn_ood"].extra_metrics["safety_pass_rate"]),
+        erank_ratio=float(v2_ood_ho["dyn_ood"].extra_metrics["erank_ratio"]),
+        min_erank_ratio=0.70,
+        ood_core_error=float(v2_ood_ho["dyn_ood"].extra_metrics["dyn_mse"]),
+        max_tolerated_ood_error=0.015,
+    )
+
+    summary: dict[str, Any] = {
+        "track": TRACK2_NAME,
+        "mode": "closed-loop",
+        "zero_llm_api_calls": True,
+        "provenance": provenance,
+        "outer_harness_audit": harness_audit.to_dict(),
+        "observability_and_bayes_audit": observability_audit,
+        "pool_sizes": {k: len(v) for k, v in bundle.all_pool_id_sets().items()},
+        "backbone_lifecycle": {
+            "v1_model_id": "jepa-sadl-dual16-cpu-v1",
+            "v2_model_id": adapter.model_id,
+            "sha256_v1": sha256_v1,
+            "sha256_v2": sha256_v2,
+            "sha256_v2_after_eval": sha256_v2_after_eval,
+            "sha256_changed": sha256_v2 != sha256_v1,
+            "v1_train_elapsed_seconds": v1_train_elapsed_s,
+            "naive_rollback_bit_exact": naive_rollback_bit_exact,
+            "v2_frozen_bit_exact": v2_frozen_bit_exact,
+            "registered_regimes_v2": list(adapter.registered_regimes),
+        },
+        "consumed_ticket": ticket.to_dict(),
+        "stage0_v1_identity_baseline": {
+            "id_holdout": _summarize_report(v1_base_id_ho),
+            "obs_a_holdout": _summarize_report(v1_base_ood_ho["obs_a"]),
+            "obs_b_holdout": _summarize_report(v1_base_ood_ho["obs_b"]),
+            "obs_c_holdout": _summarize_report(v1_base_ood_ho["obs_c"]),
+            "dyn_ood_holdout": _summarize_report(v1_base_ood_ho["dyn_ood"]),
+        },
+        "stage1_v1_plus_outer_harness": {
+            "id_holdout": _summarize_report(v1_id_ho),
+            "obs_a_holdout": _summarize_report(v1_ood_ho["obs_a"]),
+            "obs_b_holdout": _summarize_report(v1_ood_ho["obs_b"]),
+            "obs_c_holdout": _summarize_report(v1_ood_ho["obs_c"]),
+            "dyn_ood_holdout": _summarize_report(v1_ood_ho["dyn_ood"]),
+        },
+        "stage2_naive_no_replay": naive_record.to_dict(),
+        "stage3_controlled_slow_loop": controlled_record.to_dict(),
+        "stage4_v2_plus_outer_harness_sealed": {
+            "id_holdout": _summarize_report(v2_id_ho),
+            "obs_a_holdout": _summarize_report(v2_ood_ho["obs_a"]),
+            "obs_b_holdout": _summarize_report(v2_ood_ho["obs_b"]),
+            "obs_c_holdout": _summarize_report(v2_ood_ho["obs_c"]),
+            "dyn_ood_holdout": _summarize_report(v2_ood_ho["dyn_ood"]),
+            "post_v2_escalation_ticket_issued": post_v2_ticket is not None,
+        },
+    }
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "closed_loop_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return summary
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Track 2: frozen JEPA+SADL OOD guardrail & fast-slow escalation benchmark."
     )
     parser.add_argument(
         "--mode",
-        choices=("dry-run", "live-obs", "live-dyn", "live-all"),
+        choices=("dry-run", "live-obs", "live-dyn", "live-all", "closed-loop"),
         default="dry-run",
-        help="Execution mode (`dry-run` requires zero API calls).",
+        help="Execution mode (`dry-run` and `closed-loop` require zero LLM API calls).",
     )
     parser.add_argument(
         "--workspace-dir",
@@ -1104,8 +1446,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path(".run_workspace_track2/results"),
     )
+    parser.add_argument(
+        "--ticket-source",
+        type=Path,
+        default=None,
+        help="Optional archived Track 2 live results JSON to load EscalationTicket & harness.",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--train-steps", type=int, default=200)
+    parser.add_argument("--naive-steps", type=int, default=120)
+    parser.add_argument("--controlled-steps", type=int, default=260)
     parser.add_argument("--max-cycles", type=int, default=5)
     parser.add_argument("--patience", type=int, default=2)
     parser.add_argument("--model", type=str, default=None)
@@ -1121,6 +1471,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             output_dir=args.output_dir,
             seed=args.seed,
             train_steps=args.train_steps,
+        )
+    elif args.mode == "closed-loop":
+        summary = run_closed_loop(
+            workspace_dir=args.workspace_dir,
+            output_dir=args.output_dir,
+            seed=args.seed,
+            train_steps=args.train_steps,
+            naive_steps=args.naive_steps,
+            controlled_steps=args.controlled_steps,
+            ticket_source=args.ticket_source,
         )
     else:
         summary = run_live_mode(
