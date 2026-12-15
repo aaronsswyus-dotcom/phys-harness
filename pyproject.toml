@@ -28,7 +28,6 @@ track1 = [
 ]
 track2 = [
     "torch>=2.2",
-    "torchvision>=0.17",
 ]
 
 [tool.setuptools.packages.find]
