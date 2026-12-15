@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phys-harness"
+version = "0.1.0"
+description = "Clean-room deterministic physical-constraint harness RSI SDK with frozen world-model adapters and fast-slow escalation protocol."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "phys-harness contributors" }
+]
+dependencies = [
+    "numpy>=1.26",
+    "openai>=1.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+track1 = [
+    "scipy>=1.12",
+    "opencv-python-headless>=4.9",
+    "nuscenes-devkit>=1.1",
+]
+track2 = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["phys_harness*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

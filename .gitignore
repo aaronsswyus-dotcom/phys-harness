@@ -1,0 +1,28 @@
+# Secrets & environment
+.env
+
+# Virtual environments
+.venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Test & lint caches
+.pytest_cache/
+.ruff_cache/
+
+# Runtime workspaces & datasets
+.run_workspace*/
+data/
+
+# Model weights & archives
+*.pt
+*.pth
+*.tar
+*.tgz
+*.zip
