@@ -25,7 +25,6 @@ dev = [
 track1 = [
     "scipy>=1.12",
     "opencv-python-headless>=4.9",
-    "nuscenes-devkit>=1.1",
 ]
 track2 = [
     "torch>=2.2",
@@ -45,4 +44,5 @@ select = ["E", "F", "I", "W", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"

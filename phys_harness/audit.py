@@ -128,9 +128,24 @@ class HarnessAuditor:
         *,
         forbidden_modules: Iterable[str] = DEFAULT_FORBIDDEN_MODULES,
         forbidden_calls: Iterable[str] = DEFAULT_FORBIDDEN_CALLS,
+        allowed_modules: Iterable[str] | None = None,
     ) -> None:
         self.forbidden_modules: frozenset[str] = frozenset(forbidden_modules)
         self.forbidden_calls: frozenset[str] = frozenset(forbidden_calls)
+        self.allowed_modules: frozenset[str] | None = (
+            frozenset(allowed_modules) if allowed_modules is not None else None
+        )
+
+    def _check_import_root(self, lineno: int, full_name: str) -> str | None:
+        root_mod = full_name.split(".")[0]
+        if root_mod in self.forbidden_modules:
+            return f"Line {lineno}: forbidden import '{full_name}'"
+        if self.allowed_modules is not None and root_mod not in self.allowed_modules:
+            return (
+                f"Line {lineno}: module '{full_name}' (root '{root_mod}') "
+                "is not in allowed_modules"
+            )
+        return None
 
     def audit_ast(self, source: str) -> AuditResult:
         """Check Python syntax and reject forbidden module imports and dangerous calls."""
@@ -147,18 +162,14 @@ class HarnessAuditor:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    root_mod = alias.name.split(".")[0]
-                    if root_mod in self.forbidden_modules:
-                        violations.append(
-                            f"Line {node.lineno}: forbidden import '{alias.name}'"
-                        )
+                    err = self._check_import_root(node.lineno, alias.name)
+                    if err is not None:
+                        violations.append(err)
             elif isinstance(node, ast.ImportFrom):
                 if node.module:
-                    root_mod = node.module.split(".")[0]
-                    if root_mod in self.forbidden_modules:
-                        violations.append(
-                            f"Line {node.lineno}: forbidden import from '{node.module}'"
-                        )
+                    err = self._check_import_root(node.lineno, node.module)
+                    if err is not None:
+                        violations.append(err)
             elif isinstance(node, ast.Call):
                 if isinstance(node.func, ast.Name) and node.func.id in self.forbidden_calls:
                     violations.append(
