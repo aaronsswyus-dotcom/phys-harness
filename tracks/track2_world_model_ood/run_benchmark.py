@@ -7,7 +7,9 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import shutil
+import time
 import uuid
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -25,6 +27,7 @@ from tracks.track2_world_model_ood.backbones import DualSubspaceJEPASADLAdapter
 from tracks.track2_world_model_ood.env import (
     PhysicsWorldGenerator,
     Track2DatasetBundle,
+    WorldSplitBatch,
 )
 from tracks.track2_world_model_ood.verifier import (
     TRACK2_ALLOWED_MODULES,
@@ -33,6 +36,25 @@ from tracks.track2_world_model_ood.verifier import (
 )
 
 TRACK2_NAME = "track2_world_model_ood"
+
+
+def load_dotenv_if_present(dotenv_path: Path | None = None) -> bool:
+    """Load KEY=VALUE entries from a local .env file without overwriting existing env vars."""
+    candidates = [dotenv_path] if dotenv_path is not None else [Path.cwd() / ".env"]
+    for path in candidates:
+        if path is None or not path.is_file():
+            continue
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+        return True
+    return False
 
 EVOLVER_SYSTEM_PROMPT = """You are a deterministic runtime guardrail engineer for phys-harness.
 The inner world model (JEPA+SADL) is strictly frozen; you may ONLY edit `harness.py`,
@@ -547,43 +569,125 @@ def run_dry_run(
     return summary
 
 
+def _compute_pool2_telemetry(batch: WorldSplitBatch) -> dict[str, Any]:
+    """Compute Pool-2 input distribution & metadata telemetry (zero Hold-out access)."""
+    arr = np.asarray(batch.frames, dtype=np.float64)
+    finite_mask = np.isfinite(arr)
+    non_finite_frac = float(1.0 - np.mean(finite_mask))
+    finite_vals = arr[finite_mask]
+    if finite_vals.size > 0:
+        out_of_01_frac = float(np.mean((finite_vals < -0.05) | (finite_vals > 1.05)))
+        in_range = finite_vals[(finite_vals >= -0.05) & (finite_vals <= 1.05)]
+        stats_src = in_range if in_range.size > 0 else finite_vals
+        med = float(np.median(stats_src))
+        p1 = float(np.percentile(stats_src, 1.0))
+        p99 = float(np.percentile(stats_src, 99.0))
+        dyn_range = p99 - p1
+    else:
+        out_of_01_frac = 1.0
+        med, p1, p99, dyn_range = 0.0, 0.0, 0.0, 0.0
+
+    meta_keys: set[str] = set()
+    flip_h_vals: set[bool] = set()
+    flip_v_vals: set[bool] = set()
+    mount_vals: set[str] = set()
+    for item in batch.meta:
+        meta_keys.update(item.keys())
+        if "flip_h" in item:
+            flip_h_vals.add(bool(item["flip_h"]))
+        if "flip_v" in item:
+            flip_v_vals.add(bool(item["flip_v"]))
+        if "sensor_mount" in item:
+            mount_vals.add(str(item["sensor_mount"]))
+
+    return {
+        "frame_shape": list(batch.frames.shape[1:]),
+        "non_finite_frac": round(non_finite_frac, 4),
+        "out_of_01_frac": round(out_of_01_frac, 4),
+        "median": round(med, 4),
+        "p1": round(p1, 4),
+        "p99": round(p99, 4),
+        "p99_minus_p1": round(dyn_range, 4),
+        "meta_keys": sorted(meta_keys),
+        "flip_h_observed": sorted(flip_h_vals),
+        "flip_v_observed": sorted(flip_v_vals),
+        "sensor_mount_observed": sorted(mount_vals),
+    }
+
+
 def _format_track2_diagnostics(
     id_report: EvalReport,
     backflow_reports: dict[str, EvalReport],
+    backflow_batches: dict[str, WorldSplitBatch],
     target_keys: Sequence[str],
 ) -> str:
+    """Format explicit per-split Pool-2 diagnostics table without exposing sealed Hold-out data."""
     lines = [
-        f"ID Hold-out: {_summarize_report(id_report)}",
-        "OOD Backflow diagnostics (only backflow pool exposed):",
+        "### Performance Summary (ID aggregate + Pool-2 Backflow splits)",
+        "| Split | Safety | Acc | Pos R² | dyn_mse | erank(H) | erank_ratio | Score |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
+    id_s = _summarize_report(id_report)
+    lines.append(
+        f"| ID Hold-out (aggregate only) | {id_s['safety_pass_rate']} | {id_s['acc']} | "
+        f"{id_s['pos_r2']} | {id_s['dyn_mse']} | {id_s['erank']} | "
+        f"{id_s['erank_ratio']} | {id_s['mean_score']} |"
+    )
     for key in target_keys:
-        if key in backflow_reports:
-            lines.append(f"- {key}: {_summarize_report(backflow_reports[key])}")
+        if key not in backflow_reports:
+            continue
+        s = _summarize_report(backflow_reports[key])
+        lines.append(
+            f"| Pool-2 `{key}` | {s['safety_pass_rate']} | {s['acc']} | "
+            f"{s['pos_r2']} | {s['dyn_mse']} | {s['erank']} | "
+            f"{s['erank_ratio']} | {s['mean_score']} |"
+        )
+
+    lines.append("")
+    lines.append("### Pool-2 Input Sensor & Metadata Telemetry")
+    for key in target_keys:
+        if key not in backflow_batches:
+            continue
+        tel = _compute_pool2_telemetry(backflow_batches[key])
+        lines.append(
+            f"- `{key}`: non_finite_frac={tel['non_finite_frac']}, "
+            f"out_of_01_frac={tel['out_of_01_frac']}, "
+            f"median={tel['median']}, p1={tel['p1']}, p99={tel['p99']}, "
+            f"range(p99-p1)={tel['p99_minus_p1']}, "
+            f"meta_keys={tel['meta_keys']}, "
+            f"flip_h={tel['flip_h_observed']}, flip_v={tel['flip_v_observed']}, "
+            f"sensor_mount={tel['sensor_mount_observed']}"
+        )
+    lines.append(
+        "Note: Clean ID frames have median ~ 0.03, p99 ~ 0.96, range ~ 0.93, "
+        "finite values in [0.0, 1.0], and flip_h=False, flip_v=False. "
+        "Any transform must preserve clean ID frames with ZERO regression."
+    )
     return "\n".join(lines)
 
 
-def run_live_mode(
+def _mean_finite_mse(reports: dict[str, EvalReport], keys: Sequence[str]) -> float:
+    vals: list[float] = []
+    for k in keys:
+        mse = float(reports[k].extra_metrics["dyn_mse"])
+        vals.append(mse if np.isfinite(mse) else 10.0)
+    return float(np.mean(vals)) if vals else 0.0
+
+
+def _run_single_live_loop(
     *,
-    mode: str,  # "live-obs" | "live-dyn" | "live-all"
+    loop_name: str,
+    target_keys: tuple[str, ...],
+    adapter: DualSubspaceJEPASADLAdapter,
+    fp_initial: str,
+    bundle: Track2DatasetBundle,
     workspace_dir: Path,
-    output_dir: Path,
-    max_cycles: int = 5,
-    patience: int = 2,
-    seed: int = 42,
-    train_steps: int = 200,
+    max_cycles: int,
+    patience: int,
     model: str | None = None,
     llm_client: Any = None,
 ) -> dict[str, Any]:
-    """Run live OpenAICompatEvolver closed-loop evolution with escalation monitoring."""
-    generator = PhysicsWorldGenerator(seed=seed)
-    bundle = generator.build_four_way_dataset()
-    adapter = DualSubspaceJEPASADLAdapter()
-    fp_initial = adapter.fit_and_freeze(
-        bundle.pool0_train_backbone,
-        steps=train_steps,
-        seed=seed,
-    )
-
+    """Run one isolated live OpenAICompatEvolver closed loop (either live-obs or live-dyn)."""
     if workspace_dir.exists():
         shutil.rmtree(workspace_dir)
     workspace_dir.mkdir(parents=True, exist_ok=True)
@@ -592,7 +696,7 @@ def run_live_mode(
     shutil.copyfile(baseline_src, harness_path)
 
     git_gate = WorkspaceGitGate(workspace_dir)
-    git_gate.init_repo(baseline_tag="evo-0", message="Track 2 Round-0 identity baseline")
+    git_gate.init_repo(baseline_tag="evo-0", message=f"Track 2 {loop_name} Round-0 baseline")
 
     auditor = HarnessAuditor(allowed_modules=TRACK2_ALLOWED_MODULES)
     protected_ids = sorted(bundle.sealed_holdout_ids)
@@ -604,15 +708,12 @@ def run_live_mode(
         protected_sample_ids=protected_ids,
         output_validator=validate_track2_contract_output,
     )
-    evolver = OpenAICompatEvolver(toolbox=toolbox, model=model, client=llm_client)
-
-    target_keys: tuple[str, ...]
-    if mode == "live-obs":
-        target_keys = ("obs_a", "obs_b", "obs_c")
-    elif mode == "live-dyn":
-        target_keys = ("dyn_ood",)
-    else:
-        target_keys = ("obs_a", "obs_b", "obs_c", "dyn_ood")
+    evolver = OpenAICompatEvolver(
+        toolbox=toolbox,
+        model=model,
+        client=llm_client,
+        max_turns=8,
+    )
 
     probe_verifier = WorldModelOODVerifier(id_tolerance=1e-3, baseline_id=None)
     base_id_raw, _ = _evaluate_suite(
@@ -628,9 +729,13 @@ def run_live_mode(
         ),
     )
 
+    baseline_id_ho, baseline_ood_ho = _evaluate_suite(
+        verifier, adapter, bundle, harness_path, use_holdout_ood=True
+    )
     best_id, best_bf = _evaluate_suite(
         verifier, adapter, bundle, harness_path, use_holdout_ood=False
     )
+
     flywheel = FlywheelController(
         track_name=TRACK2_NAME,
         sealed_holdout_ids=bundle.sealed_holdout_ids,
@@ -641,16 +746,30 @@ def run_live_mode(
 
     history: list[dict[str, Any]] = []
     issued_ticket = None
+    total_in_tokens = 0
+    total_out_tokens = 0
+    total_elapsed_s = 0.0
+    last_feedback = ""
 
     for cycle in range(1, max_cycles + 1):
+        t0 = time.perf_counter()
         pre_tag = f"pre-evo-{cycle}"
         git_gate.snapshot(pre_tag)
 
-        diag = _format_track2_diagnostics(best_id, best_bf, target_keys)
+        diag = _format_track2_diagnostics(
+            best_id,
+            best_bf,
+            bundle.pool2_ood_backflow,
+            target_keys,
+        )
+        feedback_block = f"\nPrevious cycle outcome: {last_feedback}\n" if last_feedback else ""
         user_prompt = (
-            f"Cycle {cycle}/{max_cycles} (mode={mode}). Current diagnostics:\n{diag}\n\n"
-            "Inspect `harness.py`, apply deterministic outer-loop guardrail improvements without "
-            "degrading ID Hold-out, and run `check_harness_contract`."
+            f"Cycle {cycle}/{max_cycles} (loop={loop_name}).{feedback_block}\n"
+            f"{diag}\n\n"
+            "Inspect `harness.py` using `read_workspace_file`, apply targeted deterministic "
+            "guardrail edits to improve failing Pool-2 splits (including high dyn_mse / negative "
+            "Pos R² on flipped frames, non-finite pixels, or contrast/polarity shifts) while "
+            "keeping ID Hold-out strictly zero-regression, then call `check_harness_contract`."
         )
         run_res = evolver.run_evolution_round(EVOLVER_SYSTEM_PROMPT, user_prompt)
 
@@ -662,42 +781,68 @@ def run_live_mode(
             output_validator=validate_track2_contract_output,
         )
 
+        git_tag = f"rejected-evo-{cycle}"
         if not audit_res.passed:
-            git_gate.reject_and_rollback(
-                pre_tag,
-                f"rejected-evo-{cycle}",
-                f"Audit failed: {audit_res.violations}",
-            )
-            accepted = False
             reason = f"Audit failed: {audit_res.violations}"
+            git_gate.reject_and_rollback(pre_tag, git_tag, reason)
+            accepted = False
         else:
-            cand_id, cand_bf = _evaluate_suite(
-                verifier, adapter, bundle, harness_path, use_holdout_ood=False
-            )
-            cand_target_mean = float(np.mean([cand_bf[k].mean_score for k in target_keys]))
-            best_target_mean = float(np.mean([best_bf[k].mean_score for k in target_keys]))
-            id_decision = should_accept_candidate(cand_id, best_id)
-            if id_decision.accepted and cand_target_mean > best_target_mean + 1e-4:
-                git_gate.accept(f"evo-{cycle}", f"Accepted cycle {cycle}")
-                best_id, best_bf = cand_id, cand_bf
-                accepted = True
-                reason = "Accepted with ID zero-regression and OOD backflow gain."
-            else:
-                reason = (
-                    id_decision.reason
-                    if not id_decision.accepted
-                    else "No strict improvement on OOD backflow score."
+            try:
+                cand_id, cand_bf = _evaluate_suite(
+                    verifier, adapter, bundle, harness_path, use_holdout_ood=False
                 )
-                git_gate.reject_and_rollback(pre_tag, f"rejected-evo-{cycle}", reason)
+            except Exception as exc:  # noqa: BLE001
+                reason = f"Runtime evaluation error: {type(exc).__name__}: {exc}"
+                git_gate.reject_and_rollback(pre_tag, git_tag, reason)
                 accepted = False
+            else:
+                cand_target_mean = float(np.mean([cand_bf[k].mean_score for k in target_keys]))
+                best_target_mean = float(np.mean([best_bf[k].mean_score for k in target_keys]))
+                cand_target_mse = _mean_finite_mse(cand_bf, target_keys)
+                best_target_mse = _mean_finite_mse(best_bf, target_keys)
 
+                id_decision = should_accept_candidate(cand_id, best_id)
+                improved_score = cand_target_mean > best_target_mean + 1e-4
+                improved_mse = (
+                    cand_target_mean >= best_target_mean - 1e-6
+                    and cand_target_mse < best_target_mse - 1e-3
+                )
+
+                if id_decision.accepted and (improved_score or improved_mse):
+                    git_tag = f"evo-{cycle}"
+                    reason = (
+                        f"Accepted: ID zero-regression passed; Pool-2 score "
+                        f"{best_target_mean:.4f} -> {cand_target_mean:.4f}, "
+                        f"mean dyn_mse {best_target_mse:.5f} -> {cand_target_mse:.5f}."
+                    )
+                    git_gate.accept(git_tag, reason)
+                    best_id, best_bf = cand_id, cand_bf
+                    accepted = True
+                else:
+                    if not id_decision.accepted:
+                        reason = (
+                            f"Rejected (ID regression): {id_decision.reason}; "
+                            f"g3_detail={cand_id.extra_metrics.get('g3_detail')}"
+                        )
+                    else:
+                        reason = (
+                            f"Rejected (no strict Pool-2 gain): score "
+                            f"{cand_target_mean:.4f} vs {best_target_mean:.4f}, "
+                            f"dyn_mse {cand_target_mse:.5f} vs {best_target_mse:.5f}."
+                        )
+                    git_gate.reject_and_rollback(pre_tag, git_tag, reason)
+                    accepted = False
+
+        last_feedback = reason
         target_mean = float(np.mean([best_bf[k].mean_score for k in target_keys]))
+        target_mse = _mean_finite_mse(best_bf, target_keys)
         saturated = flywheel.record_cycle(
             cycle,
             train_score=target_mean,
             id_score=best_id.mean_score,
         )
 
+        # Evaluate escalation protocol with strict orthogonal criteria.
         if "dyn_ood" in target_keys:
             dm = best_bf["dyn_ood"].extra_metrics
             issued_ticket = flywheel.evaluate_escalation(
@@ -708,46 +853,226 @@ def run_live_mode(
                 ood_core_error=float(dm["dyn_mse"]),
                 max_tolerated_ood_error=0.015,
                 cleaned_ood_sample_ids=bundle.pool2_ood_backflow["dyn_ood"].sample_ids,
+                diagnostics_extra={
+                    "id_acc": round(float(best_id.extra_metrics["acc"]), 4),
+                    "id_pos_r2": round(float(best_id.extra_metrics["pos_r2"]), 4),
+                    "dyn_ood_acc": round(float(dm["acc"]), 4),
+                    "dyn_ood_pos_r2": round(float(dm["pos_r2"]), 4),
+                    "backbone_model_id": adapter.model_id,
+                    "backbone_weight_sha256": fp_initial,
+                },
+                recommended_action=(
+                    "Escalate to slow-loop inner world-model dynamics fine-tuning using "
+                    "leak-checked Pool-2 Dyn-OOD trajectories."
+                ),
             )
+        else:
+            # Verify Obs-OOD loop never falsely triggers inner-loop escalation.
+            worst_key = max(
+                target_keys,
+                key=lambda k: (
+                    float(best_bf[k].extra_metrics["dyn_mse"])
+                    if np.isfinite(float(best_bf[k].extra_metrics["dyn_mse"]))
+                    else 1e6
+                ),
+            )
+            wm = best_bf[worst_key].extra_metrics
+            issued_ticket = flywheel.evaluate_escalation(
+                cycle=cycle,
+                safety_pass_rate=float(wm["safety_pass_rate"]),
+                erank_ratio=float(wm["erank_ratio"]),
+                min_erank_ratio=0.70,
+                ood_core_error=(
+                    float(wm["dyn_mse"]) if np.isfinite(float(wm["dyn_mse"])) else 1e6
+                ),
+                max_tolerated_ood_error=0.015,
+                cleaned_ood_sample_ids=bundle.pool2_ood_backflow[worst_key].sample_ids,
+            )
+
+        elapsed_s = round(time.perf_counter() - t0, 3)
+        total_elapsed_s += elapsed_s
+        total_in_tokens += run_res.usage.prompt_tokens
+        total_out_tokens += run_res.usage.completion_tokens
+        fp_cycle = adapter.weight_fingerprint()
 
         history.append(
             {
                 "cycle": cycle,
+                "input_tokens": run_res.usage.prompt_tokens,
+                "output_tokens": run_res.usage.completion_tokens,
+                "total_tokens": run_res.usage.total_tokens,
+                "elapsed_seconds": elapsed_s,
+                "turns_used": run_res.turns_used,
+                "tool_calls_count": len(run_res.tool_calls_made),
+                "audit_passed": audit_res.passed,
+                "audit_violations": list(audit_res.violations),
                 "accepted": accepted,
+                "git_decision": "accepted" if accepted else "rejected",
+                "git_tag": git_tag,
                 "reason": reason,
-                "target_mean_score": round(target_mean, 4),
                 "id_score": round(best_id.mean_score, 4),
+                "target_mean_score": round(target_mean, 4),
+                "target_mean_dyn_mse": round(target_mse, 6),
                 "saturated": saturated,
-                "tokens_total": run_res.usage.total_tokens,
+                "weight_sha256": fp_cycle,
+                "backflow_splits": {k: _summarize_report(best_bf[k]) for k in target_keys},
             }
         )
-        if issued_ticket is not None:
+
+        if "dyn_ood" in target_keys and issued_ticket is not None:
+            break
+        if "dyn_ood" not in target_keys and saturated:
             break
 
     final_id_ho, final_ood_ho = _evaluate_suite(
         verifier, adapter, bundle, harness_path, use_holdout_ood=True
     )
-    summary = {
-        "track": TRACK2_NAME,
-        "mode": mode,
-        "frozen_bit_exact": adapter.verify_frozen(fp_initial),
+    fp_final = adapter.weight_fingerprint()
+
+    return {
+        "loop_name": loop_name,
+        "model": evolver.model,
+        "target_splits": list(target_keys),
+        "weight_sha256_initial": fp_initial,
+        "weight_sha256_final": fp_final,
+        "frozen_bit_exact": adapter.verify_frozen(fp_initial) and (fp_final == fp_initial),
+        "tokens": {
+            "input_tokens": total_in_tokens,
+            "output_tokens": total_out_tokens,
+            "total_tokens": total_in_tokens + total_out_tokens,
+        },
+        "total_elapsed_seconds": round(total_elapsed_s, 3),
+        "baseline_id_holdout": _summarize_report(baseline_id_ho),
+        "baseline_ood_holdout": {k: _summarize_report(r) for k, r in baseline_ood_ho.items()},
         "final_id_holdout": _summarize_report(final_id_ho),
         "final_ood_holdout": {k: _summarize_report(r) for k, r in final_ood_ho.items()},
         "history": history,
         "ticket_issued": issued_ticket is not None,
         "ticket": issued_ticket.to_dict() if issued_ticket is not None else None,
         "git_tags": git_gate.list_tags(),
+        "final_harness_source": harness_path.read_text(encoding="utf-8"),
     }
+
+
+def run_live_mode(
+    *,
+    mode: str,  # "live-obs" | "live-dyn" | "live-all"
+    workspace_dir: Path,
+    output_dir: Path,
+    max_cycles: int = 5,
+    patience: int = 2,
+    seed: int = 42,
+    train_steps: int = 200,
+    model: str | None = None,
+    llm_client: Any = None,
+) -> dict[str, Any]:
+    """Run live OpenAICompatEvolver closed-loop evolution with escalation monitoring."""
+    load_dotenv_if_present()
+    generator = PhysicsWorldGenerator(seed=seed)
+    bundle = generator.build_four_way_dataset()
+    adapter = DualSubspaceJEPASADLAdapter()
+    fp_initial = adapter.fit_and_freeze(
+        bundle.pool0_train_backbone,
+        steps=train_steps,
+        seed=seed,
+    )
+
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    if mode == "live-all":
+        obs_res = _run_single_live_loop(
+            loop_name="live-obs",
+            target_keys=("obs_a", "obs_b", "obs_c"),
+            adapter=adapter,
+            fp_initial=fp_initial,
+            bundle=bundle,
+            workspace_dir=workspace_dir / "live_obs",
+            max_cycles=max_cycles,
+            patience=patience,
+            model=model,
+            llm_client=llm_client,
+        )
+        dyn_res = _run_single_live_loop(
+            loop_name="live-dyn",
+            target_keys=("dyn_ood",),
+            adapter=adapter,
+            fp_initial=fp_initial,
+            bundle=bundle,
+            workspace_dir=workspace_dir / "live_dyn",
+            max_cycles=max_cycles,
+            patience=patience,
+            model=model,
+            llm_client=llm_client,
+        )
+        fp_final = adapter.weight_fingerprint()
+        total_in = obs_res["tokens"]["input_tokens"] + dyn_res["tokens"]["input_tokens"]
+        total_out = obs_res["tokens"]["output_tokens"] + dyn_res["tokens"]["output_tokens"]
+        summary: dict[str, Any] = {
+            "track": TRACK2_NAME,
+            "mode": "live-all",
+            "model": obs_res["model"],
+            "backbone": {
+                "model_id": adapter.model_id,
+                "weight_sha256_initial": fp_initial,
+                "weight_sha256_final": fp_final,
+                "frozen_bit_exact": adapter.verify_frozen(fp_initial)
+                and (fp_final == fp_initial),
+                "training_diagnostics": adapter.training_diagnostics,
+            },
+            "pool_sizes": {k: len(v) for k, v in bundle.all_pool_id_sets().items()},
+            "tokens_total": {
+                "input_tokens": total_in,
+                "output_tokens": total_out,
+                "total_tokens": total_in + total_out,
+            },
+            "total_elapsed_seconds": round(
+                obs_res["total_elapsed_seconds"] + dyn_res["total_elapsed_seconds"], 3
+            ),
+            "live_obs": obs_res,
+            "live_dyn": dyn_res,
+        }
+        if dyn_res["ticket"] is not None:
+            (output_dir / "live_dyn_escalation_ticket.json").write_text(
+                json.dumps(dyn_res["ticket"], ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+    else:
+        target_keys = ("obs_a", "obs_b", "obs_c") if mode == "live-obs" else ("dyn_ood",)
+        loop_res = _run_single_live_loop(
+            loop_name=mode,
+            target_keys=target_keys,
+            adapter=adapter,
+            fp_initial=fp_initial,
+            bundle=bundle,
+            workspace_dir=workspace_dir,
+            max_cycles=max_cycles,
+            patience=patience,
+            model=model,
+            llm_client=llm_client,
+        )
+        summary = {
+            "track": TRACK2_NAME,
+            "mode": mode,
+            "backbone": {
+                "model_id": adapter.model_id,
+                "weight_sha256_initial": fp_initial,
+                "weight_sha256_final": loop_res["weight_sha256_final"],
+                "frozen_bit_exact": loop_res["frozen_bit_exact"],
+                "training_diagnostics": adapter.training_diagnostics,
+            },
+            "pool_sizes": {k: len(v) for k, v in bundle.all_pool_id_sets().items()},
+            **loop_res,
+        }
+        if loop_res["ticket"] is not None:
+            (output_dir / f"{mode}_escalation_ticket.json").write_text(
+                json.dumps(loop_res["ticket"], ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
     (output_dir / f"{mode}_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    if issued_ticket is not None:
-        (output_dir / f"{mode}_escalation_ticket.json").write_text(
-            issued_ticket.to_json(),
-            encoding="utf-8",
-        )
     return summary
 
 
@@ -780,6 +1105,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    load_dotenv_if_present()
     args = build_arg_parser().parse_args(argv)
     if args.mode == "dry-run":
         summary = run_dry_run(
