@@ -1,88 +1,188 @@
 # phys-harness
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+**[English](README.md) | [中文](README_CN.md)**
 
-`phys-harness` 是一个 **100% 净室独立实现（Clean-Room, Apache 2.0）** 的物理约束确定性 Harness 演化 SDK。面向 Windows 纯 CPU、零 Docker 环境设计，支持以纯 Python 闭环实现：
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-40_passed-16A34A.svg)](tests/)
+[![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
+[![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
-1. **外环确定性 Harness 递归自演化（Outer-Loop Deterministic Harness RSI）**：在不修改底层世界模型权重的前提下，由受限工具箱驱动 LLM 仅改写外围确定性适配器/求解器编排代码，并经 AST 安全审计、反作弊指纹检测、两段式硬门控验证与零退化 Git 原子回滚严格把关。
-2. **内环冻结世界模型（Inner-Loop Frozen World Model）**：通过统一的 `FrozenModelAdapter` 抽象接口与 SHA-256 权重防篡改指纹，兼容本地 CPU 轻量主干与云端 GPU 预训练主干。
-3. **快慢双环升级协议（Fast-Slow Escalation Protocol）**：利用零泄露 OOD 回流飞轮与表征健康度检查，区分“外环可修的观测/契约/接口漂移”与“需要内环慢速重训的深层物理动力学缺失”，仅在满足严苛条件时签发结构化 `EscalationTicket`。
+**A clean-room deterministic runtime exoskeleton and self-evolving physical-constraint guardrail benchmark for Physical AI and frozen world models.**
+
+`phys-harness` separates **fast, deterministic outer-loop harness evolution** (sensor sanitization, unit/frame normalization, and industrial geometric solver orchestration) from **slow, weight-frozen inner-loop world models**—enforcing strict AST security, anti-cheat auditing, two-stage physical hard gates, zero-regression atomic Git rollbacks, and an orthogonal **Fast–Slow Escalation Protocol**.
 
 ---
 
-## 核心架构
+## Fast–Slow Dual-Loop Architecture
 
 ```mermaid
 flowchart TD
-    subgraph FastLoop["外环快循环：确定性 Harness RSI (Outer Loop)"]
-        Evolver["OpenAICompatEvolver\n+ WorkspaceToolBox (Pure Python)"]
-        Audit["HarnessAuditor\nAST 白名单 + 反作弊扫描 + 合成契约自检"]
-        Verifier["TwoStageHardGateVerifier\n两段式硬门控: 全过 [0.90, 1.00] / 失败 <= 0.20"]
-        GitGate["WorkspaceGitGate\n零退化判定 + 历史保留式原子回滚\n(evo-N / rejected-evo-N)"]
+    subgraph OuterLoop["Fast Outer Loop: Deterministic Harness RSI (No Weight Updates)"]
+        Evolver["OpenAICompatEvolver + WorkspaceToolBox\n(Pure Python, No bash, Strict Path Containment)"]
+        Audit["HarnessAuditor\nAST Allowlist + Anti-Cheat ID Scan + Synthetic Contract"]
+        Verifier["TwoStageHardGateVerifier\nAll Hard Gates Pass: [0.90, 1.00] | Any Failure: <= 0.20"]
+        GitGate["WorkspaceGitGate\nID Zero-Regression Gate + History-Preserving Atomic Rollback\n(evo-N / rejected-evo-N)"]
 
-        Evolver -->|"候选 harness.py 补丁"| Audit
-        Audit -->|"审计与契约通过"| Verifier
+        Evolver -->|"Candidate harness.py patch"| Audit
+        Audit -->|"Static & contract pass"| Verifier
         Verifier -->|"EvalReport (ID / Train / OOD)"| GitGate
-        GitGate -->|"Accept (evo-N) 或 Reject+Rollback"| Evolver
+        GitGate -->|"Accept (evo-N) or Reject + Rollback"| Evolver
     end
 
-    subgraph InnerModel["内环冻结世界模型 (Inner Frozen Backbone)"]
-        Adapter["FrozenModelAdapter\nmodel_id / predict() / weight_fingerprint()"]
-        LocalCPU["本地 CPU 轻量模型\n(如冻结 JEPA + SADL)"]
-        CloudGPU["云端 GPU 预训练主干\n(如 ViT / V-JEPA 适配器)"]
+    subgraph InnerModel["Slow Inner Loop: Bit-Exact Frozen World Model"]
+        Adapter["FrozenModelAdapter\nmodel_id / predict() / SHA-256 weight_fingerprint()"]
+        LocalCPU["Local CPU Backbone\nDualSubspaceJEPASADLAdapter"]
+        CloudGPU["Cloud GPU Backbone Interface\nCloudBackboneAdapter (ViT / V-JEPA 2)"]
         Adapter --- LocalCPU
         Adapter --- CloudGPU
     end
 
-    Verifier <-->|"只读推理 + SHA-256 指纹校验"| Adapter
+    Verifier <-->|"Read-only inference + SHA-256 check"| Adapter
 
-    subgraph SlowProtocol["飞轮与快慢双环升级协议 (Flywheel & Escalation)"]
-        Flywheel["FlywheelController\n零 Hold-out 泄露校验 + 静态饱和检测"]
-        Decision{"饱和且安全门控全过\n且表征未坍缩 (eRank 健康)\n但 OOD 动力学误差仍超限?"}
-        Ticket["签发 EscalationTicket (JSON)\n附清洗后的 OOD 样本 ID 与建议动作"]
-        StayOuter["保持外环 Harness 修复\n不触发内环重训"]
+    subgraph Escalation["Flywheel & Orthogonal Escalation Protocol"]
+        Flywheel["FlywheelController\nZero Hold-out Leakage Guard + Saturation Detector"]
+        Gate{"Outer Saturated AND\nSafety = 1.0 AND\neRank Healthy (No Collapse) AND\nCore Dynamics Error > Tol?"}
+        Ticket["Issue EscalationTicket (JSON)\nLeak-Checked Pool-2 OOD Queue\n-> Slow Inner-Loop Retraining"]
+        KeepOuter["Keep in Outer Loop\n(Return None; No Blind Retrain)"]
 
-        GitGate -->|"每轮评估报告"| Flywheel
-        Flywheel --> Decision
-        Decision -->|"Yes"| Ticket
-        Decision -->|"No (安全未过或前端表征坍缩)"| StayOuter
-        StayOuter --> Evolver
+        GitGate -->|"Cycle telemetry"| Flywheel
+        Flywheel --> Gate
+        Gate -->|"Yes (Physics Shift)"| Ticket
+        Gate -->|"No (Sensor / Collapse OOD)"| KeepOuter
+        KeepOuter --> Evolver
     end
 ```
 
 ---
 
-## 模块概览 (`phys_harness/`)
+## Dual-Track Live Benchmark Results
 
-| 模块 | 职责 |
-| :--- | :--- |
-| `phys_harness/protocol.py` | 核心数据契约（`GateCheckResult`、`EvalSampleResult`、`EvalReport`、`EscalationTicket`）及 `FrozenModelAdapter`（含 SHA-256 权重防篡改指纹）。 |
-| `phys_harness/verifier.py` | `TwoStageHardGateVerifier`：串联硬门控全过时映射 `[0.90, 1.00]`，任一硬门控失败时严格封顶 `<= 0.20`，消除假高分。 |
-| `phys_harness/audit.py` | `HarnessAuditor`：AST 危险导入/调用拦截、受保护样本 ID 反作弊扫描、无真实数据集依赖的合成契约自检。 |
-| `phys_harness/gate_git.py` | `should_accept_candidate` 零退化门控与 `WorkspaceGitGate` 历史保留式 Git 原子回滚（保留 `rejected-evo-N` 审计标签并 100% 恢复 `pre-evo-N`）。 |
-| `phys_harness/evolver.py` | `WorkspaceToolBox`（禁路径穿越、无 `bash`、精确唯一子串 patch）与 `OpenAICompatEvolver`（OpenAI 兼容 Tool Calling 与 Token 统计）。 |
-| `phys_harness/flywheel.py` | `FlywheelController`：Hold-out 零泄露回流校验、饱和检测与快慢双环 `EscalationTicket` 签发器。 |
+All metrics below are programmatically audited from real `deepseek-chat` live runs archived in [reports/track1_live_results.json](reports/track1_live_results.json) and [reports/track2_live_results.json](reports/track2_live_results.json) on strictly sealed Hold-out splits (never exposed to the LLM).
+
+### Track 1: Official `nuScenes v1.0-mini` Multi-Sensor Calibration (`LIDAR_TOP → 6 Cameras`)
+
+- **Real Data**: Official `nuScenes v1.0-mini` (`10` scenes, `404` real `.pcd.bin` Velodyne point clouds, `120/120` real frustum extractions, `17% – 25%` injected `40 – 150 px` outliers + Gaussian noise; strict 3-way `scene_token` zero-leakage split).
+- **Live Budget**: `deepseek-chat`, `1,443,893` total tokens (`1,371,050` in / `72,843` out), `584.9 s`. Full report: [reports/track1_report.md](reports/track1_report.md).
+
+| Evaluation Split (Sealed Hold-out) | Round-0 Baseline | Static Final (`evo-1`) | Flywheel Final (`evo-7`) | Key Physical Error (Flywheel) |
+| :--- | :---: | :---: | :---: | :--- |
+| **Regular Unseen Scenes (3 tasks)** | `0/3` (`0.0000`) | `3/3` (`0.9911`) | **`3/3` (`0.9932`)** | **`0.214 px`** reproj / **`0.031°`** rot / **`4.56 mm`** trans |
+| **OOD-Type 1 (Inv. Extrinsic, 1 task)** | `0/1` (`0.0000`) | `1/1` (`0.9865`) | **`0/1 → 1/1` (`0.9875`)** | **`0.494 px`** reproj / **`0.065°`** rot / **`5.59 mm`** trans |
+| **OOD-Type 2 (`FRD` 180° Flip, 2 tasks)** | `0/2` (`0.0000`) | `0/2` (`0.0330`) | `0/2` (`0.0329`) | **`4.27 mm`** trans, yet **`179.98°`** rot ($SO(3)$ gauge lock) |
+| **Sealed Hold-out Total (6 tasks)** | `0/6` (`0.0000`) | `4/6` (`0.6710`) | **`4/6` (`0.6721`)** | Orchestrated `cv2.solvePnPRansac` + `scipy.optimize.least_squares` |
+
+![Track 1 nuScenes-mini Evolution](reports/figures/track1_nuscenes_evolution.svg)
+
+### Track 2: Frozen JEPA+SADL Runtime Guardrail & Fast–Slow Escalation Protocol
+
+- **Frozen Backbone**: `DualSubspaceJEPASADLAdapter` (`jepa-sadl-dual16-cpu-v1`), bit-exact immutable SHA-256 `7ef27891c7103b02...` across the entire run (`frozen_bit_exact = true`); strict 4-way zero-leakage split (`Pool 0–3`).
+- **Live Budget**: `deepseek-chat`, `349,542` total tokens (`317,309` in / `32,233` out), `116.3 s`. Full report: [reports/track2_report.md](reports/track2_report.md).
+
+| Live Loop | Sealed Split | Round-0 (`Acc` / `Pos R²` / `erank_ratio`) | Final (`Acc` / `Pos R²` / `erank_ratio`) | Gate & Escalation Outcome |
+| :--- | :--- | :---: | :---: | :--- |
+| **`live-obs`** | **ID Hold-out (160)** | `1.0000` / `0.9306` / `1.0000` | **`1.0000` / `0.9306` / `1.0000`** | Exact `0.0000` ID regression (`160/160`) |
+| **`live-obs`** | **Obs-A (NaN/Spike, 120)** | `0.0000` / `-1.0000` / `0.0000` | `0.5250` / **`0.8453`** / **`0.9193`** | Safety `0.00 → 1.00` (`120/120`), Escalation: `None` |
+| **`live-obs`** | **Obs-B (Inverted, 120)** | `0.1000` / `-15.5196` / **`0.1798`** | **`1.0000` / `0.9316` / `0.9826`** | Full rank recovery, Escalation: **`None`** |
+| **`live-obs`** | **Obs-C (Flipped, 120)** | `0.7250` / `-2.5996` / `0.9531` | **`1.0000` / `0.9254` / `0.9875`** | `dyn_mse` cut **48.2x**, Escalation: `None` |
+| **`live-dyn`** | **Dyn-OOD (Gravity+Swirl, 120)** | `1.0000` / `-0.0214` / `0.9966` | `1.0000` / **`-0.0214`** / **`0.9966`** | Cycles 1–2 blocked by `G3` (`ID Acc → 3.75% / 12.5%`); **`EscalationTicket` issued** (`120` Pool-2 IDs) |
+
+![Track 2 eRank Recovery](reports/figures/track2_erank_recovery.svg)
+
+![Track 2 Escalation Protocol](reports/figures/track2_escalation_protocol.svg)
 
 ---
 
-## 赛道演进路线图 (`tracks/`)
+## Three First-Principles Empirical Insights
 
-- **Track 1 (`tracks/track1_nuscenes_calib`)**：Phase 2 将接入 `nuScenes-mini` 真实多相机/LiDAR 外参标定任务，以确定性外环编排 PnP / 几何一致性 / 重投影残差硬门控与工业求解器。
-- **Track 2 (`tracks/track2_world_model_ood`)**：Phase 3 将在本地 CPU 跑通冻结 JEPA+SADL 主干与真实 LLM 外环闭环，验证“观测/表征坍缩型 OOD（外环吸收）”与“物理动力学偏移 OOD（签发 `EscalationTicket`）”双路径，并通过 `FrozenModelAdapter` 预留云端 GPU 预训练主干（ViT / V-JEPA）接入接口。
+1. **Track 1 $SO(3)$ Gauge Invariance Barrier (Well-Posedness Verified)**:
+   In `tracks/track1_nuscenes_calib/dataset.py`, every task explicitly declares its 3D LiDAR coordinate contract via `raw_task["lidar_frame"]` (`"FLU"` for standard tasks, `"FRD"` for `OOD-Type 2`), making `OOD-Type 2` **100% mathematically well-posed**. Let $F = \operatorname{diag}(1, -1, -1) \in SO(3)$ with $\det(F) = +1$ map $X_{\text{frd}} = F X_{\text{flu}}$. Under projective geometry:
+
+   $$X_{\text{cam}} = R_{\text{true}} X_{\text{flu}} + t_{\text{true}} = (R_{\text{true}} F) X_{\text{frd}} + t_{\text{true}}$$
+
+   Both $(R_{\text{true}}, t_{\text{true}})$ on $X_{\text{flu}}$ and $(R_{\text{true}} F, t_{\text{true}})$ on $X_{\text{frd}}$ yield **bit-identical 2D projections and identical positive depths (cheirality)**. Pure pixel-reprojection + cheirality optimization is therefore mathematically blind to the discrete gauge matrix $F$, explaining why `deepseek-chat` reached `4.27 mm` translation accuracy yet locked onto `179.98°` rotation error when it added `rot_prior @ F` without transforming `points_3d` by $F$. We invite frontier reasoning models (e.g., DeepSeek-R1, Claude, o3, Gemini) to challenge Track 1 `OOD-Type 2`—see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+2. **Track 2 Inference-Time Representation Re-Collapse**:
+   Even when a dual-subspace JEPA encoder is regularized with SADL during training, front-end exposure compression and polarity inversion (`Obs-B`) pushes all inputs into a saturated DC cone, crashing `erank_ratio` from `1.0000` to `0.1798`. An anomaly-gated deterministic outer-loop harness restores `erank_ratio` to `0.9826`, `Acc` to `1.0000`, and `Pos R²` to `0.9316` without touching a single inner weight.
+
+3. **Fast–Slow Escalation Orthogonality**:
+   When facing genuine physical dynamics shifts (`Dyn-OOD`: nonlinear gravity + Coriolis swirl), the outer LLM repeatedly attempts input/output distortions that trigger catastrophic forgetting on `ID Hold-out` (`Acc 100% → 3.75%` in Cycle 1, `100% → 12.50%` in Cycle 2). `G3_id_zero_regression` + `WorkspaceGitGate` atomically rolls back every harmful patch and, upon saturation with `safety = 1.0` and healthy `erank_ratio = 0.987 >= 0.70`, automatically issues a leak-checked `EscalationTicket` carrying `120` `Pool-2` trajectories for inner-loop retraining.
 
 ---
 
-## 快速验证（Windows PowerShell / 纯 CPU / 零 API）
+## 5-Minute Quickstart & Reproducibility
+
+### 1. Install & Run 40 Zero-API Unit Tests (Windows PowerShell / CPU)
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\.venv\Scripts\ruff.exe check phys_harness tests
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,track1]"
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\ruff.exe check phys_harness tracks tests scripts
 .\.venv\Scripts\pytest.exe -v
+```
+
+### 2. Zero-API Dry-Run & Live LLM Benchmarks
+
+```powershell
+$env:PYTHONUTF8 = "1"
+
+# Track 1: Zero-API offline schema fixture dry-run (or use --data-root data/nuscenes_mini)
+.\.venv\Scripts\python.exe -m tracks.track1_nuscenes_calib.run_benchmark --use-fixture --mode dry-run
+
+# Track 1: Live LLM static vs. flywheel comparison on official nuScenes v1.0-mini
+.\.venv\Scripts\python.exe -m tracks.track1_nuscenes_calib.run_benchmark --data-root data/nuscenes_mini --mode both --max-cycles 5 --post-reflow-max-cycles 4 --patience 2
+
+# Track 2: Zero-API full 4-fact mechanism dry-run
+.\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode dry-run
+
+# Track 2: Live LLM dual-loop (live-obs + live-dyn) benchmark
+.\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode live-all --max-cycles 5 --patience 2
+
+# Regenerate all 3 SVG figures from archived live JSON results (zero API)
+.\.venv\Scripts\python.exe scripts/generate_figures.py
+```
+
+### 3. Mounting a Cloud GPU Pretrained Backbone (ViT / V-JEPA 2)
+
+```python
+import torch
+from tracks.track2_world_model_ood.backbones import CloudBackboneAdapter, compute_erank_np
+
+
+class VJEPA2CloudAdapter(CloudBackboneAdapter):
+    def __init__(self, vit_backbone: torch.nn.Module, sem_head: torch.nn.Module, dyn_head: torch.nn.Module):
+        super().__init__(
+            model_id="vjepa2-vit-large-cuda",
+            backbone=vit_backbone,
+            target_resolution=(224, 224),
+            device="cuda",
+        )
+        self.sem_head = sem_head.to(self.device).eval()
+        self.dyn_head = dyn_head.to(self.device).eval()
+
+    def predict(self, inputs, **kwargs):
+        x = self.adapt_input_resolution(inputs)
+        with torch.no_grad():
+            h = self._backbone(x)
+            return {
+                "sem_logits": self.sem_head(h).cpu().numpy(),
+                "dyn_pred": self.dyn_head(h).cpu().numpy(),
+                "H": h.cpu().numpy(),
+                "erank": compute_erank_np(h.cpu().numpy()),
+            }
 ```
 
 ---
 
-## 许可协议
+## Scope & Limitations
 
-本项目采用 [Apache License 2.0](LICENSE) 开源许可，所有代码均为净室独立编写。
+- **Track 1**: Focuses on offline static-frame `LIDAR_TOP → 6-camera` rigid extrinsic calibration and OEM configuration adaptation using real `nuScenes v1.0-mini` `.pcd.bin` point clouds with controlled 2D correspondence noise/outliers; it does not cover online thermal drift, rolling-shutter distortion, or automotive functional-safety certification.
+- **Track 2**: The default local CPU world model is a lightweight dual-subspace ConvNet evaluated on a deterministic `32 × 32` procedural 2D physics world to enable rapid, bit-reproducible verification of the Fast–Slow Escalation Protocol. Larger video world models (ViT / V-JEPA 2) are supported via `CloudBackboneAdapter`.
+
+---
+
+## License & Citation
+
+Licensed under the [Apache License 2.0](LICENSE) (100% clean-room implementation). See [CONTRIBUTING.md](CONTRIBUTING.md) and [CITATION.cff](CITATION.cff) for contribution guidelines and academic citation metadata.

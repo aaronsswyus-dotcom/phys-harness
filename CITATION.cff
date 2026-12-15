@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use phys-harness in your research or engineering benchmarks, please cite it as below."
+title: "phys-harness"
+abstract: "A clean-room deterministic runtime exoskeleton, physical-constraint harness RSI SDK, and fast-slow escalation benchmark for Physical AI and frozen world models."
+type: software
+authors:
+  - family-names: "Wan"
+    given-names: "Yu"
+version: "0.1.0"
+date-released: "2026-12-16"
+license: "Apache-2.0"
+repository-code: "https://github.com/aaronsswyus-dotcom/phys-harness"
+keywords:
+  - physical-ai
+  - world-models
+  - deterministic-harness
+  - multi-sensor-calibration
+  - nuscenes
+  - jepa
+  - ood-generalization
+  - escalation-protocol
