@@ -1,0 +1,1840 @@
+{
+  "track": "track1_nuscenes_calib",
+  "mode": "both",
+  "model": "deepseek-reasoner",
+  "data_audit": {
+    "source_kind": "official_nuscenes_mini",
+    "data_root": "data/nuscenes_mini",
+    "total_rig_records": 120,
+    "unique_scene_count": 10,
+    "unique_cameras": [
+      "CAM_BACK",
+      "CAM_BACK_LEFT",
+      "CAM_BACK_RIGHT",
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT"
+    ],
+    "lidar_pcd_bin_files_found": 404,
+    "records_using_real_pcd_bin": 120,
+    "records_using_frustum_sampled": 0,
+    "uses_real_lidar_pcd": true
+  },
+  "splits": {
+    "train_count": 7,
+    "holdout_count": 6,
+    "ood_backflow_count": 3,
+    "train_scenes": [
+      "2fc3753772e241f2ab2cd16a784cc680",
+      "6f83169d067343658251f72e1dd17dbc",
+      "bebf5f5b2a674631ab5c88fd1aa9e87a",
+      "cc8c0bf57f984915a77078b10eb33198",
+      "fcbccedd61424f1b85dcbf8f897f9754"
+    ],
+    "holdout_scenes": [
+      "325cef682f064c55a255f2625c533b75",
+      "c5224b9b454b4ded9b5d2d2634bbda8a",
+      "d25718445d89453381c659b9c8734939"
+    ],
+    "ood_backflow_scenes": [
+      "de7d80a1f5fb4c3e82ce8a4f213b450a",
+      "e233467e827140efa4b42d2b4c435855"
+    ]
+  },
+  "tokens_total": {
+    "input_tokens": 3117702,
+    "output_tokens": 413179,
+    "reasoning_tokens": 248022,
+    "total_tokens": 3530881
+  },
+  "total_elapsed_seconds": 1384.682,
+  "static": {
+    "track": "track1_nuscenes_calib",
+    "mode": "static",
+    "model": "deepseek-reasoner",
+    "data_audit": {
+      "source_kind": "official_nuscenes_mini",
+      "data_root": "data/nuscenes_mini",
+      "total_rig_records": 120,
+      "unique_scene_count": 10,
+      "unique_cameras": [
+        "CAM_BACK",
+        "CAM_BACK_LEFT",
+        "CAM_BACK_RIGHT",
+        "CAM_FRONT",
+        "CAM_FRONT_LEFT",
+        "CAM_FRONT_RIGHT"
+      ],
+      "lidar_pcd_bin_files_found": 404,
+      "records_using_real_pcd_bin": 120,
+      "records_using_frustum_sampled": 0,
+      "uses_real_lidar_pcd": true
+    },
+    "splits": {
+      "train_count": 7,
+      "holdout_count": 6,
+      "ood_backflow_count": 3,
+      "train_scenes": [
+        "2fc3753772e241f2ab2cd16a784cc680",
+        "6f83169d067343658251f72e1dd17dbc",
+        "bebf5f5b2a674631ab5c88fd1aa9e87a",
+        "cc8c0bf57f984915a77078b10eb33198",
+        "fcbccedd61424f1b85dcbf8f897f9754"
+      ],
+      "holdout_scenes": [
+        "325cef682f064c55a255f2625c533b75",
+        "c5224b9b454b4ded9b5d2d2634bbda8a",
+        "d25718445d89453381c659b9c8734939"
+      ],
+      "ood_backflow_scenes": [
+        "de7d80a1f5fb4c3e82ce8a4f213b450a",
+        "e233467e827140efa4b42d2b4c435855"
+      ]
+    },
+    "reflow_injected": false,
+    "tokens": {
+      "input_tokens": 805731,
+      "output_tokens": 118163,
+      "reasoning_tokens": 67680,
+      "total_tokens": 923894
+    },
+    "total_elapsed_seconds": 428.388,
+    "baseline_train": {
+      "pass": "0/7",
+      "pass_count": 0,
+      "total_count": 7,
+      "mean_score": 0.0,
+      "mean_reproj_px": 223.6886,
+      "mean_rot_deg": 71.886,
+      "mean_trans_m": 140.43851,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 321.7087,
+          "rot_err_deg": 13.864,
+          "trans_err_m": 0.67992,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 125.6684,
+          "rot_err_deg": 20.3642,
+          "trans_err_m": 0.46279,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 13.9676,
+          "trans_err_m": 700.13546,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.3142,
+          "trans_err_m": 0.35474,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.9198,
+          "trans_err_m": 0.55964,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout": {
+      "pass": "0/6",
+      "pass_count": 0,
+      "total_count": 6,
+      "mean_score": 0.0,
+      "mean_reproj_px": 46.8579,
+      "mean_rot_deg": 85.0591,
+      "mean_trans_m": 0.70687,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 102.1063,
+          "trans_err_m": 0.85483,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 46.8579,
+          "rot_err_deg": 22.0198,
+          "trans_err_m": 0.71297,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.0513,
+          "trans_err_m": 0.55283,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "0/3",
+        "pass_count": 0,
+        "total_count": 3,
+        "mean_score": 0.0,
+        "mean_reproj_px": 46.8579,
+        "mean_rot_deg": 62.0631,
+        "mean_trans_m": 0.7839
+      },
+      "ood_type1": {
+        "pass": "0/1",
+        "pass_count": 0,
+        "total_count": 1,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": 131.0513,
+        "mean_trans_m": 0.55283
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": null,
+        "mean_trans_m": null
+      }
+    },
+    "final_train": {
+      "pass": "7/7",
+      "pass_count": 7,
+      "total_count": 7,
+      "mean_score": 0.990532,
+      "mean_reproj_px": 0.2993,
+      "mean_rot_deg": 0.025,
+      "mean_trans_m": 0.00734,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994454,
+          "reproj_median_px": 0.1813,
+          "rot_err_deg": 0.0295,
+          "trans_err_m": 0.00329,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993518,
+          "reproj_median_px": 0.2552,
+          "rot_err_deg": 0.0097,
+          "trans_err_m": 0.00428,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.992264,
+          "reproj_median_px": 0.3012,
+          "rot_err_deg": 0.024,
+          "trans_err_m": 0.00446,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.987001,
+          "reproj_median_px": 0.4677,
+          "rot_err_deg": 0.0384,
+          "trans_err_m": 0.00851,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.981767,
+          "reproj_median_px": 0.3671,
+          "rot_err_deg": 0.0245,
+          "trans_err_m": 0.02039,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993824,
+          "reproj_median_px": 0.1909,
+          "rot_err_deg": 0.0116,
+          "trans_err_m": 0.00516,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.990898,
+          "reproj_median_px": 0.3315,
+          "rot_err_deg": 0.0369,
+          "trans_err_m": 0.00528,
+          "failed_gates": []
+        }
+      ]
+    },
+    "final_holdout": {
+      "pass": "4/6",
+      "pass_count": 4,
+      "total_count": 6,
+      "mean_score": 0.672508,
+      "mean_reproj_px": 277.8858,
+      "mean_rot_deg": 60.0206,
+      "mean_trans_m": 0.00417,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.995416,
+          "reproj_median_px": 0.1566,
+          "rot_err_deg": 0.0101,
+          "trans_err_m": 0.0034,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994287,
+          "reproj_median_px": 0.2041,
+          "rot_err_deg": 0.0273,
+          "trans_err_m": 0.00317,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.990784,
+          "reproj_median_px": 0.276,
+          "rot_err_deg": 0.056,
+          "trans_err_m": 0.00565,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": true,
+          "score": 0.988096,
+          "reproj_median_px": 0.4808,
+          "rot_err_deg": 0.0602,
+          "trans_err_m": 0.00511,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.032552,
+          "reproj_median_px": 1388.3114,
+          "rot_err_deg": 179.9808,
+          "trans_err_m": 0.00479,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.033912,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.9893,
+          "trans_err_m": 0.0029,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        }
+      ]
+    },
+    "final_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "3/3",
+        "pass_count": 3,
+        "total_count": 3,
+        "mean_score": 0.993495,
+        "mean_reproj_px": 0.2122,
+        "mean_rot_deg": 0.0311,
+        "mean_trans_m": 0.00407
+      },
+      "ood_type1": {
+        "pass": "1/1",
+        "pass_count": 1,
+        "total_count": 1,
+        "mean_score": 0.988096,
+        "mean_reproj_px": 0.4808,
+        "mean_rot_deg": 0.0602,
+        "mean_trans_m": 0.00511
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.033232,
+        "mean_reproj_px": 1388.3114,
+        "mean_rot_deg": 179.9851,
+        "mean_trans_m": 0.00384
+      }
+    },
+    "detected_solvers": [
+      "cv2.solvePnPRansac",
+      "cv2.solvePnP",
+      "scipy.optimize.least_squares",
+      "scipy.spatial.transform.Rotation",
+      "np.linalg.svd"
+    ],
+    "history": [
+      {
+        "cycle": 1,
+        "phase": "pre_reflow",
+        "input_tokens": 235578,
+        "output_tokens": 44122,
+        "reasoning_tokens": 28679,
+        "total_tokens": 279700,
+        "elapsed_seconds": 155.452,
+        "turns_used": 8,
+        "tool_calls_count": 11,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-1",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "7/7",
+        "train_score": 0.990532,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.672508,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993495,
+            "mean_reproj_px": 0.2122,
+            "mean_rot_deg": 0.0311,
+            "mean_trans_m": 0.00407
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.988096,
+            "mean_reproj_px": 0.4808,
+            "mean_rot_deg": 0.0602,
+            "mean_trans_m": 0.00511
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.033232,
+            "mean_reproj_px": 1388.3114,
+            "mean_rot_deg": 179.9851,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.solvePnP",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 2,
+        "phase": "pre_reflow",
+        "input_tokens": 300000,
+        "output_tokens": 34651,
+        "reasoning_tokens": 14398,
+        "total_tokens": 334651,
+        "elapsed_seconds": 123.713,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-2",
+        "reason": "ID hold-out mean_score regressed beyond tolerance 1e-06: 0.989038 < 0.990532",
+        "train_pass": "7/7",
+        "train_score": 0.990532,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.672508,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993495,
+            "mean_reproj_px": 0.2122,
+            "mean_rot_deg": 0.0311,
+            "mean_trans_m": 0.00407
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.988096,
+            "mean_reproj_px": 0.4808,
+            "mean_rot_deg": 0.0602,
+            "mean_trans_m": 0.00511
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.033232,
+            "mean_reproj_px": 1388.3114,
+            "mean_rot_deg": 179.9851,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.solvePnP",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 3,
+        "phase": "pre_reflow",
+        "input_tokens": 270153,
+        "output_tokens": 39390,
+        "reasoning_tokens": 24603,
+        "total_tokens": 309543,
+        "elapsed_seconds": 149.223,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-3",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "7/7",
+        "train_score": 0.990532,
+        "holdout_pass": "4/6",
+        "holdout_score": 0.672508,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993495,
+            "mean_reproj_px": 0.2122,
+            "mean_rot_deg": 0.0311,
+            "mean_trans_m": 0.00407
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.988096,
+            "mean_reproj_px": 0.4808,
+            "mean_rot_deg": 0.0602,
+            "mean_trans_m": 0.00511
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.033232,
+            "mean_reproj_px": 1388.3114,
+            "mean_rot_deg": 179.9851,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.solvePnP",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": true,
+        "reflow_injected": false
+      }
+    ],
+    "git_tags": [
+      "evo-0",
+      "evo-1",
+      "pre-evo-1",
+      "pre-evo-2",
+      "pre-evo-3",
+      "rejected-evo-2",
+      "rejected-evo-3"
+    ],
+    "final_harness_source": "# Copyright 2026 phys-harness contributors\n# Licensed under the Apache License, Version 2.0.\n\"\"\"Robust lidar -> camera calibration harness (Track 1).\n\nRound-1 upgrade: robust industrial solvers plus OEM metadata normalization.\n\nPipeline\n--------\n1. Normalize OEM metadata: translation units (m/cm/mm/km/in/ft), timestamp\n   units (s/ms/us/ns), quaternion order (wxyz/xyzw), chained ego-frame\n   transforms (``lidar_to_ego`` + ``cam_to_ego`` resolved by graph search),\n   extrinsic direction conventions, and NaN/Inf sanitization of the intrinsic\n   matrix and distortion coefficients.\n2. Build pose seeds from the normalized OEM configuration (direct extrinsics,\n   quaternion, or an ego-frame transform chain).\n3. Outlier-resistant pose initialization with ``cv2.solvePnPRansac`` across\n   several minimal-solver flags and reprojection thresholds (15-25% strong\n   outliers are expected).\n4. Nonlinear refinement with ``scipy.optimize.least_squares`` using the\n   ``soft_l1`` robust loss, followed by an inlier polish.\n5. Exact SO(3) projection through SVD polar decomposition so the returned\n   rotation always lies on the manifold.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport math\nfrom typing import Any, Iterable, Sequence\n\nimport numpy as np\nfrom scipy.optimize import least_squares\nfrom scipy.spatial.transform import Rotation\n\ntry:  # OpenCV is used for the robust PnP initialization; numpy fallback kept.\n    import cv2\nexcept Exception:  # pragma: no cover - optional dependency\n    cv2 = None\n\n\n# --------------------------------------------------------------------------- #\n# key aliases\n# --------------------------------------------------------------------------- #\n_ROT_KEYS = (\n    \"init_R\", \"R_init\", \"extrinsic_R\", \"rotation_matrix\", \"init_rotation\",\n    \"rotation\", \"R\", \"R_mat\", \"rot\", \"lidar_to_cam_R\",\n)\n_TRANS_KEYS = (\n    \"init_t\", \"t_init\", \"extrinsic_t\", \"init_translation\", \"translation\",\n    \"translation_vector\", \"t\", \"trans\", \"pos\", \"position\", \"xyz\",\n    \"lidar_to_cam_t\",\n)\n_QUAT_KEYS = (\n    \"init_quat\", \"init_quaternion\", \"quaternion\", \"quat\", \"q\", \"init_q\",\n    \"rotation_quaternion\",\n)\n_QUAT_ORDER_KEYS = (\n    \"quat_order\", \"quaternion_order\", \"quat_convention\", \"quat_layout\",\n    \"quat_format\", \"quaternion_convention\",\n)\n_UNIT_KEYS = (\n    \"translation_unit\", \"t_unit\", \"length_unit\", \"translation_units\",\n    \"distance_unit\", \"extrinsic_unit\", \"coord_unit\", \"pose_unit\", \"unit\",\n)\n_TS_UNIT_KEYS = (\n    \"timestamp_unit\", \"ts_unit\", \"time_unit\", \"timestamp_units\", \"stamp_unit\",\n)\n_TS_KEYS = (\n    \"timestamp\", \"timestamp_raw\", \"ts\", \"stamp\", \"time\", \"timestamp_s\", \"time_s\",\n)\n_K_KEYS = (\n    \"K\", \"camera_matrix\", \"intrinsics\", \"K_matrix\", \"camera_K\", \"intrinsic\",\n    \"K_clean\",\n)\n_DIST_KEYS = (\n    \"distortion\", \"distortion_coeffs\", \"dist_coeffs\", \"distortion_coefficients\",\n    \"dist\", \"D\",\n)\n_DIR_KEYS = (\n    \"extrinsic_direction\", \"direction\", \"transform_direction\", \"pose_direction\",\n    \"transform_convention\", \"extrinsic_convention\", \"dir\",\n)\n_IMG_SIZE_KEYS = (\n    \"image_size\", \"image_resolution\", \"resolution\", \"im_size\", \"image_dims\",\n)\n_P3_KEYS = (\n    \"points_3d\", \"pts_3d\", \"points3d\", \"points_3D\", \"lidar_points\",\n    \"object_points\", \"xyz_3d\",\n)\n_P2_KEYS = (\n    \"points_2d\", \"pts_2d\", \"points2d\", \"points_2D\", \"image_points\", \"pixels\",\n    \"uv\",\n)\n\n_LENGTH_UNITS = {\n    \"m\": 1.0, \"meter\": 1.0, \"meters\": 1.0, \"metre\": 1.0, \"metres\": 1.0,\n    \"cm\": 1e-2, \"centimeter\": 1e-2, \"centimeters\": 1e-2, \"centimetre\": 1e-2,\n    \"mm\": 1e-3, \"millimeter\": 1e-3, \"millimeters\": 1e-3, \"millimetre\": 1e-3,\n    \"um\": 1e-6, \"micrometer\": 1e-6, \"microns\": 1e-6,\n    \"km\": 1e3, \"kilometer\": 1e3, \"kilometers\": 1e3,\n    \"in\": 0.0254, \"inch\": 0.0254, \"inches\": 0.0254,\n    \"ft\": 0.3048, \"foot\": 0.3048, \"feet\": 0.3048,\n    \"unit\": 1.0, \"units\": 1.0, \"none\": 1.0, \"unknown\": 1.0,\n}\n\n_TIME_UNITS = {\n    \"\": 1.0, \"s\": 1.0, \"sec\": 1.0, \"secs\": 1.0, \"second\": 1.0, \"seconds\": 1.0,\n    \"ms\": 1e-3, \"msec\": 1e-3, \"millisecond\": 1e-3, \"milliseconds\": 1e-3,\n    \"us\": 1e-6, \"usec\": 1e-6, \"microsecond\": 1e-6, \"microseconds\": 1e-6,\n    \"ns\": 1e-9, \"nsec\": 1e-9, \"nanosecond\": 1e-9, \"nanoseconds\": 1e-9,\n    \"minute\": 60.0, \"minutes\": 60.0,\n}\n\n# sensible range for a lidar -> camera extrinsic translation, in metres\n_PLAUSIBLE_T_MIN = 1e-3\n_PLAUSIBLE_T_MAX = 1e2\n\n\n# --------------------------------------------------------------------------- #\n# generic parsing helpers\n# --------------------------------------------------------------------------- #\ndef _norm_token(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    text = value.strip().lower()\n    for ch in (\" \", \"\\t\", \"_\", \"-\", \".\"):\n        text = text.replace(ch, \"\")\n    return text\n\n\ndef _first_value(mapping: Any, keys: Sequence[str]) -> Any:\n    if not isinstance(mapping, dict):\n        return None\n    for key in keys:\n        if key in mapping and mapping[key] is not None:\n            return mapping[key]\n    # case-insensitive second pass\n    lowered = {str(k).lower(): v for k, v in mapping.items()}\n    for key in keys:\n        val = lowered.get(key.lower())\n        if val is not None:\n            return val\n    return None\n\n\ndef _to_array(value: Any) -> np.ndarray | None:\n    \"\"\"Best-effort conversion of arbitrarily nested / stringy data to float64.\"\"\"\n    if value is None:\n        return None\n    if isinstance(value, np.ndarray):\n        try:\n            return np.asarray(value, dtype=np.float64)\n        except Exception:\n            return None\n    if isinstance(value, (bool, int, float)):\n        try:\n            return np.asarray([float(value)], dtype=np.float64)\n        except Exception:\n            return None\n    if isinstance(value, str):\n        text = value.strip().replace(\";\", \" \").replace(\",\", \" \").replace(\"[\", \" \")\n        text = text.replace(\"]\", \" \").replace(\"(\", \" \").replace(\")\", \" \")\n        parts = [p for p in text.split() if p]\n        try:\n            return np.asarray([float(p) for p in parts], dtype=np.float64)\n        except Exception:\n            return None\n    if isinstance(value, (list, tuple)):\n        try:\n            return np.asarray(value, dtype=np.float64)\n        except Exception:\n            flat: list[Any] = []\n\n            def _walk(item: Any) -> None:\n                if isinstance(item, (list, tuple)):\n                    for sub in item:\n                        _walk(sub)\n                else:\n                    flat.append(item)\n\n            _walk(value)\n            try:\n                return np.asarray(flat, dtype=np.float64)\n            except Exception:\n                return None\n    if isinstance(value, dict):\n        vals = []\n        for key in (\"x\", \"y\", \"z\", \"w\"):\n            if key in value:\n                vals.append(value[key])\n        if vals:\n            return _to_array(vals)\n    return None\n\n\ndef _to_scalar(value: Any) -> float | None:\n    if value is None:\n        return None\n    if isinstance(value, (bool, int, float, np.floating, np.integer)):\n        try:\n            return float(value)\n        except Exception:\n            return None\n    if isinstance(value, str):\n        text = value.strip()\n        try:\n            return float(text)\n        except Exception:\n            arr = _to_array(text)\n            if arr is not None and arr.size == 1 and np.isfinite(arr[0]):\n                return float(arr[0])\n            return None\n    arr = _to_array(value)\n    if arr is not None and arr.size == 1:\n        return float(arr.reshape(-1)[0])\n    return None\n\n\ndef _matrix_from(value: Any) -> np.ndarray | None:\n    arr = _to_array(value)\n    if arr is None:\n        return None\n    arr = np.asarray(arr, dtype=np.float64).reshape(-1)\n    if arr.size == 9:\n        return arr.reshape(3, 3)\n    if arr.size == 4:  # quaternion fallback\n        return _quat_to_R(arr, None)\n    if arr.size == 3:  # rotation vector\n        if not np.all(np.isfinite(arr)):\n            return None\n        try:\n            return Rotation.from_rotvec(arr).as_matrix()\n        except Exception:\n            return None\n    return None\n\n\ndef _vector3(value: Any) -> np.ndarray | None:\n    arr = _to_array(value)\n    if arr is None:\n        return None\n    arr = np.asarray(arr, dtype=np.float64).reshape(-1)\n    if arr.size >= 3:\n        return arr[:3].copy()\n    return None\n\n\ndef _quat_to_R(value: Any, order: Any) -> np.ndarray | None:\n    q = _to_array(value)\n    if q is None:\n        return None\n    q = np.asarray(q, dtype=np.float64).reshape(-1)\n    if q.size < 4:\n        return None\n    q = q[:4]\n    if not np.all(np.isfinite(q)):\n        return None\n    norm = float(np.linalg.norm(q))\n    if norm < 1e-12:\n        return None\n    q = q / norm\n    token = _norm_token(order) if isinstance(order, str) else \"\"\n    if token in (\"xyzw\", \"xyzwformat\", \"scipy\", \"ijkl\"):\n        xyzw = q\n    elif token in (\"wxyz\", \"wxyzformat\", \"qwxyz\", \"xyzw2\", \"wfirst\"):\n        xyzw = np.array([q[1], q[2], q[3], q[0]], dtype=np.float64)\n    else:\n        # default convention for stacked quaternions: w-first (OEM style)\n        xyzw = np.array([q[1], q[2], q[3], q[0]], dtype=np.float64)\n    try:\n        return Rotation.from_quat(xyzw).as_matrix()\n    except Exception:\n        return None\n\n\ndef _project_so3(rot: Any) -> np.ndarray:\n    \"\"\"Nearest exact SO(3) matrix (SVD polar projection).\"\"\"\n    try:\n        arr = np.asarray(rot, dtype=np.float64).reshape(3, 3)\n    except Exception:\n        return np.eye(3)\n    if not np.all(np.isfinite(arr)):\n        return np.eye(3)\n    try:\n        u, _, vt = np.linalg.svd(arr)\n    except Exception:\n        return np.eye(3)\n    det = float(np.linalg.det(u @ vt))\n    sign = 1.0 if det >= 0.0 else -1.0\n    out = u @ np.diag([1.0, 1.0, sign]) @ vt\n    if not np.all(np.isfinite(out)):\n        return np.eye(3)\n    return out\n\n\ndef _quat_from_R(rot: np.ndarray) -> np.ndarray:\n    return Rotation.from_matrix(_project_so3(rot)).as_quat()\n\n\n# --------------------------------------------------------------------------- #\n# OEM normalization: units, timestamp, intrinsics, distortion\n# --------------------------------------------------------------------------- #\ndef _length_scale(task: dict[str, Any]) -> float:\n    raw = _first_value(task, _UNIT_KEYS)\n    if isinstance(raw, str):\n        token = _norm_token(raw)\n        for key, val in _LENGTH_UNITS.items():\n            if _norm_token(key) == token:\n                return float(val)\n    return 1.0\n\n\ndef _infer_time_scale(value: float) -> float:\n    mag = abs(value)\n    if mag >= 1e16:\n        return 1e-9\n    if mag >= 1e13:\n        return 1e-6\n    if mag >= 1e10:\n        return 1e-3\n    return 1.0\n\n\ndef _extract_timestamp(task: dict[str, Any]) -> float:\n    raw = _first_value(task, _TS_KEYS)\n    value = _to_scalar(raw)\n    if value is None or not np.isfinite(value):\n        return 0.0\n    unit_raw = _first_value(task, _TS_UNIT_KEYS)\n    scale: float | None = None\n    if isinstance(unit_raw, str):\n        token = _norm_token(unit_raw)\n        if token in _TIME_UNITS:\n            scale = float(_TIME_UNITS[token])\n        else:\n            for key, val in _TIME_UNITS.items():\n                if _norm_token(key) == token:\n                    scale = float(val)\n                    break\n    if scale is None:\n        scale = _infer_time_scale(value)\n    seconds = value * scale\n    # sanity: a timestamp in seconds beyond 1e11 is physically meaningless\n    if abs(seconds) > 1e11:\n        alt = value * _infer_time_scale(value)\n        if abs(alt) < abs(seconds):\n            seconds = alt\n    if not np.isfinite(seconds):\n        return 0.0\n    return float(seconds)\n\n\ndef _parse_image_size(task: dict[str, Any]) -> tuple[float, float] | None:\n    raw = _first_value(task, _IMG_SIZE_KEYS)\n    arr = _to_array(raw)\n    if arr is None:\n        return None\n    arr = np.asarray(arr, dtype=np.float64).reshape(-1)\n    if arr.size < 2 or not np.all(np.isfinite(arr[:2])) or np.any(arr[:2] <= 0):\n        return None\n    return float(arr[0]), float(arr[1])\n\n\ndef _parse_K(task: dict[str, Any]) -> np.ndarray | None:\n    raw = _first_value(task, _K_KEYS)\n    if raw is None:\n        return None\n    if isinstance(raw, dict):\n        fx = _to_scalar(_first_value(raw, (\"fx\", \"f_x\", \"focal_x\", \"f\")))\n        fy = _to_scalar(_first_value(raw, (\"fy\", \"f_y\", \"focal_y\")))\n        cx = _to_scalar(_first_value(raw, (\"cx\", \"c_x\", \"principal_x\", \"px\")))\n        cy = _to_scalar(_first_value(raw, (\"cy\", \"c_y\", \"principal_y\", \"py\")))\n        s = _to_scalar(_first_value(raw, (\"skew\", \"s\", \"k01\"))) or 0.0\n        if fx is not None and fy is not None and cx is not None and cy is not None:\n            return np.array(\n                [[fx, s, cx], [0.0, fy, cy], [0.0, 0.0, 1.0]], dtype=np.float64\n            )\n        raw = _first_value(raw, (\"K\", \"matrix\", \"camera_matrix\"))\n        if raw is None:\n            return None\n    arr = _to_array(raw)\n    if arr is None:\n        return None\n    arr = np.asarray(arr, dtype=np.float64).reshape(-1)\n    if arr.size == 9:\n        return arr.reshape(3, 3)\n    if arr.size == 4:\n        return np.array(\n            [[arr[0], 0.0, arr[1]], [0.0, arr[2], arr[3]], [0.0, 0.0, 1.0]],\n            dtype=np.float64,\n        )\n    return None\n\n\ndef _sanitize_K(\n    raw: np.ndarray | None, img_size: tuple[float, float] | None\n) -> tuple[np.ndarray, bool]:\n    \"\"\"Repair non-finite / malformed entries. Returns (K, focal_unknown).\"\"\"\n    K = np.eye(3, dtype=np.float64) if raw is None else np.array(raw, dtype=np.float64)\n    if K.shape != (3, 3):\n        K = np.eye(3, dtype=np.float64)\n\n    # bottom row must be [0, 0, 1]\n    K[2, 0] = 0.0\n    K[2, 1] = 0.0\n    K[2, 2] = 1.0 if not np.isfinite(K[2, 2]) or abs(K[2, 2]) < 1e-12 else K[2, 2]\n\n    if not np.isfinite(K[0, 1]) or abs(K[0, 1]) > 1e-6 * max(1.0, abs(K[0, 0]) if np.isfinite(K[0, 0]) else 1.0):\n        K[0, 1] = 0.0 if not np.isfinite(K[0, 1]) else K[0, 1]\n\n    fx, fy = float(K[0, 0]), float(K[1, 1])\n    fx_ok = np.isfinite(fx) and fx > 1e-6\n    fy_ok = np.isfinite(fy) and fy > 1e-6\n    if not fx_ok and fy_ok:\n        fx = fy\n        K[0, 0] = fx\n        fx_ok = True\n    elif not fy_ok and fx_ok:\n        fy = fx\n        K[1, 1] = fy\n        fy_ok = True\n\n    w = h = None\n    if img_size is not None:\n        w, h = img_size\n\n    cx_ok = np.isfinite(K[0, 2])\n    cy_ok = np.isfinite(K[1, 2])\n\n    # resolve a possible (h, w) vs (w, h) swap using any surviving principal point\n    if w is not None and h is not None and cy_ok and not cx_ok:\n        if abs(h / 2.0 - K[1, 2]) > abs(w / 2.0 - K[1, 2]):\n            if abs(w / 2.0 - K[1, 2]) < 0.25 * max(w, h):\n                w, h = h, w\n    if w is not None and h is not None and cx_ok and not cy_ok:\n        if abs(w / 2.0 - K[0, 2]) > abs(h / 2.0 - K[0, 2]):\n            if abs(h / 2.0 - K[0, 2]) < 0.25 * max(w, h):\n                w, h = h, w\n\n    if not cx_ok:\n        K[0, 2] = (w / 2.0) if w is not None else 0.0\n    if not cy_ok:\n        K[1, 2] = (h / 2.0) if h is not None else 0.0\n\n    focal_unknown = not (fx_ok and fy_ok)\n    if focal_unknown:\n        guess = (float(w) if w is not None else 1000.0)\n        K[0, 0] = guess\n        K[1, 1] = guess\n\n    K[~np.isfinite(K)] = 0.0\n    K[2, 0] = 0.0\n    K[2, 1] = 0.0\n    K[2, 2] = 1.0\n    return K, bool(focal_unknown)\n\n\ndef _sanitize_distortion(raw: Any) -> np.ndarray:\n    arr = _to_array(raw)\n    if arr is None:\n        return np.zeros(5, dtype=np.float64)\n    arr = np.asarray(arr, dtype=np.float64).reshape(-1)\n    if arr.size == 0:\n        return np.zeros(5, dtype=np.float64)\n    out = arr.copy()\n    out[~np.isfinite(out)] = 0.0\n    return out\n\n\ndef _parse_points(task: dict[str, Any], dim: int) -> np.ndarray | None:\n    keys = _P3_KEYS if dim == 3 else _P2_KEYS\n    raw = _first_value(task, keys)\n    arr = _to_array(raw)\n    if arr is None:\n        return None\n    arr = np.asarray(arr, dtype=np.float64)\n    if arr.ndim == 1 and arr.size % dim == 0:\n        arr = arr.reshape(-1, dim)\n    elif arr.ndim == 3 and arr.shape[-1] == dim:\n        arr = arr.reshape(-1, dim)\n    if arr.ndim != 2 or arr.shape[1] < dim:\n        return None\n    return np.ascontiguousarray(arr[:, :dim], dtype=np.float64)\n\n\n# --------------------------------------------------------------------------- #\n# projection model\n# --------------------------------------------------------------------------- #\ndef _apply_distortion(x: np.ndarray, y: np.ndarray, dist: np.ndarray) -> tuple[np.ndarray, np.ndarray]:\n    coeffs = np.zeros(8, dtype=np.float64)\n    n = int(min(len(dist), 8))\n    if n == 0:\n        return x, y\n    coeffs[:n] = dist[:n]\n    k1, k2, p1, p2, k3 = (float(coeffs[i]) for i in range(5))\n    if k1 == 0.0 and k2 == 0.0 and p1 == 0.0 and p2 == 0.0 and k3 == 0.0:\n        return x, y\n    r2 = x * x + y * y\n    radial = 1.0 + k1 * r2 + k2 * r2 * r2 + k3 * r2 * r2 * r2\n    xd = x * radial + 2.0 * p1 * x * y + p2 * (r2 + 2.0 * x * x)\n    yd = y * radial + p1 * (r2 + 2.0 * y * y) + 2.0 * p2 * x * y\n    return xd, yd\n\n\ndef _project_pts(\n    pts3: np.ndarray, R: np.ndarray, t: np.ndarray, K: np.ndarray, dist: np.ndarray\n) -> tuple[np.ndarray, np.ndarray]:\n    Xc = pts3 @ np.asarray(R, dtype=np.float64).T + np.asarray(t, dtype=np.float64)\n    z = Xc[:, 2]\n    z_safe = np.where(np.abs(z) > 1e-9, z, np.where(z >= 0.0, 1e-9, -1e-9))\n    x = Xc[:, 0] / z_safe\n    y = Xc[:, 1] / z_safe\n    xd, yd = _apply_distortion(x, y, dist)\n    u = K[0, 0] * xd + K[0, 1] * yd + K[0, 2]\n    v = K[1, 1] * yd + K[1, 2]\n    return np.stack([u, v], axis=1), z\n\n\n# --------------------------------------------------------------------------- #\n# prior pose extraction (units, quaternion order, ego chains, direction)\n# --------------------------------------------------------------------------- #\ndef _parse_transform_obj(\n    obj: Any, length_scale: float = 1.0\n) -> tuple[np.ndarray, np.ndarray] | None:\n    \"\"\"Parse an arbitrary transform container into (R, t_metres).\"\"\"\n    if obj is None:\n        return None\n    if isinstance(obj, dict):\n        rot_raw = _first_value(obj, _ROT_KEYS)\n        quat_raw = _first_value(obj, _QUAT_KEYS)\n        trans_raw = _first_value(obj, _TRANS_KEYS)\n        order = _first_value(obj, _QUAT_ORDER_KEYS)\n        R = None\n        if rot_raw is not None:\n            R = _matrix_from(rot_raw)\n        if R is None and quat_raw is not None:\n            R = _quat_to_R(quat_raw, order)\n        t = _vector3(trans_raw) if trans_raw is not None else None\n        if R is None and t is None:\n            for sub in obj.values():\n                parsed = _parse_transform_obj(sub, length_scale)\n                if parsed is not None:\n                    return parsed\n            return None\n        if R is None:\n            R = np.eye(3)\n        if t is None:\n            t = np.zeros(3)\n        return _project_so3(R), t * length_scale\n\n    arr = _to_array(obj)\n    if arr is None:\n        return None\n    arr = np.asarray(arr, dtype=np.float64)\n    if arr.ndim == 2:\n        # reject point-cloud style payloads; only accept rigid-transform shapes\n        if arr.shape == (4, 4):\n            R, t = _matrix_from(arr[:3, :3]), arr[:3, 3]\n        elif arr.shape == (3, 4):\n            R, t = _matrix_from(arr[:, :3]), arr[:, 3]\n        elif arr.shape == (3, 3):\n            R, t = _matrix_from(arr), np.zeros(3)\n        else:\n            return None\n    elif arr.ndim <= 1:\n        flat = arr.reshape(-1)\n        if flat.size == 16:\n            mat = flat.reshape(4, 4)\n            R, t = _matrix_from(mat[:3, :3]), mat[:3, 3]\n        elif flat.size == 12:\n            mat = flat.reshape(3, 4)\n            R, t = _matrix_from(mat[:, :3]), mat[:, 3]\n        elif flat.size == 9:\n            R, t = _matrix_from(flat), np.zeros(3)\n        elif flat.size == 3:\n            R, t = np.eye(3), flat.copy()\n        else:\n            return None\n    else:\n        return None\n    if R is None or t is None:\n        return None\n    if not np.all(np.isfinite(t)):\n        t = np.zeros(3)\n    if not np.all(np.isfinite(R)):\n        R = np.eye(3)\n    return _project_so3(R), np.asarray(t, dtype=np.float64).reshape(3) * length_scale\n\n\n_NODE_SYNONYMS = {\n    \"cam\": \"cam\", \"camera\": \"cam\", \"image\": \"cam\", \"optical\": \"cam\",\n    \"lidar\": \"lidar\", \"laser\": \"lidar\", \"velodyne\": \"lidar\", \"lidarframe\": \"lidar\",\n    \"ego\": \"ego\", \"base\": \"ego\", \"baselink\": \"ego\", \"vehicle\": \"ego\",\n    \"body\": \"ego\", \"car\": \"ego\", \"imu\": \"imu\", \"world\": \"world\", \"map\": \"world\",\n}\n\n\ndef _norm_node(name: str) -> str:\n    token = _norm_token(name)\n    return _NODE_SYNONYMS.get(token, token)\n\n\ndef _parse_direction(value: Any) -> tuple[str, str] | None:\n    if not isinstance(value, str):\n        return None\n    text = value.strip().lower()\n    text = text.replace(\"->\", \" to \").replace(\"=>\", \" to \").replace(\">\", \" to \")\n    for sep in (\" to \", \"_to_\", \"-to-\", \"2\"):\n        if sep in text:\n            parts = text.split(sep, 1)\n            if len(parts) == 2 and parts[0].strip() and parts[1].strip():\n                return _norm_node(parts[0]), _norm_node(parts[1])\n    return None\n\n\ndef _split_transform_key(key: str) -> tuple[str, str] | None:\n    \"\"\"Split names like ``cam_to_ego``, ``lidar->ego`` or ``lidar2ego``.\"\"\"\n    if not isinstance(key, str):\n        return None\n    text = key.strip().lower()\n    for sep in (\"_to_\", \"-to-\", \" to \", \"->\", \"=>\", \"_to\", \"to_\"):\n        if sep in text:\n            head, _, tail = text.partition(sep)\n            head = head.strip(\" _-\")\n            tail = tail.strip(\" _-\")\n            if head and tail:\n                return head, tail\n    if text.count(\"2\") == 1:\n        idx = text.find(\"2\")\n        head = text[:idx].strip(\" _-\")\n        tail = text[idx + 1:].strip(\" _-\")\n        if head and tail and head.isalpha() and tail.isalpha():\n            return head, tail\n    return None\n\n\ndef _chain_lidar_to_cam(task: dict[str, Any], length_scale: float) -> tuple[np.ndarray, np.ndarray] | None:\n    \"\"\"Resolve an ego-frame transform chain lidar -> ... -> cam by graph search.\"\"\"\n    edges: dict[str, list[tuple[str, np.ndarray, np.ndarray]]] = {}\n    skip_nodes = (\"point\", \"points\", \"pixel\", \"pixels\", \"image\", \"img\", \"uv\")\n\n    for key, value in task.items():\n        if not isinstance(key, str):\n            continue\n        split = _split_transform_key(key)\n        if split is None:\n            continue\n        head, tail = split\n        if _norm_token(head) in skip_nodes or _norm_token(tail) in skip_nodes:\n            continue\n        a = _norm_node(head)\n        b = _norm_node(tail)\n        if not a or not b or a == b:\n            continue\n        parsed = _parse_transform_obj(value, length_scale)\n        if parsed is None:\n            continue\n        R, t = parsed\n        R_inv = _project_so3(R.T)\n        t_inv = -R_inv @ t\n        edges.setdefault(a, []).append((b, R, t))\n        edges.setdefault(b, []).append((a, R_inv, t_inv))\n\n    sources = [n for n in edges if \"lidar\" in n]\n    targets = [n for n in edges if n == \"cam\" or \"cam\" in n]\n    if not sources or not targets:\n        return None\n\n    # BFS over the graph, composing transforms src -> node\n    for start in sources:\n        seen: dict[str, tuple[np.ndarray, np.ndarray]] = {start: (np.eye(3), np.zeros(3))}\n        queue = [start]\n        while queue:\n            node = queue.pop(0)\n            R_node, t_node = seen[node]\n            if node in targets:\n                return _project_so3(R_node), t_node\n            for nxt, R_e, t_e in edges.get(node, []):\n                if nxt in seen:\n                    continue\n                # T_{nxt <- start} = T_{nxt <- node} @ T_{node <- start}\n                R_new = _project_so3(R_e @ R_node)\n                t_new = R_e @ t_node + t_e\n                seen[nxt] = (R_new, t_new)\n                queue.append(nxt)\n    return None\n\n\ndef _build_seeds(\n    task: dict[str, Any], length_scale: float\n) -> list[tuple[np.ndarray, np.ndarray]]:\n    \"\"\"Collect candidate (R, t) priors, normalized to metres and SO(3).\"\"\"\n    seeds: list[tuple[np.ndarray, np.ndarray]] = []\n\n    rot_raw = _first_value(task, _ROT_KEYS)\n    trans_raw = _first_value(task, _TRANS_KEYS)\n    quat_raw = _first_value(task, _QUAT_KEYS)\n    order_raw = _first_value(task, _QUAT_ORDER_KEYS)\n\n    t_prior = _vector3(trans_raw) if trans_raw is not None else None\n    if t_prior is not None and not np.all(np.isfinite(t_prior)):\n        t_prior = None\n    t_seed = np.zeros(3) if t_prior is None else t_prior * length_scale\n\n    if rot_raw is not None:\n        R = _matrix_from(rot_raw)\n        if R is not None and np.all(np.isfinite(R)):\n            seeds.append((_project_so3(R), t_seed.copy()))\n\n    if quat_raw is not None:\n        R = _quat_to_R(quat_raw, order_raw)\n        if R is not None:\n            seeds.append((_project_so3(R), t_seed.copy()))\n        if not isinstance(order_raw, str) or _norm_token(order_raw) not in (\n            \"wxyz\", \"xyzw\", \"wfirst\", \"xyzwformat\", \"wxyzformat\",\n        ):\n            # ambiguous order -> also try the opposite convention\n            R_alt = _quat_to_R(quat_raw, \"xyzw\" if _norm_token(order_raw) != \"xyzw\" else \"wxyz\")\n            if R_alt is not None:\n                seeds.append((_project_so3(R_alt), t_seed.copy()))\n\n    # direct lidar_to_cam style entry\n    direct = task.get(\"lidar_to_cam\")\n    if direct is not None:\n        parsed = _parse_transform_obj(direct, length_scale)\n        if parsed is not None:\n            seeds.append(parsed)\n\n    chain = _chain_lidar_to_cam(task, length_scale)\n    if chain is not None:\n        seeds.append(chain)\n\n    # extrinsic direction convention (e.g. stored extrinsic is cam -> lidar)\n    direction = _first_value(task, _DIR_KEYS)\n    parsed_dir = _parse_direction(direction) if isinstance(direction, str) else None\n    if parsed_dir is not None:\n        src, dst = parsed_dir\n        if \"cam\" in src and \"lidar\" in dst:\n            inverted = []\n            for R, t in seeds:\n                R_inv = _project_so3(R.T)\n                inverted.append((R_inv, -R_inv @ t))\n            seeds.extend(inverted)\n\n    # de-duplicate (identical rotation and translation)\n    unique: list[tuple[np.ndarray, np.ndarray]] = []\n    for R, t in seeds:\n        if not np.all(np.isfinite(R)) or not np.all(np.isfinite(t)):\n            continue\n        dup = False\n        for R2, t2 in unique:\n            if np.allclose(R, R2, atol=1e-6) and np.allclose(t, t2, atol=1e-6):\n                dup = True\n                break\n        if not dup:\n            unique.append((R, np.asarray(t, dtype=np.float64).reshape(3)))\n    return unique\n\n\n# --------------------------------------------------------------------------- #\n# robust solvers\n# --------------------------------------------------------------------------- #\ndef _dist_for_cv2(dist: np.ndarray) -> np.ndarray:\n    coeffs = np.zeros(5, dtype=np.float64)\n    n = int(min(len(dist), 5))\n    if n:\n        coeffs[:n] = dist[:n]\n    return coeffs\n\n\ndef _pnp_ransac_candidates(\n    pts3: np.ndarray, pts2: np.ndarray, K: np.ndarray, dist: np.ndarray\n) -> list[tuple[np.ndarray, np.ndarray]]:\n    out: list[tuple[np.ndarray, np.ndarray]] = []\n    if cv2 is None or len(pts3) < 6:\n        return out\n    flags = [cv2.SOLVEPNP_EPNP]\n    for name in (\"SOLVEPNP_AP3P\", \"SOLVEPNP_ITERATIVE\"):\n        flag = getattr(cv2, name, None)\n        if flag is not None:\n            flags.append(flag)\n    dist_cv = _dist_for_cv2(dist)\n    p3 = np.ascontiguousarray(pts3, dtype=np.float64)\n    p2 = np.ascontiguousarray(pts2, dtype=np.float64)\n    Kc = np.ascontiguousarray(K, dtype=np.float64)\n\n    for thresh in (2.0, 4.0, 8.0, 16.0):\n        for flag in flags:\n            try:\n                ok, rvec, tvec, inliers = cv2.solvePnPRansac(\n                    p3, p2, Kc, dist_cv,\n                    iterationsCount=3000,\n                    reprojectionError=float(thresh),\n                    confidence=0.9995,\n                    flags=flag,\n                )\n            except Exception:\n                continue\n            if not ok or rvec is None or tvec is None:\n                continue\n            if inliers is None or np.asarray(inliers).size < 4:\n                continue\n            try:\n                R = Rotation.from_rotvec(np.asarray(rvec, np.float64).reshape(3)).as_matrix()\n            except Exception:\n                continue\n            t = np.asarray(tvec, np.float64).reshape(3)\n            if not (np.all(np.isfinite(R)) and np.all(np.isfinite(t))):\n                continue\n            out.append((_project_so3(R), t))\n    return out\n\n\ndef _pnp_plain_candidates(\n    pts3: np.ndarray, pts2: np.ndarray, K: np.ndarray, dist: np.ndarray\n) -> list[tuple[np.ndarray, np.ndarray]]:\n    out: list[tuple[np.ndarray, np.ndarray]] = []\n    if cv2 is None or len(pts3) < 4:\n        return out\n    dist_cv = _dist_for_cv2(dist)\n    p3 = np.ascontiguousarray(pts3, dtype=np.float64)\n    p2 = np.ascontiguousarray(pts2, dtype=np.float64)\n    Kc = np.ascontiguousarray(K, dtype=np.float64)\n    for flag in (cv2.SOLVEPNP_EPNP, cv2.SOLVEPNP_ITERATIVE):\n        try:\n            ok, rvec, tvec = cv2.solvePnP(p3, p2, Kc, dist_cv, flags=flag)\n        except Exception:\n            continue\n        if not ok:\n            continue\n        try:\n            R = Rotation.from_rotvec(np.asarray(rvec, np.float64).reshape(3)).as_matrix()\n        except Exception:\n            continue\n        t = np.asarray(tvec, np.float64).reshape(3)\n        if np.all(np.isfinite(R)) and np.all(np.isfinite(t)):\n            out.append((_project_so3(R), t))\n    return out\n\n\ndef _refine_pose(\n    R0: np.ndarray,\n    t0: np.ndarray,\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n    loss: str = \"soft_l1\",\n    f_scale: float = 2.0,\n    max_nfev: int = 400,\n) -> tuple[np.ndarray, np.ndarray]:\n    if len(pts3) < 3:\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3)\n    try:\n        rvec0 = Rotation.from_matrix(_project_so3(R0)).as_rotvec()\n    except Exception:\n        rvec0 = np.zeros(3)\n    x0 = np.concatenate([rvec0, np.asarray(t0, np.float64).reshape(3)])\n    if not np.all(np.isfinite(x0)):\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3)\n\n    def residual(x: np.ndarray) -> np.ndarray:\n        R = Rotation.from_rotvec(x[:3]).as_matrix()\n        proj, _ = _project_pts(pts3, R, x[3:6], K, dist)\n        res = (proj - pts2).ravel()\n        if not np.all(np.isfinite(res)):\n            res = np.nan_to_num(res, nan=1e4, posinf=1e4, neginf=-1e4)\n        return np.clip(res, -1e5, 1e5)\n\n    try:\n        sol = least_squares(\n            residual, x0, loss=loss, f_scale=float(max(f_scale, 1e-3)),\n            x_scale=\"jac\", max_nfev=max_nfev,\n            xtol=1e-12, ftol=1e-12, gtol=1e-12,\n        )\n        x = sol.x\n    except Exception:\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3)\n\n    if not np.all(np.isfinite(x)):\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3)\n    try:\n        R = Rotation.from_rotvec(x[:3]).as_matrix()\n    except Exception:\n        R = _project_so3(R0)\n    return _project_so3(R), np.asarray(x[3:6], np.float64).reshape(3)\n\n\ndef _score_pose(\n    R: np.ndarray,\n    t: np.ndarray,\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n) -> tuple[float, np.ndarray, np.ndarray]:\n    proj, z = _project_pts(pts3, R, t, K, dist)\n    diff = proj - pts2\n    err = np.hypot(diff[:, 0], diff[:, 1])\n    err = np.where(np.isfinite(err), err, 1e6)\n    n = int(err.size)\n    k = max(1, int(math.ceil(0.6 * n)))\n    trimmed = float(np.mean(np.sort(err)[:k]))\n    behind_frac = float(np.mean(z <= 0.0))\n    cost = trimmed + 2e3 * behind_frac + 0.05 * float(np.median(err))\n    return float(cost), err, z\n\n\ndef _solve_pose_scored(\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n    seeds: Iterable[tuple[np.ndarray, np.ndarray]],\n) -> list[tuple[float, np.ndarray, np.ndarray]]:\n    raw_candidates: list[tuple[np.ndarray, np.ndarray]] = []\n    for R, t in seeds:\n        raw_candidates.append((_project_so3(R), np.asarray(t, np.float64).reshape(3)))\n    raw_candidates.extend(_pnp_ransac_candidates(pts3, pts2, K, dist))\n    raw_candidates.extend(_pnp_plain_candidates(pts3, pts2, K, dist))\n\n    scored: list[tuple[float, np.ndarray, np.ndarray]] = []\n    for R0, t0 in raw_candidates:\n        R1, t1 = _refine_pose(R0, t0, pts3, pts2, K, dist, loss=\"soft_l1\", f_scale=2.0)\n        cost, _, _ = _score_pose(R1, t1, pts3, pts2, K, dist)\n        scored.append((cost, R1, t1))\n    scored.sort(key=lambda item: item[0])\n    return scored\n\n\ndef _polish(\n    R: np.ndarray,\n    t: np.ndarray,\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n) -> tuple[np.ndarray, np.ndarray]:\n    cur_R, cur_t = R, t\n    for _ in range(2):\n        cost, err, z = _score_pose(cur_R, cur_t, pts3, pts2, K, dist)\n        valid = err[np.isfinite(err)]\n        if valid.size == 0:\n            break\n        base = float(np.quantile(valid, 0.5))\n        thr = max(3.0, 4.0 * base)\n        mask = (err < thr) & (z > 0.0)\n        if int(mask.sum()) < 6:\n            break\n        f_scale = max(1.0, 1.5 * base)\n        cur_R, cur_t = _refine_pose(\n            cur_R, cur_t, pts3[mask], pts2[mask], K, dist,\n            loss=\"huber\", f_scale=f_scale, max_nfev=300,\n        )\n    return cur_R, cur_t\n\n\n# --------------------------------------------------------------------------- #\n# joint pose + focal self-calibration (when the intrinsic focal is corrupted)\n# --------------------------------------------------------------------------- #\ndef _joint_pose_focal(\n    R0: np.ndarray,\n    t0: np.ndarray,\n    f0: float,\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n    max_nfev: int = 400,\n) -> tuple[np.ndarray, np.ndarray, float]:\n    try:\n        rvec0 = Rotation.from_matrix(_project_so3(R0)).as_rotvec()\n    except Exception:\n        rvec0 = np.zeros(3)\n    x0 = np.concatenate([rvec0, np.asarray(t0, np.float64).reshape(3), [math.log(max(f0, 1e-3))]])\n    if not np.all(np.isfinite(x0)):\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3), float(f0)\n\n    def residual(x: np.ndarray) -> np.ndarray:\n        R = Rotation.from_rotvec(x[:3]).as_matrix()\n        t = x[3:6]\n        f = float(np.exp(np.clip(x[6], -12.0, 16.0)))\n        Kx = K.copy()\n        Kx[0, 0] = f\n        Kx[1, 1] = f\n        proj, _ = _project_pts(pts3, R, t, Kx, dist)\n        res = (proj - pts2).ravel()\n        if not np.all(np.isfinite(res)):\n            res = np.nan_to_num(res, nan=1e4, posinf=1e4, neginf=-1e4)\n        return np.clip(res, -1e5, 1e5)\n\n    try:\n        sol = least_squares(\n            residual, x0, loss=\"soft_l1\", f_scale=2.0, x_scale=\"jac\",\n            max_nfev=max_nfev, xtol=1e-11, ftol=1e-11, gtol=1e-11,\n        )\n        x = sol.x\n    except Exception:\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3), float(f0)\n    if not np.all(np.isfinite(x)):\n        return _project_so3(R0), np.asarray(t0, np.float64).reshape(3), float(f0)\n    try:\n        R = Rotation.from_rotvec(x[:3]).as_matrix()\n    except Exception:\n        R = _project_so3(R0)\n    f = float(np.exp(np.clip(x[6], -12.0, 16.0)))\n    return _project_so3(R), np.asarray(x[3:6], np.float64).reshape(3), f\n\n\ndef _solve_with_unknown_focal(\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n    seeds: list[tuple[np.ndarray, np.ndarray]],\n    img_size: tuple[float, float] | None,\n) -> tuple[np.ndarray, np.ndarray, np.ndarray]:\n    w = float(img_size[0]) if img_size is not None else 1000.0\n    seed_pool = seeds[:2] if seeds else [(np.eye(3), np.zeros(3))]\n    f0_list = [0.55 * w, 0.85 * w, 1.15 * w, 1.6 * w]\n\n    best: tuple[float, np.ndarray, np.ndarray, float] | None = None\n    for R_s, t_s in seed_pool:\n        for f0 in f0_list:\n            R1, t1, f1 = _joint_pose_focal(R_s, t_s, f0, pts3, pts2, K, dist)\n            Kx = K.copy()\n            Kx[0, 0] = f1\n            Kx[1, 1] = f1\n            cost, _, _ = _score_pose(R1, t1, pts3, pts2, Kx, dist)\n            if best is None or cost < best[0]:\n                best = (cost, R1, t1, f1)\n\n    if best is None:\n        return np.eye(3), np.zeros(3), K\n\n    cost, R, t, f = best\n    Kx = K.copy()\n    Kx[0, 0] = f\n    Kx[1, 1] = f\n\n    # RANSAC-based outlier rejection with the recovered focal, then re-fit\n    for _ in range(2):\n        ransac = _pnp_ransac_candidates(pts3, pts2, Kx, dist)\n        if ransac:\n            cand_best: tuple[float, np.ndarray, np.ndarray] | None = None\n            for Rc, tc in ransac:\n                Rc2, tc2, fc2 = _joint_pose_focal(Rc, tc, f, pts3, pts2, K, dist, max_nfev=250)\n                Kc = K.copy()\n                Kc[0, 0] = fc2\n                Kc[1, 1] = fc2\n                c2, _, _ = _score_pose(Rc2, tc2, pts3, pts2, Kc, dist)\n                if cand_best is None or c2 < cand_best[0]:\n                    cand_best = (c2, Rc2, tc2)\n                    f_best = fc2\n            if cand_best is not None and cand_best[0] <= cost:\n                cost, R, t = cand_best\n                f = f_best\n                Kx = K.copy()\n                Kx[0, 0] = f\n                Kx[1, 1] = f\n\n        _, err, z = _score_pose(R, t, pts3, pts2, Kx, dist)\n        valid = err[np.isfinite(err)]\n        if valid.size:\n            base = float(np.quantile(valid, 0.5))\n            mask = (err < max(3.0, 4.0 * base)) & (z > 0.0)\n            if int(mask.sum()) >= 8:\n                R, t, f = _joint_pose_focal(R, t, f, pts3[mask], pts2[mask], K, dist, max_nfev=300)\n                Kx = K.copy()\n                Kx[0, 0] = f\n                Kx[1, 1] = f\n\n    Kx[~np.isfinite(Kx)] = 0.0\n    Kx[2, 0] = 0.0\n    Kx[2, 1] = 0.0\n    Kx[2, 2] = 1.0\n    return _project_so3(R), np.asarray(t, np.float64).reshape(3), Kx\n\n\n# --------------------------------------------------------------------------- #\n# unit hypothesis handling for the point cloud\n# --------------------------------------------------------------------------- #\ndef _t_magnitude(t: np.ndarray) -> float:\n    try:\n        return float(np.linalg.norm(np.asarray(t, dtype=np.float64).reshape(3)))\n    except Exception:\n        return 0.0\n\n\ndef _plausible(norm: float) -> bool:\n    return _PLAUSIBLE_T_MIN <= norm <= _PLAUSIBLE_T_MAX\n\n\ndef _solve_metric_pose(\n    pts3: np.ndarray,\n    pts2: np.ndarray,\n    K: np.ndarray,\n    dist: np.ndarray,\n    seeds: list[tuple[np.ndarray, np.ndarray]],\n    length_scale: float,\n) -> tuple[np.ndarray, np.ndarray]:\n    scored_a = _solve_pose_scored(pts3, pts2, K, dist, seeds)\n    best_a = scored_a[0] if scored_a else None\n    if best_a is None:\n        if seeds:\n            return seeds[0]\n        return np.eye(3), np.zeros(3)\n\n    if length_scale == 1.0:\n        R, t = best_a[1], best_a[2]\n        return _polish(R, t, pts3, pts2, K, dist)\n\n    # Hypothesis A: the 3D points are already metric.\n    # Hypothesis B: the 3D points use the OEM translation unit.\n    pts3_b = np.ascontiguousarray(pts3 * length_scale)\n    seeds_b = [(R, t * length_scale) for R, t in seeds]\n    scored_b = _solve_pose_scored(pts3_b, pts2, K, dist, seeds_b)\n    best_b = scored_b[0] if scored_b else None\n    if best_b is None:\n        return _polish(best_a[1], best_a[2], pts3, pts2, K, dist)\n\n    # Reference translation magnitude in metres from the normalized OEM config\n    ref_norms = [\n        _t_magnitude(t) for _, t in seeds\n        if _t_magnitude(t) > 1e-6\n    ]\n    ref = float(np.median(ref_norms)) if ref_norms else None\n\n    norm_a = _t_magnitude(best_a[2])\n    norm_b = _t_magnitude(best_b[2])\n\n    use_b = False\n    if ref is not None and ref > 1e-6:\n        da = abs(math.log(max(norm_a, 1e-9) / ref))\n        db = abs(math.log(max(norm_b, 1e-9) / ref))\n        if db + 1.0 < da:\n            use_b = True\n    else:\n        if not _plausible(norm_a) and _plausible(norm_b):\n            use_b = True\n\n    if use_b:\n        R, t = best_b[1], best_b[2]\n        return _polish(R, t, pts3_b, pts2, K, dist)\n\n    R, t = best_a[1], best_a[2]\n    return _polish(R, t, pts3, pts2, K, dist)\n\n\n# --------------------------------------------------------------------------- #\n# entry point\n# --------------------------------------------------------------------------- #\ndef _finalize(result: dict[str, Any]) -> dict[str, Any]:\n    try:\n        R = _project_so3(result.get(\"R\", np.eye(3)))\n    except Exception:\n        R = np.eye(3)\n    t_arr = _to_array(result.get(\"t\", [0.0, 0.0, 0.0]))\n    if t_arr is None or t_arr.size < 3 or not np.all(np.isfinite(t_arr[:3])):\n        t = np.zeros(3, dtype=np.float64)\n    else:\n        t = np.asarray(t_arr[:3], dtype=np.float64).reshape(3)\n\n    K_arr = _to_array(result.get(\"K\", np.eye(3)))\n    if K_arr is None or K_arr.size != 9 or not np.all(np.isfinite(K_arr)):\n        K = np.eye(3, dtype=np.float64)\n    else:\n        K = np.asarray(K_arr, dtype=np.float64).reshape(3, 3)\n        if abs(K[2, 2]) < 1e-9:\n            K = K.copy()\n            K[2, 2] = 1.0\n\n    ts = _to_scalar(result.get(\"timestamp_s\", 0.0))\n    timestamp_s = float(ts) if (ts is not None and np.isfinite(ts)) else 0.0\n\n    dist_arr = _to_array(result.get(\"distortion\", [0.0] * 5))\n    if dist_arr is None or dist_arr.size == 0:\n        distortion = np.zeros(5, dtype=np.float64)\n    else:\n        distortion = np.asarray(dist_arr, dtype=np.float64).reshape(-1)\n        distortion[~np.isfinite(distortion)] = 0.0\n\n    return {\n        \"R\": R,\n        \"t\": t,\n        \"K\": K,\n        \"timestamp_s\": timestamp_s,\n        \"distortion\": distortion,\n    }\n\n\ndef adapt_calibration(raw_task: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Recover robust lidar -> camera extrinsics from a messy OEM task dict.\"\"\"\n    task = raw_task if isinstance(raw_task, dict) else {}\n    try:\n        length_scale = _length_scale(task)\n        timestamp_s = _extract_timestamp(task)\n        img_size = _parse_image_size(task)\n        distortion = _sanitize_distortion(_first_value(task, _DIST_KEYS))\n        K, focal_unknown = _sanitize_K(_parse_K(task), img_size)\n        seeds = _build_seeds(task, length_scale)\n\n        pts3 = _parse_points(task, 3)\n        pts2 = _parse_points(task, 2)\n\n        R = seeds[0][0] if seeds else np.eye(3, dtype=np.float64)\n        t = seeds[0][1] if seeds else np.zeros(3, dtype=np.float64)\n\n        if pts3 is not None and pts2 is not None and len(pts3) == len(pts2) and len(pts3) >= 4:\n            finite_mask = np.all(np.isfinite(pts3), axis=1) & np.all(np.isfinite(pts2), axis=1)\n            if int(finite_mask.sum()) >= 4:\n                pts3 = np.ascontiguousarray(pts3[finite_mask])\n                pts2 = np.ascontiguousarray(pts2[finite_mask])\n\n            if focal_unknown:\n                R, t, K = _solve_with_unknown_focal(\n                    pts3, pts2, K, distortion, seeds, img_size\n                )\n            else:\n                R, t = _solve_metric_pose(\n                    pts3, pts2, K, distortion, seeds, length_scale\n                )\n\n        return _finalize(\n            {\n                \"R\": R,\n                \"t\": t,\n                \"K\": K,\n                \"timestamp_s\": timestamp_s,\n                \"distortion\": distortion,\n            }\n        )\n    except Exception:\n        return _finalize({})\n"
+  },
+  "flywheel": {
+    "track": "track1_nuscenes_calib",
+    "mode": "flywheel",
+    "model": "deepseek-reasoner",
+    "data_audit": {
+      "source_kind": "official_nuscenes_mini",
+      "data_root": "data/nuscenes_mini",
+      "total_rig_records": 120,
+      "unique_scene_count": 10,
+      "unique_cameras": [
+        "CAM_BACK",
+        "CAM_BACK_LEFT",
+        "CAM_BACK_RIGHT",
+        "CAM_FRONT",
+        "CAM_FRONT_LEFT",
+        "CAM_FRONT_RIGHT"
+      ],
+      "lidar_pcd_bin_files_found": 404,
+      "records_using_real_pcd_bin": 120,
+      "records_using_frustum_sampled": 0,
+      "uses_real_lidar_pcd": true
+    },
+    "splits": {
+      "train_count": 7,
+      "holdout_count": 6,
+      "ood_backflow_count": 3,
+      "train_scenes": [
+        "2fc3753772e241f2ab2cd16a784cc680",
+        "6f83169d067343658251f72e1dd17dbc",
+        "bebf5f5b2a674631ab5c88fd1aa9e87a",
+        "cc8c0bf57f984915a77078b10eb33198",
+        "fcbccedd61424f1b85dcbf8f897f9754"
+      ],
+      "holdout_scenes": [
+        "325cef682f064c55a255f2625c533b75",
+        "c5224b9b454b4ded9b5d2d2634bbda8a",
+        "d25718445d89453381c659b9c8734939"
+      ],
+      "ood_backflow_scenes": [
+        "de7d80a1f5fb4c3e82ce8a4f213b450a",
+        "e233467e827140efa4b42d2b4c435855"
+      ]
+    },
+    "reflow_injected": true,
+    "tokens": {
+      "input_tokens": 2311971,
+      "output_tokens": 295016,
+      "reasoning_tokens": 180342,
+      "total_tokens": 2606987
+    },
+    "total_elapsed_seconds": 956.294,
+    "baseline_train": {
+      "pass": "0/7",
+      "pass_count": 0,
+      "total_count": 7,
+      "mean_score": 0.0,
+      "mean_reproj_px": 223.6886,
+      "mean_rot_deg": 71.886,
+      "mean_trans_m": 140.43851,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 321.7087,
+          "rot_err_deg": 13.864,
+          "trans_err_m": 0.67992,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 125.6684,
+          "rot_err_deg": 20.3642,
+          "trans_err_m": 0.46279,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 13.9676,
+          "trans_err_m": 700.13546,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 179.3142,
+          "trans_err_m": 0.35474,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.9198,
+          "trans_err_m": 0.55964,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout": {
+      "pass": "0/6",
+      "pass_count": 0,
+      "total_count": 6,
+      "mean_score": 0.0,
+      "mean_reproj_px": 46.8579,
+      "mean_rot_deg": 85.0591,
+      "mean_trans_m": 0.70687,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 102.1063,
+          "trans_err_m": 0.85483,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": 46.8579,
+          "rot_err_deg": 22.0198,
+          "trans_err_m": 0.71297,
+          "failed_gates": [
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": 131.0513,
+          "trans_err_m": 0.55283,
+          "failed_gates": [
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": false,
+          "score": 0.0,
+          "reproj_median_px": null,
+          "rot_err_deg": null,
+          "trans_err_m": null,
+          "failed_gates": [
+            "G1_runtime_schema",
+            "G2_so3_manifold",
+            "G3_robust_reproj",
+            "G4_extrinsic_pose",
+            "G5_timestamp_unit"
+          ]
+        }
+      ]
+    },
+    "baseline_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "0/3",
+        "pass_count": 0,
+        "total_count": 3,
+        "mean_score": 0.0,
+        "mean_reproj_px": 46.8579,
+        "mean_rot_deg": 62.0631,
+        "mean_trans_m": 0.7839
+      },
+      "ood_type1": {
+        "pass": "0/1",
+        "pass_count": 0,
+        "total_count": 1,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": 131.0513,
+        "mean_trans_m": 0.55283
+      },
+      "ood_type2": {
+        "pass": "0/2",
+        "pass_count": 0,
+        "total_count": 2,
+        "mean_score": 0.0,
+        "mean_reproj_px": null,
+        "mean_rot_deg": null,
+        "mean_trans_m": null
+      }
+    },
+    "final_train": {
+      "pass": "10/10",
+      "pass_count": 10,
+      "total_count": 10,
+      "mean_score": 0.991056,
+      "mean_reproj_px": 0.2811,
+      "mean_rot_deg": 0.0241,
+      "mean_trans_m": 0.00694,
+      "samples": [
+        {
+          "sample_id": "t1_train_01_scene-0061_cam_front",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "large_pose_bias",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994455,
+          "reproj_median_px": 0.1859,
+          "rot_err_deg": 0.0304,
+          "trans_err_m": 0.00313,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_02_scene-0103_cam_front_left",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "non_ortho_dirty_rot",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.993504,
+          "reproj_median_px": 0.2598,
+          "rot_err_deg": 0.0102,
+          "trans_err_m": 0.00417,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_03_scene-0553_cam_front_right",
+          "scene_name": "scene-0553",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "translation_mm_unit",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.992407,
+          "reproj_median_px": 0.293,
+          "rot_err_deg": 0.024,
+          "trans_err_m": 0.00442,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_04_scene-0655_cam_back",
+          "scene_name": "scene-0655",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "quat_xyzw_scalar_last",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.987017,
+          "reproj_median_px": 0.4683,
+          "rot_err_deg": 0.0387,
+          "trans_err_m": 0.00846,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_05_scene-0757_cam_back_left",
+          "scene_name": "scene-0757",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "nan_inf_distortion",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.981879,
+          "reproj_median_px": 0.3582,
+          "rot_err_deg": 0.0237,
+          "trans_err_m": 0.02046,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_06_scene-0061_cam_back_right",
+          "scene_name": "scene-0061",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "chained_ego_transforms",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994156,
+          "reproj_median_px": 0.1806,
+          "rot_err_deg": 0.0115,
+          "trans_err_m": 0.00485,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_train_07_scene-0103_cam_front",
+          "scene_name": "scene-0103",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "compound_train_dirty",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.990759,
+          "reproj_median_px": 0.3428,
+          "rot_err_deg": 0.0371,
+          "trans_err_m": 0.00524,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_oodbf_01_scene-1094_cam_back",
+          "scene_name": "scene-1094",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": true,
+          "score": 0.994266,
+          "reproj_median_px": 0.1969,
+          "rot_err_deg": 0.0145,
+          "trans_err_m": 0.00412,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_oodbf_02_scene-1100_cam_back_left",
+          "scene_name": "scene-1100",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": true,
+          "score": 0.992156,
+          "reproj_median_px": 0.2389,
+          "rot_err_deg": 0.0341,
+          "trans_err_m": 0.00551,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_oodbf_03_scene-1094_cam_back_right",
+          "scene_name": "scene-1094",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": true,
+          "score": 0.989964,
+          "reproj_median_px": 0.2866,
+          "rot_err_deg": 0.0164,
+          "trans_err_m": 0.00908,
+          "failed_gates": []
+        }
+      ]
+    },
+    "final_holdout": {
+      "pass": "6/6",
+      "pass_count": 6,
+      "total_count": 6,
+      "mean_score": 0.992955,
+      "mean_reproj_px": 0.2496,
+      "mean_rot_deg": 0.0338,
+      "mean_trans_m": 0.00394,
+      "samples": [
+        {
+          "sample_id": "t1_holdout_01_scene-0796_cam_front_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_FRONT_LEFT",
+          "fault_profile": "unseen_compound_noise",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.995261,
+          "reproj_median_px": 0.1659,
+          "rot_err_deg": 0.0113,
+          "trans_err_m": 0.00337,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_02_scene-0916_cam_front_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_FRONT_RIGHT",
+          "fault_profile": "unseen_chained_ego_xyzw",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.994478,
+          "reproj_median_px": 0.2079,
+          "rot_err_deg": 0.0281,
+          "trans_err_m": 0.00271,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_03_scene-1077_cam_back",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_BACK",
+          "fault_profile": "unseen_non_ortho_high_outliers",
+          "category": "regular_unseen",
+          "passed": true,
+          "score": 0.99123,
+          "reproj_median_px": 0.2714,
+          "rot_err_deg": 0.0517,
+          "trans_err_m": 0.00527,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_04_scene-0796_cam_back_left",
+          "scene_name": "scene-0796",
+          "camera_channel": "CAM_BACK_LEFT",
+          "fault_profile": "ood_type1_inverted_extrinsic_keys",
+          "category": "ood_type1",
+          "passed": true,
+          "score": 0.989303,
+          "reproj_median_px": 0.4278,
+          "rot_err_deg": 0.0549,
+          "trans_err_m": 0.00464,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_05_scene-0916_cam_back_right",
+          "scene_name": "scene-0916",
+          "camera_channel": "CAM_BACK_RIGHT",
+          "fault_profile": "ood_type2_frd_frame_flip",
+          "category": "ood_type2",
+          "passed": true,
+          "score": 0.991768,
+          "reproj_median_px": 0.2774,
+          "rot_err_deg": 0.0434,
+          "trans_err_m": 0.00471,
+          "failed_gates": []
+        },
+        {
+          "sample_id": "t1_holdout_06_scene-1077_cam_front",
+          "scene_name": "scene-1077",
+          "camera_channel": "CAM_FRONT",
+          "fault_profile": "ood_type2_frd_plus_inverted_keys",
+          "category": "ood_type2",
+          "passed": true,
+          "score": 0.995688,
+          "reproj_median_px": 0.1473,
+          "rot_err_deg": 0.0136,
+          "trans_err_m": 0.00296,
+          "failed_gates": []
+        }
+      ]
+    },
+    "final_holdout_by_category": {
+      "regular_unseen": {
+        "pass": "3/3",
+        "pass_count": 3,
+        "total_count": 3,
+        "mean_score": 0.993656,
+        "mean_reproj_px": 0.2151,
+        "mean_rot_deg": 0.0304,
+        "mean_trans_m": 0.00378
+      },
+      "ood_type1": {
+        "pass": "1/1",
+        "pass_count": 1,
+        "total_count": 1,
+        "mean_score": 0.989303,
+        "mean_reproj_px": 0.4278,
+        "mean_rot_deg": 0.0549,
+        "mean_trans_m": 0.00464
+      },
+      "ood_type2": {
+        "pass": "2/2",
+        "pass_count": 2,
+        "total_count": 2,
+        "mean_score": 0.993728,
+        "mean_reproj_px": 0.2123,
+        "mean_rot_deg": 0.0285,
+        "mean_trans_m": 0.00384
+      }
+    },
+    "detected_solvers": [
+      "cv2.solvePnPRansac",
+      "cv2.Rodrigues",
+      "scipy.optimize.least_squares",
+      "scipy.spatial.transform.Rotation",
+      "np.linalg.svd"
+    ],
+    "history": [
+      {
+        "cycle": 1,
+        "phase": "pre_reflow",
+        "input_tokens": 473463,
+        "output_tokens": 80658,
+        "reasoning_tokens": 52596,
+        "total_tokens": 554121,
+        "elapsed_seconds": 273.592,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-1",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "7/7",
+        "train_score": 0.99043,
+        "holdout_pass": "2/6",
+        "holdout_score": 0.343319,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.67577,
+            "mean_reproj_px": 0.2187,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 283.8927
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8445,
+            "mean_trans_m": 0.4617
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016303,
+            "mean_reproj_px": 749.4568,
+            "mean_rot_deg": 91.1023,
+            "mean_trans_m": 0.58111
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 2,
+        "phase": "pre_reflow",
+        "input_tokens": 316046,
+        "output_tokens": 42843,
+        "reasoning_tokens": 20344,
+        "total_tokens": 358889,
+        "elapsed_seconds": 128.355,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-2",
+        "reason": "ID hold-out mean_score regressed beyond tolerance 1e-06: 0.989973 < 0.990430",
+        "train_pass": "7/7",
+        "train_score": 0.99043,
+        "holdout_pass": "2/6",
+        "holdout_score": 0.343319,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.67577,
+            "mean_reproj_px": 0.2187,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 283.8927
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8445,
+            "mean_trans_m": 0.4617
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016303,
+            "mean_reproj_px": 749.4568,
+            "mean_rot_deg": 91.1023,
+            "mean_trans_m": 0.58111
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 3,
+        "phase": "pre_reflow",
+        "input_tokens": 344147,
+        "output_tokens": 49428,
+        "reasoning_tokens": 28966,
+        "total_tokens": 393575,
+        "elapsed_seconds": 150.494,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-3",
+        "reason": "ID hold-out mean_score regressed beyond tolerance 1e-06: 0.988838 < 0.990430",
+        "train_pass": "7/7",
+        "train_score": 0.99043,
+        "holdout_pass": "2/6",
+        "holdout_score": 0.343319,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.67577,
+            "mean_reproj_px": 0.2187,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 283.8927
+          },
+          "ood_type1": {
+            "pass": "0/1",
+            "pass_count": 0,
+            "total_count": 1,
+            "mean_score": 0.0,
+            "mean_reproj_px": null,
+            "mean_rot_deg": 97.8445,
+            "mean_trans_m": 0.4617
+          },
+          "ood_type2": {
+            "pass": "0/2",
+            "pass_count": 0,
+            "total_count": 2,
+            "mean_score": 0.016303,
+            "mean_reproj_px": 749.4568,
+            "mean_rot_deg": 91.1023,
+            "mean_trans_m": 0.58111
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": true,
+        "reflow_injected": false
+      },
+      {
+        "cycle": 4,
+        "phase": "post_reflow",
+        "input_tokens": 241729,
+        "output_tokens": 30412,
+        "reasoning_tokens": 20202,
+        "total_tokens": 272141,
+        "elapsed_seconds": 110.877,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-4",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "10/10",
+        "train_score": 0.990881,
+        "holdout_pass": "5/6",
+        "holdout_score": 0.834011,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.67577,
+            "mean_reproj_px": 0.2187,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 283.8927
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.989303,
+            "mean_reproj_px": 0.4278,
+            "mean_rot_deg": 0.0549,
+            "mean_trans_m": 0.00464
+          },
+          "ood_type2": {
+            "pass": "2/2",
+            "pass_count": 2,
+            "total_count": 2,
+            "mean_score": 0.993728,
+            "mean_reproj_px": 0.2123,
+            "mean_rot_deg": 0.0285,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      },
+      {
+        "cycle": 5,
+        "phase": "post_reflow",
+        "input_tokens": 222883,
+        "output_tokens": 21235,
+        "reasoning_tokens": 15665,
+        "total_tokens": 244118,
+        "elapsed_seconds": 68.163,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-5",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "10/10",
+        "train_score": 0.990881,
+        "holdout_pass": "5/6",
+        "holdout_score": 0.834011,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "2/3",
+            "pass_count": 2,
+            "total_count": 3,
+            "mean_score": 0.67577,
+            "mean_reproj_px": 0.2187,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 283.8927
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.989303,
+            "mean_reproj_px": 0.4278,
+            "mean_rot_deg": 0.0549,
+            "mean_trans_m": 0.00464
+          },
+          "ood_type2": {
+            "pass": "2/2",
+            "pass_count": 2,
+            "total_count": 2,
+            "mean_score": 0.993728,
+            "mean_reproj_px": 0.2123,
+            "mean_rot_deg": 0.0285,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      },
+      {
+        "cycle": 6,
+        "phase": "post_reflow",
+        "input_tokens": 452518,
+        "output_tokens": 51935,
+        "reasoning_tokens": 28846,
+        "total_tokens": 504453,
+        "elapsed_seconds": 157.467,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": true,
+        "git_decision": "accepted",
+        "git_tag": "evo-6",
+        "reason": "Candidate satisfied zero-regression acceptance gate.",
+        "train_pass": "10/10",
+        "train_score": 0.991056,
+        "holdout_pass": "6/6",
+        "holdout_score": 0.992955,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993656,
+            "mean_reproj_px": 0.2151,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 0.00378
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.989303,
+            "mean_reproj_px": 0.4278,
+            "mean_rot_deg": 0.0549,
+            "mean_trans_m": 0.00464
+          },
+          "ood_type2": {
+            "pass": "2/2",
+            "pass_count": 2,
+            "total_count": 2,
+            "mean_score": 0.993728,
+            "mean_reproj_px": 0.2123,
+            "mean_rot_deg": 0.0285,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      },
+      {
+        "cycle": 7,
+        "phase": "post_reflow",
+        "input_tokens": 261185,
+        "output_tokens": 18505,
+        "reasoning_tokens": 13723,
+        "total_tokens": 279690,
+        "elapsed_seconds": 67.346,
+        "turns_used": 8,
+        "tool_calls_count": 9,
+        "audit_passed": true,
+        "audit_violations": [],
+        "accepted": false,
+        "git_decision": "rejected",
+        "git_tag": "rejected-evo-7",
+        "reason": "Candidate showed no strict improvement over baseline.",
+        "train_pass": "10/10",
+        "train_score": 0.991056,
+        "holdout_pass": "6/6",
+        "holdout_score": 0.992955,
+        "holdout_by_category": {
+          "regular_unseen": {
+            "pass": "3/3",
+            "pass_count": 3,
+            "total_count": 3,
+            "mean_score": 0.993656,
+            "mean_reproj_px": 0.2151,
+            "mean_rot_deg": 0.0304,
+            "mean_trans_m": 0.00378
+          },
+          "ood_type1": {
+            "pass": "1/1",
+            "pass_count": 1,
+            "total_count": 1,
+            "mean_score": 0.989303,
+            "mean_reproj_px": 0.4278,
+            "mean_rot_deg": 0.0549,
+            "mean_trans_m": 0.00464
+          },
+          "ood_type2": {
+            "pass": "2/2",
+            "pass_count": 2,
+            "total_count": 2,
+            "mean_score": 0.993728,
+            "mean_reproj_px": 0.2123,
+            "mean_rot_deg": 0.0285,
+            "mean_trans_m": 0.00384
+          }
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "saturated": false,
+        "reflow_injected": true
+      }
+    ],
+    "git_tags": [
+      "evo-0",
+      "evo-1",
+      "evo-4",
+      "evo-6",
+      "pre-evo-1",
+      "pre-evo-2",
+      "pre-evo-3",
+      "pre-evo-4",
+      "pre-evo-5",
+      "pre-evo-6",
+      "pre-evo-7",
+      "rejected-evo-2",
+      "rejected-evo-3",
+      "rejected-evo-5",
+      "rejected-evo-7"
+    ],
+    "final_harness_source": "# Copyright 2026 phys-harness contributors\n# Licensed under the Apache License, Version 2.0.\n\"\"\"Robust LiDAR -> camera calibration harness (Track 1).\n\nThe harness normalizes messy OEM metadata and then solves 3D-2D\ncorrespondences with a robust industrial pipeline:\n\n  * ``cv2.solvePnPRansac`` (EPnP / SQPnP / iterative / P3P minimal solvers)\n    run deterministically over several reprojection thresholds, seeds and\n    point-cloud normalizations, for outlier-resistant pose initialization;\n  * ``scipy.optimize.least_squares`` with ``loss='soft_l1'`` and an\n    iteratively re-trimmed inlier set for nonlinear pose refinement, closed\n    by a least-squares polish on the converged inliers;\n  * SVD polar projection / ``scipy.spatial.transform.Rotation`` to keep the\n    rotation exactly on the SO(3) manifold.\n\nOEM anomaly normalization: translation units (m/mm/cm/...), timestamp units\n(s/ms/us/ns and numeric scales), quaternion ordering (wxyz vs xyzw, including\nunknown-order disambiguation), chained ego transforms, extrinsic direction\nconventions, lidar coordinate-frame conventions and NaN/Inf distortion.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any, Dict, List, Optional, Sequence, Tuple\n\nimport cv2\nimport numpy as np\nfrom scipy.optimize import least_squares\nfrom scipy.spatial.transform import Rotation\n\nArray = np.ndarray\n\n# Container key names that may hide OEM metadata blocks.\n_META_KEYS = (\n    \"metadata\", \"meta\", \"task_metadata\", \"config\", \"configuration\",\n    \"sensor_metadata\", \"calibration_metadata\", \"calibration\", \"calib\",\n    \"sensors\", \"camera\", \"cam\", \"lidar\", \"extrinsics\", \"extrinsic\",\n    \"intrinsics\", \"params\", \"parameters\", \"settings\",\n)\n\n_POINT_3D_KEYS = (\n    \"points_3d\", \"points3d\", \"pts_3d\", \"lidar_points\", \"points_lidar\",\n    \"object_points\", \"obj_points\", \"lidar_pts\", \"p3d\", \"points3d_lidar\",\n    \"xyz_lidar\", \"source_points\", \"model_points\",\n)\n_POINT_2D_KEYS = (\n    \"points_2d\", \"points2d\", \"pts_2d\", \"image_points\", \"pixel_points\", \"uv\",\n    \"img_points\", \"pixel_coords\", \"uv_points\", \"projected_points\",\n    \"image_pts\", \"target_points\",\n)\n_JOINT_KEYS = (\n    \"correspondences\", \"correspondence\", \"matches\", \"point_pairs\", \"pairs\",\n    \"corr\", \"correspondence_data\", \"corr_data\", \"correspondences_3d_2d\",\n)\n\n\n# --------------------------------------------------------------------------\n# Generic lookup / conversion helpers\n# --------------------------------------------------------------------------\n\ndef _lookup_key(raw: Dict[str, Any], name: str) -> Any:\n    if name in raw:\n        return raw[name]\n    lname = name.lower()\n    for key in raw.keys():\n        if isinstance(key, str) and key.lower() == lname:\n            return raw[key]\n    return None\n\n\ndef _get_first(raw: Dict[str, Any], keys: Sequence[str]) -> Any:\n    for key in keys:\n        value = _lookup_key(raw, key)\n        if value is not None:\n            return value\n    return None\n\n\ndef _meta_containers(raw: Dict[str, Any]) -> List[Dict[str, Any]]:\n    \"\"\"Return ``raw`` followed by nested OEM metadata blocks (bounded depth).\"\"\"\n    containers: List[Dict[str, Any]] = [raw]\n    seen = {id(raw)}\n    queue: List[Tuple[Dict[str, Any], int]] = [(raw, 0)]\n    while queue:\n        node, depth = queue.pop(0)\n        if depth >= 2:\n            continue\n        try:\n            items = list(node.items())\n        except Exception:\n            continue\n        for key, value in items:\n            if not isinstance(value, dict):\n                continue\n            if id(value) in seen:\n                continue\n            lkey = str(key).lower() if isinstance(key, str) else \"\"\n            if depth == 0 and lkey not in _META_KEYS:\n                continue\n            seen.add(id(value))\n            containers.append(value)\n            queue.append((value, depth + 1))\n    return containers\n\n\ndef _get_meta_first(raw: Dict[str, Any], names: Sequence[str]) -> Any:\n    for container in _meta_containers(raw):\n        value = _get_first(container, names)\n        if value is not None:\n            return value\n    return None\n\n\ndef _to_float_array(value: Any) -> Array:\n    if value is None:\n        return np.empty((0,), dtype=np.float64)\n    if isinstance(value, dict):\n        for key in (\"values\", \"data\", \"array\", \"matrix\", \"vector\"):\n            if key in value:\n                return _to_float_array(value[key])\n        return np.empty((0,), dtype=np.float64)\n    if isinstance(value, (list, tuple)) and any(isinstance(v, str) for v in value):\n        converted = []\n        for item in value:\n            if isinstance(item, str):\n                try:\n                    converted.append(float(item.strip()))\n                except Exception:\n                    converted.append(np.nan)\n            else:\n                converted.append(item)\n        return _to_float_array(converted)\n    try:\n        return np.asarray(value, dtype=np.float64)\n    except Exception:\n        try:\n            arr = np.asarray(value, dtype=object)\n            flat = []\n            for item in arr.reshape(-1):\n                try:\n                    flat.append(float(item.strip()) if isinstance(item, str) else float(item))\n                except Exception:\n                    flat.append(np.nan)\n            return np.asarray(flat, dtype=np.float64)\n        except Exception:\n            return np.empty((0,), dtype=np.float64)\n\n\ndef _shape_point_array(value: Any, dim: int) -> Array:\n    arr = _to_float_array(value)\n    if arr.size == 0:\n        return np.empty((0, dim), dtype=np.float64)\n    arr = np.squeeze(arr)\n    if arr.ndim == 0:\n        return np.empty((0, dim), dtype=np.float64)\n    if arr.ndim == 1:\n        if arr.size % dim != 0:\n            return np.empty((0, dim), dtype=np.float64)\n        arr = arr.reshape(-1, dim)\n    elif arr.ndim == 2:\n        if arr.shape[1] == dim:\n            pass\n        elif arr.shape[0] == dim:\n            arr = arr.T\n        elif arr.shape[1] in (dim + 1, dim + 2) and arr.shape[0] > dim:\n            arr = arr[:, :dim]\n        elif arr.shape[0] in (dim + 1, dim + 2) and arr.shape[1] > dim:\n            arr = arr[:dim, :].T\n        else:\n            return np.empty((0, dim), dtype=np.float64)\n    else:\n        if arr.shape[-1] == dim:\n            arr = arr.reshape(-1, dim)\n        elif arr.shape[-1] in (dim + 1, dim + 2):\n            arr = arr.reshape(-1, arr.shape[-1])[:, :dim]\n        elif arr.shape[0] == dim:\n            arr = arr.reshape(dim, -1).T\n        else:\n            return np.empty((0, dim), dtype=np.float64)\n    return np.asarray(arr, dtype=np.float64)\n\n\n# --------------------------------------------------------------------------\n# Correspondence parsing\n# --------------------------------------------------------------------------\n\ndef _parse_points_3d(raw: Dict[str, Any]) -> Array:\n    value = _get_meta_first(raw, _POINT_3D_KEYS)\n    return _shape_point_array(value, 3)\n\n\ndef _parse_points_2d(raw: Dict[str, Any]) -> Array:\n    value = _get_meta_first(raw, _POINT_2D_KEYS)\n    return _shape_point_array(value, 2)\n\n\ndef _parse_joint_correspondences(\n    raw: Dict[str, Any],\n) -> Tuple[Optional[Array], Optional[Array]]:\n    \"\"\"Handle OEM packs that ship one ``[x, y, z, u, v, ...]`` table.\"\"\"\n    value = _get_meta_first(raw, _JOINT_KEYS)\n    if value is None:\n        return None, None\n    arr = _to_float_array(value)\n    if arr.size == 0:\n        return None, None\n    arr = np.squeeze(arr)\n    if arr.ndim == 1:\n        if arr.size % 5 != 0 or arr.size == 0:\n            return None, None\n        arr = arr.reshape(-1, 5)\n    if arr.ndim != 2:\n        return None, None\n    if arr.shape[1] < 5:\n        if arr.shape[0] >= 5:\n            arr = arr.T\n        else:\n            return None, None\n    if arr.shape[1] < 5 or arr.shape[0] < 4:\n        return None, None\n    return arr[:, :3], arr[:, 3:5]\n\n\ndef _parse_image_size(raw: Dict[str, Any], points_2d: Array) -> Tuple[float, float]:\n    value = _get_meta_first(\n        raw,\n        [\"image_size\", \"image_resolution\", \"resolution\", \"img_size\",\n         \"image_shape\", \"image_dims\", \"size\"],\n    )\n    w = h = None\n    if isinstance(value, dict):\n        w = value.get(\"width\", value.get(\"w\"))\n        h = value.get(\"height\", value.get(\"h\"))\n        try:\n            w = float(w) if w is not None else None\n            h = float(h) if h is not None else None\n        except Exception:\n            w = h = None\n    elif isinstance(value, str):\n        parts = value.lower().replace(\",\", \"x\").replace(\"*\", \"x\").split(\"x\")\n        if len(parts) >= 2:\n            try:\n                w, h = float(parts[0]), float(parts[1])\n            except Exception:\n                w = h = None\n    elif value is not None:\n        arr = _to_float_array(value).reshape(-1)\n        if arr.size >= 2:\n            w, h = float(arr[0]), float(arr[1])\n    if w is None or h is None or not np.isfinite(w) or not np.isfinite(h) or w <= 0 or h <= 0:\n        raw_w = _get_meta_first(raw, [\"image_width\", \"img_width\", \"width\"])\n        raw_h = _get_meta_first(raw, [\"image_height\", \"img_height\", \"height\"])\n        try:\n            if raw_w is not None and raw_h is not None:\n                cen_w, cen_h = float(raw_w), float(raw_h)\n                if np.isfinite(cen_w) and np.isfinite(cen_h) and cen_w > 0 and cen_h > 0:\n                    w, h = cen_w, cen_h\n        except Exception:\n            pass\n    if w is None or h is None or not np.isfinite(w) or not np.isfinite(h) or w <= 0 or h <= 0:\n        if points_2d.size:\n            w = max(float(np.nanmax(points_2d[:, 0])) * 1.25 + 1.0, 640.0)\n            h = max(float(np.nanmax(points_2d[:, 1])) * 1.25 + 1.0, 480.0)\n        else:\n            w, h = 1280.0, 720.0\n    if points_2d.size:\n        max_u = float(np.nanmax(points_2d[:, 0]))\n        max_v = float(np.nanmax(points_2d[:, 1]))\n        if max_u > w * 1.02 and max_u <= h * 1.02 and max_v <= w * 1.02:\n            w, h = h, w\n    return float(w), float(h)\n\n\n# --------------------------------------------------------------------------\n# Unit normalization\n# --------------------------------------------------------------------------\n\ndef _unit_to_scale(unit: Any, kind: str) -> Optional[float]:\n    if unit is None:\n        return None\n    if isinstance(unit, (int, float, np.integer, np.floating)):\n        try:\n            val = float(unit)\n        except Exception:\n            return None\n        if np.isfinite(val) and val > 0:\n            return val\n        return None\n    text = str(unit).strip().lower().replace(\"\\u03bc\", \"u\").replace(\"\\u00b5\", \"u\")\n    text = text.replace(\" \", \"\").replace(\"_\", \"\").replace(\"-\", \"\")\n    if not text:\n        return None\n    # A bare numeric string such as \"0.001\" is a multiplicative scale.\n    try:\n        val = float(text)\n        if np.isfinite(val) and val > 0:\n            return val\n    except Exception:\n        pass\n    if kind == \"length\":\n        table = {\n            \"m\": 1.0, \"meter\": 1.0, \"meters\": 1.0, \"metre\": 1.0, \"metres\": 1.0,\n            \"mm\": 1e-3, \"millimeter\": 1e-3, \"millimeters\": 1e-3,\n            \"millimetre\": 1e-3, \"millimetres\": 1e-3,\n            \"cm\": 1e-2, \"centimeter\": 1e-2, \"centimeters\": 1e-2,\n            \"centimetre\": 1e-2, \"centimetres\": 1e-2,\n            \"dm\": 1e-1, \"um\": 1e-6, \"micron\": 1e-6, \"microns\": 1e-6,\n            \"micrometer\": 1e-6, \"micrometers\": 1e-6,\n            \"km\": 1e3, \"kilometer\": 1e3, \"kilometers\": 1e3,\n        }\n    else:\n        table = {\n            \"s\": 1.0, \"sec\": 1.0, \"secs\": 1.0, \"second\": 1.0, \"seconds\": 1.0,\n            \"ms\": 1e-3, \"msec\": 1e-3, \"msecs\": 1e-3, \"millisecond\": 1e-3,\n            \"milliseconds\": 1e-3,\n            \"us\": 1e-6, \"usec\": 1e-6, \"usecs\": 1e-6,\n            \"microsecond\": 1e-6, \"microseconds\": 1e-6,\n            \"ns\": 1e-9, \"nsec\": 1e-9, \"nsecs\": 1e-9,\n            \"nanosecond\": 1e-9, \"nanoseconds\": 1e-9,\n        }\n    if text in table:\n        return table[text]\n    for key in sorted(table.keys(), key=len, reverse=True):\n        if text.startswith(key) or text.endswith(key):\n            return table[key]\n    return None\n\n\ndef _translation_scale(raw: Dict[str, Any]) -> float:\n    unit = _get_meta_first(\n        raw,\n        [\n            \"translation_unit\", \"translation_units\", \"length_unit\", \"length_units\",\n            \"pose_unit\", \"extrinsic_unit\", \"extrinsic_units\", \"metric_unit\",\n            \"unit\", \"units\", \"t_unit\", \"translation_scale\", \"pose_scale\",\n            \"length_scale\", \"extrinsic_scale\", \"unit_scale\",\n        ],\n    )\n    scale = _unit_to_scale(unit, \"length\")\n    if scale is not None and np.isfinite(scale) and scale > 0:\n        return float(scale)\n    raw_t = _get_meta_first(\n        raw, [\"init_t\", \"t_init\", \"init_translation\", \"initial_t\", \"translation\",\n              \"extrinsic_t\", \"extrinsic_translation\"],\n    )\n    if raw_t is not None and not isinstance(raw_t, dict):\n        arr = _to_float_array(raw_t).reshape(-1)\n        if arr.size >= 3 and np.all(np.isfinite(arr[:3])):\n            norm = float(np.linalg.norm(arr[:3]))\n            if norm > 100.0:\n                return 1e-3\n            if norm > 20.0:\n                return 1e-2\n    return 1.0\n\n\ndef _sanitize_distortion(raw: Dict[str, Any]) -> Array:\n    value = _get_meta_first(\n        raw,\n        [\"distortion\", \"dist_coeffs\", \"distortion_coefficients\", \"distortion_coeffs\",\n         \"dist\", \"D\"],\n    )\n    if value is None:\n        return np.zeros(5, dtype=np.float64)\n    arr = _to_float_array(value).reshape(-1).astype(np.float64)\n    if arr.size == 0:\n        return np.zeros(5, dtype=np.float64)\n    arr = arr.copy()\n    arr[~np.isfinite(arr)] = 0.0\n    if arr.size < 4:\n        padded = np.zeros(5, dtype=np.float64)\n        padded[: min(arr.size, 5)] = arr[:5]\n        return padded\n    return arr\n\n\ndef _dist_for_cv(dist: Array) -> Array:\n    arr = np.asarray(dist, dtype=np.float64).reshape(-1)\n    if arr.size in (4, 5, 8, 12, 14):\n        return arr.reshape(-1, 1)\n    if arr.size < 4:\n        padded = np.zeros(5, dtype=np.float64)\n        padded[: arr.size] = arr\n        return padded.reshape(-1, 1)\n    return arr[:5].reshape(-1, 1)\n\n\n# --------------------------------------------------------------------------\n# Intrinsics / timestamp\n# --------------------------------------------------------------------------\n\ndef _default_K(width: float, height: float) -> Array:\n    if not np.isfinite(width) or not np.isfinite(height) or width <= 0 or height <= 0:\n        width, height = 1280.0, 720.0\n    focal = 0.8 * max(width, height)\n    return np.array(\n        [[focal, 0.0, 0.5 * width], [0.0, focal, 0.5 * height], [0.0, 0.0, 1.0]],\n        dtype=np.float64,\n    )\n\n\ndef _K_from_fov(raw: Dict[str, Any], width: float, height: float) -> Optional[Array]:\n    \"\"\"Fallback intrinsics from an OEM field-of-view or focal-length spec.\"\"\"\n    fov = _get_meta_first(\n        raw,\n        [\"hfov\", \"fov_x\", \"fovx\", \"horizontal_fov\", \"fov_h\", \"fov\",\n         \"camera_fov\", \"field_of_view\"],\n    )\n    if fov is not None and not isinstance(fov, (dict, list, tuple)):\n        try:\n            val = float(fov)\n        except Exception:\n            val = None\n        if val is not None and np.isfinite(val) and 0.0 < val < 3.4:\n            val = np.deg2rad(val)\n        if val is not None and np.isfinite(val) and 0.05 < val < 3.3:\n            f = 0.5 * width / float(np.tan(0.5 * val))\n            if np.isfinite(f) and f > 1.0:\n                return np.array(\n                    [[f, 0.0, 0.5 * width], [0.0, f, 0.5 * height], [0.0, 0.0, 1.0]],\n                    dtype=np.float64,\n                )\n    f_mm = _get_meta_first(raw, [\"focal_length_mm\", \"focal_mm\", \"focal_length\"])\n    s_mm = _get_meta_first(\n        raw, [\"sensor_width_mm\", \"sensor_width\", \"pixel_size_um\", \"sensor_size_mm\"]\n    )\n    try:\n        if f_mm is not None and s_mm is not None:\n            f_mm = float(f_mm)\n            s_mm = float(s_mm)\n            if np.isfinite(f_mm) and np.isfinite(s_mm) and f_mm > 0 and s_mm > 0:\n                fx = f_mm * width / s_mm\n                if np.isfinite(fx) and 0.05 <= fx / max(width, 1.0) <= 20.0:\n                    return np.array(\n                        [[fx, 0.0, 0.5 * width], [0.0, fx, 0.5 * height],\n                         [0.0, 0.0, 1.0]],\n                        dtype=np.float64,\n                    )\n    except Exception:\n        pass\n    return None\n\n\n_K_KEYS = (\n    \"K\", \"intrinsic\", \"intrinsics\", \"camera_matrix\", \"camera_intrinsics\",\n    \"K_matrix\", \"intrinsic_matrix\", \"cam_matrix\", \"intrinsics_matrix\",\n)\n\n\ndef _K_from_value(value: Any) -> Optional[Array]:\n    \"\"\"Parse one candidate intrinsics field; ``None`` when it is not one.\"\"\"\n    K = None\n    if isinstance(value, dict):\n        fx = value.get(\"fx\", value.get(\"focal_x\", value.get(\"f\")))\n        fy = value.get(\"fy\", value.get(\"focal_y\", value.get(\"f\")))\n        cx = value.get(\"cx\", value.get(\"principal_x\", value.get(\"c_x\")))\n        cy = value.get(\"cy\", value.get(\"principal_y\", value.get(\"c_y\")))\n        skew = value.get(\"skew\", value.get(\"s\", 0.0))\n        if any(v is not None for v in (fx, fy, cx, cy)):\n            try:\n                fx = float(fx) if fx is not None else np.nan\n                fy = float(fy) if fy is not None else np.nan\n                cx = float(cx) if cx is not None else np.nan\n                cy = float(cy) if cy is not None else np.nan\n                skew = float(skew) if skew is not None else 0.0\n                K = np.array([[fx, skew, cx], [0.0, fy, cy], [0.0, 0.0, 1.0]],\n                             dtype=np.float64)\n            except Exception:\n                K = None\n        if K is None:\n            for key in (\"matrix\", \"K\", \"values\", \"data\", \"intrinsic_matrix\"):\n                if key in value:\n                    trial = _K_from_value(value[key])\n                    if trial is not None:\n                        return trial\n            return None\n    if K is None and value is not None:\n        arr = _to_float_array(value).reshape(-1)\n        if arr.size == 9:\n            K = arr.reshape(3, 3).copy()\n        elif arr.size == 4:\n            fx, fy, cx, cy = arr\n            K = np.array([[fx, 0.0, cx], [0.0, fy, cy], [0.0, 0.0, 1.0]],\n                         dtype=np.float64)\n        elif arr.size == 6:\n            fx, fy, cx, cy, _k1, _k2 = arr\n            K = np.array([[fx, 0.0, cx], [0.0, fy, cy], [0.0, 0.0, 1.0]],\n                         dtype=np.float64)\n    if K is None or K.shape != (3, 3):\n        return None\n    finite = np.all(np.isfinite(K))\n    positive_focal = bool(\n        np.isfinite(K[0, 0]) and K[0, 0] > 0 and np.isfinite(K[1, 1]) and K[1, 1] > 0\n    )\n    if finite and positive_focal:\n        return K\n    # Tolerate partial/odd entries: the sanitizer downstream repairs them,\n    # but a value with no usable focal information at all is not intrinsics.\n    if np.isfinite(K[0, 0]) and K[0, 0] > 0:\n        return K\n    if np.isfinite(K[0, 1]) and K[0, 1] > 0:\n        return K\n    return None\n\n\ndef _parse_K(raw: Dict[str, Any], width: float, height: float) -> Array:\n    default = _default_K(width, height)\n    K = None\n    for container in _meta_containers(raw):\n        for name in _K_KEYS:\n            value = _lookup_key(container, name)\n            if value is None:\n                continue\n            parsed = _K_from_value(value)\n            if parsed is not None:\n                K = parsed\n                break\n        if K is not None:\n            break\n\n    if K is None:\n        from_fov = _K_from_fov(raw, width, height)\n        return from_fov if from_fov is not None else default\n    K = np.asarray(K, dtype=np.float64).reshape(3, 3).copy()\n\n    def looks_like_K(mat: Array) -> bool:\n        if not np.all(np.isfinite(mat)):\n            return False\n        bottom_ok = np.allclose(mat[2, :], [0.0, 0.0, 1.0], atol=1e-3)\n        return bool(bottom_ok and mat[0, 0] > 0 and mat[1, 1] > 0)\n\n    if not looks_like_K(K) and looks_like_K(K.T):\n        K = K.T.copy()\n\n    f_def = float(default[0, 0])\n    fx, fy = K[0, 0], K[1, 1]\n    if not np.isfinite(fx) or fx <= 0:\n        fx = fy if (np.isfinite(fy) and fy > 0) else f_def\n    if not np.isfinite(fy) or fy <= 0:\n        fy = fx if (np.isfinite(fx) and fx > 0) else f_def\n    if not np.isfinite(K[0, 1]):\n        K[0, 1] = 0.0\n    if not np.isfinite(K[1, 0]):\n        K[1, 0] = 0.0\n    cx, cy = K[0, 2], K[1, 2]\n    lim = 5.0 * max(width, height, 1.0)\n    if not np.isfinite(cx) or abs(cx) > lim:\n        cx = float(default[0, 2])\n    if not np.isfinite(cy) or abs(cy) > lim:\n        cy = float(default[1, 2])\n    if not np.all(np.isfinite(K[2, :])) or not np.allclose(\n        K[2, :], [0.0, 0.0, 1.0], atol=1e-2\n    ):\n        K[2, :] = [0.0, 0.0, 1.0]\n    K[0, 0], K[1, 1] = float(fx), float(fy)\n    K[0, 2], K[1, 2] = float(cx), float(cy)\n    if not np.all(np.isfinite(K)):\n        return default\n    return K\n\n\n_NICE_K_SCALES = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0)\n\n\ndef _K_variants(raw: Dict[str, Any], K: Array, width: float, height: float) -> List[Array]:\n    \"\"\"Enumerate candidate intrinsics.\n\n    When the principal point matches a *different* resolution than the\n    declared image size (a common OEM downscale mismatch), add the rescaled\n    variant.  The reprojection score decides which one is physically right.\n    \"\"\"\n    base = np.asarray(K, dtype=np.float64).reshape(3, 3)\n    variants = [base]\n    try:\n        cx, cy = float(base[0, 2]), float(base[1, 2])\n        if not (np.isfinite(cx) and np.isfinite(cy) and cx > 1.0 and cy > 1.0):\n            return variants\n        if not (np.isfinite(width) and np.isfinite(height) and width > 0 and height > 0):\n            return variants\n        sx = (0.5 * width) / cx\n        sy = (0.5 * height) / cy\n        if not (np.isfinite(sx) and np.isfinite(sy)):\n            return variants\n        if abs(sx - sy) > 0.15 * max(sx, sy):\n            return variants\n        s = 0.5 * (sx + sy)\n        if abs(s - 1.0) <= 0.15:\n            return variants\n        for nice in _NICE_K_SCALES:\n            if abs(s - nice) <= 0.05 * nice:\n                K2 = base.copy()\n                K2[0, 0] *= nice\n                K2[1, 1] *= nice\n                K2[0, 2] *= nice\n                K2[1, 2] *= nice\n                fx = K2[0, 0]\n                if np.isfinite(fx) and fx > 0 and 0.05 <= fx / max(width, 1.0) <= 20.0:\n                    variants.append(K2)\n                break\n    except Exception:\n        return variants\n    return variants\n\n\ndef _parse_timestamp(raw: Dict[str, Any]) -> float:\n    value = _get_meta_first(\n        raw,\n        [\"timestamp\", \"timestamp_raw\", \"time\", \"stamp\", \"time_stamp\",\n         \"timestamp_s\", \"timestamp_sec\", \"sensor_timestamp\", \"capture_time\",\n         \"stamp_s\", \"time_s\"],\n    )\n    if value is None:\n        val_ns = _get_meta_first(raw, [\"timestamp_ns\", \"timestamp_nsec\", \"stamp_ns\"])\n        if val_ns is not None:\n            try:\n                out = float(val_ns) * 1e-9\n                return out if np.isfinite(out) else 0.0\n            except Exception:\n                return 0.0\n        return 0.0\n    if isinstance(value, dict):\n        sec = value.get(\"seconds\", value.get(\"sec\", value.get(\"s\", 0.0)))\n        nsec = value.get(\"nanoseconds\", value.get(\"nsec\", value.get(\"ns\", 0.0)))\n        usec = value.get(\"microseconds\", value.get(\"usec\", value.get(\"us\", 0.0)))\n        try:\n            out = float(sec) + float(nsec) * 1e-9 + float(usec) * 1e-6\n            return out if np.isfinite(out) else 0.0\n        except Exception:\n            return 0.0\n    if isinstance(value, (list, tuple)) and len(value) == 2:\n        try:\n            a, b = float(value[0]), float(value[1])\n            if np.isfinite(a) and np.isfinite(b) and abs(a) < 1e12 and abs(b) < 1e9:\n                return float(a + b * 1e-9)\n            value = a\n        except Exception:\n            pass\n    try:\n        ts = float(value)\n    except Exception:\n        arr = _to_float_array(value).reshape(-1)\n        ts = float(arr[0]) if arr.size else 0.0\n    if not np.isfinite(ts):\n        return 0.0\n    unit = _get_meta_first(\n        raw,\n        [\"timestamp_unit\", \"timestamp_units\", \"time_unit\", \"ts_unit\",\n         \"stamp_unit\", \"timestamp_scale\", \"time_scale\", \"ts_scale\"],\n    )\n    scale = _unit_to_scale(unit, \"time\")\n    if scale is None or not np.isfinite(scale) or scale <= 0:\n        mag = abs(ts)\n        if mag >= 1e17:\n            scale = 1e-9\n        elif mag >= 1e14:\n            scale = 1e-6\n        elif mag >= 1e11:\n            scale = 1e-3\n        else:\n            scale = 1.0\n    out = float(ts * scale)\n    return out if np.isfinite(out) else 0.0\n\n\n# --------------------------------------------------------------------------\n# SO(3) / rotation / transform parsing\n# --------------------------------------------------------------------------\n\ndef _project_so3(R: Any) -> Array:\n    try:\n        arr = np.asarray(R, dtype=np.float64)\n        if arr.shape != (3, 3):\n            arr = arr.reshape(3, 3)\n    except Exception:\n        return np.eye(3, dtype=np.float64)\n    if not np.all(np.isfinite(arr)):\n        return np.eye(3, dtype=np.float64)\n    try:\n        U, _S, Vt = np.linalg.svd(arr)\n        Rproj = U @ Vt\n        if np.linalg.det(Rproj) < 0.0:\n            U = U.copy()\n            U[:, -1] *= -1.0\n            Rproj = U @ Vt\n        if not np.all(np.isfinite(Rproj)):\n            return np.eye(3, dtype=np.float64)\n        return np.asarray(Rproj, dtype=np.float64)\n    except Exception:\n        return np.eye(3, dtype=np.float64)\n\n\ndef _extract_quat_components(value: Any) -> Tuple[Optional[Array], Optional[str]]:\n    \"\"\"Return the raw 4-vector plus any ordering hint implied by the layout.\"\"\"\n    if value is None:\n        return None, None\n    if isinstance(value, dict):\n        if all(k in value for k in (\"w\", \"x\", \"y\", \"z\")):\n            try:\n                return np.array([float(value[k]) for k in (\"w\", \"x\", \"y\", \"z\")],\n                                dtype=np.float64), \"wxyz\"\n            except Exception:\n                return None, None\n        if all(k in value for k in (\"x\", \"y\", \"z\", \"w\")):\n            try:\n                return np.array([float(value[k]) for k in (\"x\", \"y\", \"z\", \"w\")],\n                                dtype=np.float64), \"xyzw\"\n            except Exception:\n                return None, None\n        for key in (\"quat\", \"quaternion\", \"q\", \"values\", \"data\"):\n            if key in value:\n                return _extract_quat_components(value[key])\n        return None, None\n    arr = _to_float_array(value).reshape(-1)\n    if arr.size < 4:\n        return None, None\n    q = arr[:4].astype(np.float64).copy()\n    if not np.all(np.isfinite(q)):\n        return None, None\n    return q, None\n\n\ndef _quat_to_R(q: Array, order: Optional[str]) -> Optional[Array]:\n    comps = np.asarray(q, dtype=np.float64).reshape(-1)[:4].copy()\n    if comps.size < 4 or not np.all(np.isfinite(comps)):\n        return None\n    norm = float(np.linalg.norm(comps))\n    if norm < 1e-12 or not np.isfinite(norm):\n        return None\n    comps /= norm\n    text = str(order if order is not None else \"wxyz\").strip().lower()\n    text = text.replace(\" \", \"\").replace(\"_\", \"\").replace(\"-\", \"\")\n    if \"xyzw\" in text or \"scalarlast\" in text or \"last\" in text:\n        q_xyzw = comps\n    else:\n        w, x, y, z = comps\n        q_xyzw = np.array([x, y, z, w], dtype=np.float64)\n    try:\n        R = Rotation.from_quat(q_xyzw).as_matrix()\n        return _project_so3(R)\n    except Exception:\n        return None\n\n\ndef _parse_quaternion(value: Any, order: Optional[str]) -> Optional[Array]:\n    comps, hint = _extract_quat_components(value)\n    if comps is None:\n        return None\n    return _quat_to_R(comps, hint if hint is not None else order)\n\n\ndef _quaternion_rotation_variants(value: Any, order: Optional[str]) -> List[Array]:\n    \"\"\"All physically distinct rotations a quaternion field could encode.\n\n    When no ordering metadata exists the ``wxyz`` / ``xyzw`` readings are both\n    emitted; the reprojection score disambiguates them later.\n    \"\"\"\n    comps, hint = _extract_quat_components(value)\n    if comps is None:\n        return []\n    effective = hint if hint is not None else order\n    orders = [effective] if effective else [\"wxyz\", \"xyzw\"]\n    out: List[Array] = []\n    for ord_txt in orders:\n        R = _quat_to_R(comps, ord_txt)\n        if R is None:\n            continue\n        if any(np.allclose(R, prev, atol=1e-9) for prev in out):\n            continue\n        out.append(R)\n    return out\n\n\ndef _rotation_variants(value: Any, quat_order: Optional[str]) -> List[Array]:\n    if value is None:\n        return []\n    if isinstance(value, dict):\n        # A bare quaternion mapping such as {\"w\":..,\"x\":..,\"y\":..,\"z\":..}.\n        if all(k in value for k in (\"w\", \"x\", \"y\", \"z\")) or all(\n            k in value for k in (\"x\", \"y\", \"z\", \"w\")\n        ):\n            got = _quaternion_rotation_variants(value, quat_order)\n            if got:\n                return got\n        for qkey in (\"quat\", \"quaternion\", \"q\"):\n            if qkey in value:\n                order = value.get(\"quat_order\", value.get(\"order\", quat_order))\n                got = _quaternion_rotation_variants(value[qkey], order)\n                if got:\n                    return got\n        for rkey in (\"R\", \"r\", \"rotation\", \"rot\", \"rotation_matrix\", \"R_matrix\",\n                     \"rotmat\", \"matrix\", \"orientation\"):\n            if rkey in value:\n                got = _rotation_variants(value[rkey], quat_order)\n                if got:\n                    return got\n        return []\n    arr = _to_float_array(value)\n    if arr.size == 0:\n        return []\n    arr = np.squeeze(arr)\n    if arr.size == 4 and arr.shape in ((4,), (4, 1), (1, 4)):\n        return _quaternion_rotation_variants(arr, quat_order)\n    if arr.size == 9:\n        R = arr.reshape(3, 3).astype(np.float64)\n        if not np.all(np.isfinite(R)):\n            return []\n        return [_project_so3(R)]\n    if arr.ndim == 2 and arr.shape == (4, 4) and np.all(np.isfinite(arr[:3, :3])):\n        return [_project_so3(arr[:3, :3])]\n    return []\n\n\ndef _parse_rotation_value(value: Any, quat_order: Optional[str]) -> Optional[Array]:\n    got = _rotation_variants(value, quat_order)\n    return got[0] if got else None\n\n\ndef _parse_translation_value(value: Any, scale: float) -> Optional[Array]:\n    if value is None:\n        return None\n    if isinstance(value, dict):\n        if all(k in value for k in (\"x\", \"y\", \"z\")):\n            try:\n                arr = np.array([float(value[\"x\"]), float(value[\"y\"]), float(value[\"z\"])],\n                               dtype=np.float64)\n            except Exception:\n                return None\n        else:\n            for key in (\"translation\", \"t\", \"trans\", \"vector\", \"values\", \"data\"):\n                if key in value:\n                    return _parse_translation_value(value[key], scale)\n            return None\n    else:\n        arr = _to_float_array(value).reshape(-1)\n        if arr.size < 3:\n            return None\n        arr = arr[:3].astype(np.float64).copy()\n    if not np.all(np.isfinite(arr)):\n        arr = np.where(np.isfinite(arr), arr, 0.0)\n    return arr * float(scale)\n\n\ndef _looks_like_homogeneous_bottom(row: Array) -> bool:\n    if row.size < 4 or not np.all(np.isfinite(row)):\n        return False\n    return bool(\n        abs(row[0]) < 1e-4 and abs(row[1]) < 1e-4\n        and abs(row[2]) < 1e-4 and abs(row[3] - 1.0) < 1e-4\n    )\n\n\ndef _parse_transform(\n    value: Any, translation_scale: float, quat_order: Optional[str]\n) -> Optional[Array]:\n    if value is None:\n        return None\n    if isinstance(value, dict):\n        R = None\n        t = None\n        for rkey in (\"R\", \"r\", \"rotation\", \"rot\", \"rotation_matrix\", \"R_matrix\",\n                     \"rotmat\", \"orientation\", \"quat\", \"quaternion\", \"q\"):\n            if rkey in value:\n                order = value.get(\"quat_order\", value.get(\"order\", quat_order))\n                R = _parse_rotation_value(value[rkey], order)\n                if R is not None:\n                    break\n        for tkey in (\"t\", \"translation\", \"trans\", \"position\", \"translation_vector\",\n                     \"trans_vec\", \"xyz\"):\n            if tkey in value:\n                t = _parse_translation_value(value[tkey], translation_scale)\n                if t is not None:\n                    break\n        if R is None or t is None:\n            for mkey in (\"T\", \"transform\", \"matrix\", \"pose\", \"homogeneous\"):\n                if mkey in value:\n                    nested = _parse_transform(value[mkey], translation_scale, quat_order)\n                    if nested is not None:\n                        if R is None:\n                            R = nested[:3, :3]\n                        if t is None:\n                            t = nested[:3, 3]\n                        break\n        if R is None and t is None:\n            return None\n        if R is None:\n            R = np.eye(3, dtype=np.float64)\n        if t is None:\n            t = np.zeros(3, dtype=np.float64)\n        T = np.eye(4, dtype=np.float64)\n        T[:3, :3] = _project_so3(R)\n        T[:3, 3] = np.asarray(t, dtype=np.float64).reshape(3)\n        if not np.all(np.isfinite(T)):\n            return None\n        return T\n\n    arr = _to_float_array(value)\n    if arr.size == 0:\n        return None\n    arr = np.squeeze(arr)\n    if arr.ndim == 2 and arr.shape == (4, 4):\n        T = arr.astype(np.float64).copy()\n    elif arr.ndim == 2 and arr.shape == (3, 4):\n        T = np.eye(4, dtype=np.float64)\n        T[:3, :] = arr\n    elif arr.ndim == 2 and arr.shape == (4, 3):\n        T = arr.T.astype(np.float64).copy()\n    elif arr.size == 16:\n        T = arr.reshape(4, 4).astype(np.float64).copy()\n    elif arr.size == 12:\n        T = np.eye(4, dtype=np.float64)\n        T[:3, :] = arr.reshape(3, 4)\n    else:\n        return None\n\n    if not _looks_like_homogeneous_bottom(T[3, :]):\n        if _looks_like_homogeneous_bottom(T[:, 3]):\n            T = T.T.copy()\n        elif np.allclose(T[:3, 3], 0.0, atol=1e-6) and np.allclose(\n            T[3, :3], 0.0, atol=1e-6\n        ):\n            T = T.T.copy()\n\n    R = T[:3, :3]\n    t = T[:3, 3]\n    if not np.all(np.isfinite(R)):\n        R = np.eye(3, dtype=np.float64)\n    else:\n        R = _project_so3(R)\n    if not np.all(np.isfinite(t)):\n        t = np.where(np.isfinite(t), t, 0.0)\n    out = np.eye(4, dtype=np.float64)\n    out[:3, :3] = R\n    out[:3, 3] = np.asarray(t, dtype=np.float64).reshape(3) * float(translation_scale)\n    return out\n\n\ndef _invert_transform(T: Array) -> Array:\n    R = T[:3, :3]\n    t = T[:3, 3]\n    out = np.eye(4, dtype=np.float64)\n    out[:3, :3] = R.T\n    out[:3, 3] = -R.T @ t\n    return out\n\n\ndef _find_transform(\n    raw: Dict[str, Any],\n    aliases: Sequence[str],\n    translation_scale: float,\n    quat_order: Optional[str],\n) -> Optional[Array]:\n    for name in aliases:\n        value = _lookup_key(raw, name)\n        if value is not None:\n            T = _parse_transform(value, translation_scale, quat_order)\n            if T is not None:\n                return T\n        R = None\n        t = None\n        for suffix in (\"_R\", \"_rotation\", \"_rot\", \"_rotation_matrix\", \"_R_matrix\"):\n            value = _lookup_key(raw, name + suffix)\n            if value is not None:\n                R = _parse_rotation_value(value, quat_order)\n                if R is not None:\n                    break\n        if R is None:\n            for suffix in (\"_quat\", \"_quaternion\", \"_q\"):\n                value = _lookup_key(raw, name + suffix)\n                if value is not None:\n                    R = _parse_quaternion(value, quat_order)\n                    if R is not None:\n                        break\n        for suffix in (\"_t\", \"_translation\", \"_trans\", \"_position\", \"_translation_vector\"):\n            value = _lookup_key(raw, name + suffix)\n            if value is not None:\n                t = _parse_translation_value(value, translation_scale)\n                if t is not None:\n                    break\n        if R is not None or t is not None:\n            if R is None:\n                R = np.eye(3, dtype=np.float64)\n            if t is None:\n                t = np.zeros(3, dtype=np.float64)\n            T = np.eye(4, dtype=np.float64)\n            T[:3, :3] = _project_so3(R)\n            T[:3, 3] = t\n            return T\n    return None\n\n\ndef _quat_order(raw: Dict[str, Any]) -> Optional[str]:\n    value = _get_meta_first(\n        raw,\n        [\"quat_order\", \"quaternion_order\", \"quat_convention\",\n         \"rotation_order\", \"quaternion_convention\", \"quat_layout\",\n         \"quaternion_layout\"],\n    )\n    return str(value) if value is not None else None\n\n\n# --------------------------------------------------------------------------\n# Coordinate-frame conventions\n# --------------------------------------------------------------------------\n\n_FRAME_AXIS_VECTORS = {\n    \"f\": (1.0, 0.0, 0.0), \"front\": (1.0, 0.0, 0.0),\n    \"forward\": (1.0, 0.0, 0.0), \"x\": (1.0, 0.0, 0.0),\n    \"b\": (-1.0, 0.0, 0.0), \"back\": (-1.0, 0.0, 0.0),\n    \"backward\": (-1.0, 0.0, 0.0), \"rear\": (-1.0, 0.0, 0.0),\n    \"l\": (0.0, 1.0, 0.0), \"left\": (0.0, 1.0, 0.0),\n    \"r\": (0.0, -1.0, 0.0), \"right\": (0.0, -1.0, 0.0),\n    \"u\": (0.0, 0.0, 1.0), \"up\": (0.0, 0.0, 1.0),\n    \"d\": (0.0, 0.0, -1.0), \"down\": (0.0, 0.0, -1.0),\n}\n\n# Well-known named conventions -> axis triples (x, y, z).\n_FRAME_NAME_TRIPLES = {\n    \"ros\": \"flu\", \"rosbase\": \"flu\", \"baselink\": \"flu\", \"kitti\": \"flu\",\n    \"velodyne\": \"flu\", \"nuscenes\": \"flu\", \"waymo\": \"flu\", \"iso8855\": \"flu\",\n    \"vehicle\": \"flu\", \"body\": \"flu\", \"ego\": \"flu\", \"sensor\": \"flu\",\n    \"sensorframe\": \"flu\", \"lidar\": \"flu\", \"lidarframe\": \"flu\",\n    \"optical\": \"rdf\", \"cameraoptical\": \"rdf\", \"opencv\": \"rdf\",\n    \"camera\": \"rdf\", \"cam\": \"rdf\", \"image\": \"rdf\", \"imageframe\": \"rdf\",\n    \"roscamera\": \"rdf\", \"cameraopticalframe\": \"rdf\",\n}\n\n\ndef _frame_rotation_from_text(text: Any) -> Array:\n    \"\"\"Return M mapping coordinates in the declared frame to canonical FLU.\"\"\"\n    if text is None:\n        return np.eye(3, dtype=np.float64)\n    cleaned = str(text).strip().lower()\n    for ch in (\" \", \"-\", \"_\", \"/\", \"\\\\\", \"(\", \")\", \",\", \":\"):\n        cleaned = cleaned.replace(ch, \"\")\n    if not cleaned or cleaned in (\"none\", \"null\", \"unknown\", \"canonical\",\n                                  \"default\", \"flu\", \"flufrontleftup\"):\n        return np.eye(3, dtype=np.float64)\n    if cleaned in _FRAME_NAME_TRIPLES:\n        cleaned = _FRAME_NAME_TRIPLES[cleaned]\n\n    vectors: List[Tuple[float, float, float]] = []\n    if len(cleaned) == 3 and all(ch in _FRAME_AXIS_VECTORS for ch in cleaned):\n        vectors = [_FRAME_AXIS_VECTORS[ch] for ch in cleaned]\n    else:\n        tokens = str(text).strip().lower().replace(\"-\", \" \").replace(\"_\", \" \")\n        tokens = tokens.replace(\"/\", \" \").replace(\",\", \" \").split()\n        if len(tokens) == 3:\n            for tok in tokens:\n                if tok in _FRAME_AXIS_VECTORS:\n                    vectors.append(_FRAME_AXIS_VECTORS[tok])\n                elif len(tok) <= 1 and tok and tok[0] in _FRAME_AXIS_VECTORS:\n                    vectors.append(_FRAME_AXIS_VECTORS[tok[0]])\n                else:\n                    vectors = []\n                    break\n    if len(vectors) != 3:\n        return np.eye(3, dtype=np.float64)\n    M = np.column_stack([np.asarray(v, dtype=np.float64) for v in vectors])\n    if not np.all(np.isfinite(M)) or abs(abs(float(np.linalg.det(M))) - 1.0) > 1e-3:\n        return np.eye(3, dtype=np.float64)\n    return M\n\n\ndef _lidar_frame_matrix(raw: Dict[str, Any]) -> Array:\n    value = _get_meta_first(\n        raw,\n        [\n            \"lidar_frame\", \"lidar_frame_convention\", \"lidar_coordinate_frame\",\n            \"pointcloud_frame\", \"point_cloud_frame\", \"points_frame\",\n            \"point_frame\", \"lidar_frame_id\", \"sensor_frame\",\n            \"coordinate_frame\", \"coord_frame\", \"frame_convention\", \"frame\",\n            \"point_cloud_convention\", \"lidar_convention\",\n        ],\n    )\n    if isinstance(value, dict):\n        for key in (\"name\", \"frame\", \"convention\", \"id\"):\n            if key in value:\n                value = value[key]\n                break\n    return _frame_rotation_from_text(value)\n\n\ndef _desired_cam_to_lidar(raw: Dict[str, Any]) -> bool:\n    names = (\n        \"extrinsic_direction\", \"direction\", \"dir\", \"pose_direction\",\n        \"transform_direction\", \"extrinsic_dir\", \"frame_direction\",\n        \"convention\", \"extrinsic_convention\", \"pose_convention\",\n        \"extrinsic_direction_convention\",\n    )\n    for container in _meta_containers(raw):\n        for name in names:\n            value = _lookup_key(container, name)\n            if value is None or isinstance(value, (dict, list, tuple)):\n                continue\n            text = str(value).strip().lower().replace(\" \", \"\").replace(\"-\", \"_\")\n            text = text.replace(\"2\", \"_to_\")\n            if any(t in text for t in (\"cam_to_lidar\", \"camera_to_lidar\",\n                                       \"lidar_from_cam\", \"lidar_from_camera\")):\n                return True\n            if any(t in text for t in (\"lidar_to_cam\", \"lidar_to_camera\",\n                                       \"cam_from_lidar\", \"camera_from_lidar\")):\n                return False\n    return False\n\n\ndef _initial_poses(\n    raw: Dict[str, Any], translation_scale: float, frame_M: Optional[Array] = None\n) -> List[Tuple[Array, Array]]:\n    \"\"\"Extract candidate lidar->cam poses (meters) from OEM fields.\n\n    Handles coordinate-frame conventions (points and/or stored extrinsics),\n    extrinsic direction conventions and unknown quaternion ordering by\n    enumerating the compatible variants; the reprojection score selects the\n    physically consistent one.\n    \"\"\"\n    quat_order = _quat_order(raw)\n    base: List[Tuple[Array, Array]] = []\n\n    R_list: List[Array] = []\n    for key in (\n        \"init_R\", \"R_init\", \"init_rotation\", \"initial_R\", \"initial_rotation\",\n        \"extrinsic_R\", \"extrinsic_rotation\", \"R_extrinsic\", \"ext_R\",\n        \"T_cam_lidar_R\", \"T_lidar_cam_R\",\n    ):\n        value = _lookup_key(raw, key)\n        if value is not None:\n            R_list = _rotation_variants(value, quat_order)\n            if R_list:\n                break\n    if not R_list:\n        for key in (\n            \"init_quat\", \"init_quaternion\", \"quat\", \"quaternion\", \"initial_quat\",\n            \"extrinsic_quat\", \"extrinsic_quaternion\", \"extrinsic_q\", \"rotation_quat\",\n        ):\n            value = _lookup_key(raw, key)\n            if value is not None:\n                R_list = _quaternion_rotation_variants(value, quat_order)\n                if R_list:\n                    break\n\n    t_init = None\n    for key in (\n        \"init_t\", \"t_init\", \"init_translation\", \"initial_t\", \"init_trans\",\n        \"initial_translation\", \"extrinsic_t\", \"extrinsic_translation\",\n        \"t_extrinsic\", \"ext_t\", \"T_cam_lidar_t\", \"T_lidar_cam_t\",\n        \"translation_vector\", \"extrinsic_vec\",\n    ):\n        value = _lookup_key(raw, key)\n        if value is not None:\n            t_init = _parse_translation_value(value, translation_scale)\n            if t_init is not None:\n                break\n\n    if R_list or t_init is not None:\n        if not R_list:\n            R_list = [np.eye(3, dtype=np.float64)]\n        if t_init is None:\n            t_init = np.zeros(3, dtype=np.float64)\n        if np.all(np.isfinite(t_init)):\n            for R_init in R_list:\n                if np.all(np.isfinite(R_init)):\n                    base.append((_project_so3(R_init), t_init.reshape(3)))\n\n    for key in (\n        \"init_pose\", \"initial_pose\", \"init_T\", \"T_init\", \"T_lidar_cam\",\n        \"extrinsic_pose\", \"extrinsic_transform\", \"extrinsic\", \"T_cam_lidar\",\n    ):\n        value = _lookup_key(raw, key)\n        if value is not None:\n            T = _parse_transform(value, translation_scale, quat_order)\n            if T is not None:\n                base.append((T[:3, :3], T[:3, 3]))\n                break\n\n    # Chained ego transforms: T_cam_lidar = inv(T_ego_cam) @ T_ego_lidar.\n    # Both composition orders are emitted (they cover mislabeled directions)\n    # and, when the quaternion order is unknown, both orderings are tried.\n    order_options: List[Optional[str]] = [quat_order] if quat_order else [None, \"xyzw\"]\n    for ord_try in order_options:\n        T_ego_lidar = _find_transform(\n            raw,\n            [\"lidar_to_ego\", \"lidar2ego\", \"ego_from_lidar\", \"T_ego_lidar\", \"L2E\"],\n            translation_scale, ord_try,\n        )\n        if T_ego_lidar is None:\n            T_lidar_ego = _find_transform(\n                raw,\n                [\"ego_to_lidar\", \"ego2lidar\", \"lidar_from_ego\", \"T_lidar_ego\", \"E2L\"],\n                translation_scale, ord_try,\n            )\n            if T_lidar_ego is not None:\n                T_ego_lidar = _invert_transform(T_lidar_ego)\n\n        T_ego_cam = _find_transform(\n            raw,\n            [\"cam_to_ego\", \"camera_to_ego\", \"cam2ego\", \"camera2ego\",\n             \"ego_from_cam\", \"ego_from_camera\", \"T_ego_cam\", \"T_ego_camera\"],\n            translation_scale, ord_try,\n        )\n        if T_ego_cam is None:\n            T_cam_ego = _find_transform(\n                raw,\n                [\"ego_to_cam\", \"ego_to_camera\", \"ego2cam\", \"ego2camera\",\n                 \"cam_from_ego\", \"camera_from_ego\", \"T_cam_ego\", \"T_camera_ego\"],\n                translation_scale, ord_try,\n            )\n            if T_cam_ego is not None:\n                T_ego_cam = _invert_transform(T_cam_ego)\n\n        if T_ego_lidar is not None and T_ego_cam is not None:\n            for T_chain in (\n                _invert_transform(T_ego_cam) @ T_ego_lidar,\n                T_ego_cam @ _invert_transform(T_ego_lidar),\n            ):\n                if np.all(np.isfinite(T_chain)):\n                    base.append((_project_so3(T_chain[:3, :3]), T_chain[:3, 3]))\n\n    if frame_M is None:\n        frame_M = np.eye(3, dtype=np.float64)\n    frame_M = np.asarray(frame_M, dtype=np.float64).reshape(3, 3)\n    prefer_inverse = _desired_cam_to_lidar(raw)\n\n    poses: List[Tuple[Array, Array]] = []\n\n    def _add(R: Array, t: Array) -> None:\n        if not (np.all(np.isfinite(R)) and np.all(np.isfinite(t))):\n            return\n        Rp = _project_so3(R)\n        tv = np.asarray(t, dtype=np.float64).reshape(3)\n        for Rp_existing, tv_existing in poses:\n            if (\n                np.max(np.abs(Rp - Rp_existing)) < 1e-6\n                and np.max(np.abs(tv - tv_existing)) < 1e-6\n            ):\n                return\n        poses.append((Rp, tv))\n\n    for R_i, t_i in base:\n        R_i = _project_so3(R_i)\n        t_i = np.asarray(t_i, dtype=np.float64).reshape(3)\n        if not (np.all(np.isfinite(R_i)) and np.all(np.isfinite(t_i))):\n            continue\n        # Stored extrinsics may be expressed in the declared lidar frame\n        # (needs R @ M^T when points are rotated by M) or already canonical.\n        rot_variants = [R_i]\n        R_frame = _project_so3(R_i @ frame_M.T)\n        if not np.allclose(R_frame, R_i, atol=1e-6):\n            rot_variants.append(R_frame)\n        for R_v in rot_variants:\n            direct = (R_v, t_i)\n            inverse = (_project_so3(R_v.T), -R_v.T @ t_i)\n            ordered = (inverse, direct) if prefer_inverse else (direct, inverse)\n            for R_o, t_o in ordered:\n                _add(R_o, t_o)\n    return poses\n\n\n# --------------------------------------------------------------------------\n# Projection / scoring\n# --------------------------------------------------------------------------\n\ndef _project_points(\n    R: Array, t: Array, K: Array, dist: Array, points: Array\n) -> Tuple[Array, Array]:\n    pts = np.asarray(points, dtype=np.float64)\n    R = np.asarray(R, dtype=np.float64).reshape(3, 3)\n    t = np.asarray(t, dtype=np.float64).reshape(3)\n    K = np.asarray(K, dtype=np.float64).reshape(3, 3)\n    d = np.asarray(dist, dtype=np.float64).reshape(-1)\n\n    Xc = pts @ R.T + t.reshape(1, 3)\n    z = Xc[:, 2].copy()\n    z_safe = np.where(np.abs(z) < 1e-9, 1e-9, z)\n    x = Xc[:, 0] / z_safe\n    y = Xc[:, 1] / z_safe\n\n    k1 = d[0] if d.size > 0 else 0.0\n    k2 = d[1] if d.size > 1 else 0.0\n    p1 = d[2] if d.size > 2 else 0.0\n    p2 = d[3] if d.size > 3 else 0.0\n    k3 = d[4] if d.size > 4 else 0.0\n    r2 = x * x + y * y\n    r4 = r2 * r2\n    r6 = r4 * r2\n    if d.size >= 8:\n        denom = 1.0 + d[5] * r2 + d[6] * r4 + d[7] * r6\n        denom = np.where(np.abs(denom) < 1e-9, 1e-9, denom)\n        radial = (1.0 + k1 * r2 + k2 * r4 + k3 * r6) / denom\n    else:\n        radial = 1.0 + k1 * r2 + k2 * r4 + k3 * r6\n    xd = x * radial + 2.0 * p1 * x * y + p2 * (r2 + 2.0 * x * x)\n    yd = y * radial + p1 * (r2 + 2.0 * y * y) + 2.0 * p2 * x * y\n    if d.size >= 12:\n        xd = xd + d[8] * r2 + d[9] * r4\n        yd = yd + d[10] * r2 + d[11] * r4\n    u = K[0, 0] * xd + K[0, 1] * yd + K[0, 2]\n    v = K[1, 1] * yd + K[1, 2]\n    return np.stack([u, v], axis=1), z\n\n\ndef _pose_errors(\n    R: Array, t: Array, K: Array, dist: Array, obj: Array, img: Array\n) -> Tuple[Array, Array, Array]:\n    n = len(obj)\n    if n == 0:\n        return np.empty((0,)), np.empty((0,), dtype=bool), np.empty((0,))\n    proj, z = _project_points(R, t, K, dist, obj)\n    front = np.isfinite(z) & (z > 1e-6)\n    valid = front & np.all(np.isfinite(proj), axis=1)\n    err = np.full(n, 1e9, dtype=np.float64)\n    if np.any(valid):\n        err[valid] = np.linalg.norm(proj[valid] - img[valid], axis=1)\n    return err, valid, front\n\n\ndef _robust_score(\n    R: Array, t: Array, K: Array, dist: Array, obj: Array, img: Array\n) -> Tuple[float, float]:\n    \"\"\"Trimmed robust reprojection score plus the raw median error.\n\n    Trimmed means over the best 50% / 75% of correspondences stay robust to\n    well over 25% outliers while still refusing poses that only fit a small\n    subset.  Points behind the camera carry a huge error and therefore\n    penalize degenerate solutions automatically.\n    \"\"\"\n    n = len(obj)\n    if n == 0:\n        return 1e12, 1e9\n    err, valid, _front = _pose_errors(R, t, K, dist, obj, img)\n    if not np.any(valid):\n        return 1e12, 1e9\n    order = np.sort(np.asarray(err, dtype=np.float64))\n    median = float(np.median(order))\n    k50 = max(1, int(np.floor(0.50 * n)))\n    k75 = max(1, int(np.floor(0.75 * n)))\n    tm50 = float(np.mean(order[:k50]))\n    tm75 = float(np.mean(order[:k75]))\n    score = median + 0.02 * tm75 + 0.02 * tm50\n    if not np.isfinite(score):\n        score = 1e12\n    return float(score), float(median)\n\n\n# --------------------------------------------------------------------------\n# PnP initialization\n# --------------------------------------------------------------------------\n\ndef _pnp_solver_flags() -> List[int]:\n    flags: List[int] = []\n    for name in (\"SOLVEPNP_EPNP\", \"SOLVEPNP_SQPNP\", \"SOLVEPNP_ITERATIVE\",\n                 \"SOLVEPNP_AP3P\", \"SOLVEPNP_P3P\"):\n        if hasattr(cv2, name):\n            value = int(getattr(cv2, name))\n            if value not in flags:\n                flags.append(value)\n    return flags or [0]\n\n\ndef _pnp_ransac_candidates(\n    obj: Array,\n    img: Array,\n    K: Array,\n    dist: Array,\n    width: float,\n    height: float,\n    seeds: Sequence[int] = (0,),\n    thresholds: Optional[Sequence[float]] = None,\n    flags: Optional[Sequence[int]] = None,\n) -> List[Tuple[Array, Array, Optional[Array]]]:\n    \"\"\"Deterministic solvePnPRansac sweep returning candidate poses.\n\n    Every returned ``t`` is expressed in the units of ``obj``.\n    \"\"\"\n    candidates: List[Tuple[Array, Array, Optional[Array]]] = []\n    if len(obj) < 4:\n        return candidates\n    base = max(float(width), float(height), 1.0)\n    if thresholds is None:\n        thresholds = sorted({\n            max(2.0, 0.0025 * base),\n            max(4.5, 0.006 * base),\n            max(9.0, 0.018 * base),\n        })\n    if flags is None:\n        flags = _pnp_solver_flags()\n\n    obj64 = np.ascontiguousarray(obj, dtype=np.float64)\n    img64 = np.ascontiguousarray(img, dtype=np.float64)\n    K64 = np.ascontiguousarray(K, dtype=np.float64)\n    dist_cv = _dist_for_cv(dist)\n\n    # A centred / unit-scaled view keeps the minimal solvers well conditioned\n    # for extreme point units (mm, um, ...).  X_cam = R p + t with\n    # p_n = (p - mu)/s  =>  t = s * t_n - R mu.\n    mean = np.mean(obj64, axis=0)\n    extent = float(np.mean(np.linalg.norm(obj64 - mean, axis=1)))\n    views: List[Tuple[Array, float, Array]] = [(obj64, 1.0, np.zeros(3))]\n    if np.isfinite(extent) and extent > 1e-9 and (extent > 50.0 or extent < 0.05):\n        views.append((np.ascontiguousarray((obj64 - mean) / extent), extent, mean))\n\n    for view_pts, scale, mu in views:\n        for threshold in thresholds:\n            for flag in flags:\n                for seed in seeds:\n                    try:\n                        cv2.setRNGSeed(int(seed))\n                    except Exception:\n                        pass\n                    try:\n                        ok, rvec, tvec, inliers = cv2.solvePnPRansac(\n                            view_pts, img64, K64, dist_cv,\n                            iterationsCount=1000,\n                            reprojectionError=float(threshold),\n                            confidence=0.999,\n                            flags=int(flag),\n                        )\n                    except Exception:\n                        continue\n                    if not ok or rvec is None or tvec is None:\n                        continue\n                    rv = np.asarray(rvec, dtype=np.float64).reshape(3)\n                    tv = np.asarray(tvec, dtype=np.float64).reshape(3)\n                    if not (np.all(np.isfinite(rv)) and np.all(np.isfinite(tv))):\n                        continue\n                    try:\n                        R, _ = cv2.Rodrigues(rv.reshape(3, 1))\n                    except Exception:\n                        continue\n                    if not np.all(np.isfinite(R)):\n                        continue\n                    R = _project_so3(R)\n                    if scale != 1.0:\n                        tv = scale * tv - R @ mu\n                    if not np.all(np.isfinite(tv)):\n                        continue\n                    mask = None\n                    if inliers is not None:\n                        idx = np.asarray(inliers).reshape(-1)\n                        idx = idx[(idx >= 0) & (idx < len(obj))]\n                        if idx.size >= 4:\n                            mask = np.zeros(len(obj), dtype=bool)\n                            mask[idx] = True\n                    duplicate = False\n                    for R_prev, t_prev, _m in candidates:\n                        if (\n                            np.max(np.abs(R - R_prev)) < 1e-6\n                            and np.max(np.abs(tv - t_prev)) < 1e-6\n                        ):\n                            duplicate = True\n                            break\n                    if not duplicate:\n                        candidates.append((R, tv, mask))\n    return candidates\n\n\ndef _refine_pose(\n    R0: Array,\n    t0: Array,\n    K: Array,\n    dist: Array,\n    obj: Array,\n    img: Array,\n    initial_mask: Optional[Array],\n    width: float,\n    height: float,\n) -> Tuple[Array, Array]:\n    \"\"\"Robust nonlinear refinement with iteratively re-trimmed inliers.\"\"\"\n    n = len(obj)\n    R0 = _project_so3(R0)\n    t0 = np.asarray(t0, dtype=np.float64).reshape(3)\n    if not np.all(np.isfinite(t0)):\n        t0 = np.zeros(3, dtype=np.float64)\n    if n < 4:\n        return R0, t0\n\n    base_size = max(float(width), float(height), 1.0)\n    min_inliers = max(4, min(6, n))\n\n    err0, valid0, _ = _pose_errors(R0, t0, K, dist, obj, img)\n    mask: Optional[Array] = None\n    if (\n        initial_mask is not None\n        and len(initial_mask) == n\n        and int(np.sum(np.asarray(initial_mask, dtype=bool) & valid0)) >= min_inliers\n    ):\n        mask = np.asarray(initial_mask, dtype=bool) & valid0\n    else:\n        finite_err = err0[valid0 & (err0 < 1e8)]\n        if finite_err.size:\n            k = max(1, int(np.floor(0.70 * finite_err.size)))\n            med = float(np.median(np.sort(finite_err)[:k]))\n            thr = max(5.0, 4.0 * med + 2.0)\n            mask = valid0 & (err0 < thr)\n        if mask is None or int(np.sum(mask)) < min_inliers:\n            mask = valid0 if int(np.sum(valid0)) >= 4 else np.ones(n, dtype=bool)\n\n    try:\n        rvec0, _ = cv2.Rodrigues(R0.reshape(3, 3))\n    except Exception:\n        rvec0 = np.zeros((3, 1), dtype=np.float64)\n    x = np.concatenate([np.asarray(rvec0).reshape(3), t0]).astype(np.float64)\n\n    def _decode(xx: Array) -> Optional[Tuple[Array, Array]]:\n        try:\n            Rcur, _ = cv2.Rodrigues(np.asarray(xx[:3], dtype=np.float64).reshape(3, 1))\n        except Exception:\n            return None\n        tcur = np.asarray(xx[3:6], dtype=np.float64).reshape(3)\n        if not (np.all(np.isfinite(Rcur)) and np.all(np.isfinite(tcur))):\n            return None\n        return _project_so3(Rcur), tcur\n\n    def _least_squares(\n        x0: Array, index: Array, loss: str, f_scale: float\n    ) -> Optional[Array]:\n        obj_sub = np.ascontiguousarray(obj[index], dtype=np.float64)\n        img_sub = np.ascontiguousarray(img[index], dtype=np.float64)\n        n_res = obj_sub.shape[0] * 2\n\n        def residual(xx: Array) -> Array:\n            decoded = _decode(xx)\n            if decoded is None:\n                return np.full(n_res, 1e5, dtype=np.float64)\n            Rcur, tcur = decoded\n            proj, z = _project_points(Rcur, tcur, K, dist, obj_sub)\n            res = proj - img_sub\n            bad = (~np.all(np.isfinite(res), axis=1)) | (~np.isfinite(z)) | (z <= 1e-6)\n            if np.any(bad):\n                res = res.copy()\n                res[bad] = 1e5\n            if not np.all(np.isfinite(res)):\n                res = np.nan_to_num(res, nan=1e5, posinf=1e5, neginf=-1e5)\n            return res.reshape(-1)\n\n        try:\n            solution = least_squares(\n                residual, x0, method=\"trf\", loss=loss, f_scale=float(f_scale),\n                xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=200,\n                diff_step=1e-5,\n            )\n        except Exception:\n            return None\n        if solution.x is None or not np.all(np.isfinite(solution.x)):\n            return None\n        return np.asarray(solution.x, dtype=np.float64)\n\n    # --- iteratively re-trimmed robust refinement -------------------------\n    for _iteration in range(4):\n        index = np.where(mask)[0]\n        if index.size < 4:\n            break\n        solved = _least_squares(x, index, \"soft_l1\", 2.0)\n        if solved is not None:\n            x = solved\n\n        decoded = _decode(x)\n        if decoded is None:\n            break\n        Rcur, tcur = decoded\n        err, valid, _ = _pose_errors(Rcur, tcur, K, dist, obj, img)\n        if not np.any(valid):\n            break\n        valid_err = err[valid]\n        k = max(1, int(np.floor(0.75 * valid_err.size)))\n        med = float(np.median(np.sort(valid_err)[:k]))\n        thr_new = max(2.5, min(0.05 * base_size, 3.5 * med + 2.0))\n        new_mask = valid & (err < thr_new)\n        if int(np.sum(new_mask)) < min_inliers:\n            break\n        if np.array_equal(new_mask, mask):\n            mask = new_mask\n            break\n        mask = new_mask\n\n    decoded = _decode(x)\n    if decoded is None:\n        return R0, t0\n    R_best, t_best = decoded\n    best_score, _med = _robust_score(R_best, t_best, K, dist, obj, img)\n\n    # --- final polish on the converged inlier set -------------------------\n    err, valid, _ = _pose_errors(R_best, t_best, K, dist, obj, img)\n    if np.any(valid):\n        valid_err = err[valid]\n        k = max(1, int(np.floor(0.75 * valid_err.size)))\n        med = float(np.median(np.sort(valid_err)[:k]))\n        thr = max(1.5, min(0.02 * base_size, 3.0 * med + 1.0))\n        tight = valid & (err < thr)\n        if int(np.sum(tight)) >= max(6, min(8, n)):\n            solved = _least_squares(x, np.where(tight)[0], \"linear\", 1.0)\n            if solved is not None:\n                polished = _decode(solved)\n                if polished is not None:\n                    score_p, _ = _robust_score(\n                        polished[0], polished[1], K, dist, obj, img\n                    )\n                    if score_p <= best_score + 1e-9:\n                        R_best, t_best = polished\n\n    if not (np.all(np.isfinite(R_best)) and np.all(np.isfinite(t_best))):\n        return R0, t0\n    return _project_so3(R_best), np.asarray(t_best, dtype=np.float64).reshape(3)\n\n\n# --------------------------------------------------------------------------\n# Scale resolution and candidate selection\n# --------------------------------------------------------------------------\n\ndef _choose_point_scale(\n    t_pnp_raw: Optional[Array],\n    reference_translations_m: Sequence[Array],\n    unit_scale: float,\n) -> float:\n    factors = {1.0, 1e-3, 1e-2, 1e-6, 1e3}\n    if unit_scale is not None and np.isfinite(unit_scale) and unit_scale > 0:\n        factors.add(float(unit_scale))\n    factors = sorted(factors)\n\n    norm_raw = (\n        float(np.linalg.norm(t_pnp_raw))\n        if t_pnp_raw is not None and np.all(np.isfinite(t_pnp_raw)) else 0.0\n    )\n    ref_norms = []\n    for t in reference_translations_m:\n        if t is None:\n            continue\n        arr = np.asarray(t, dtype=np.float64).reshape(-1)\n        if arr.size >= 3 and np.all(np.isfinite(arr[:3])):\n            val = float(np.linalg.norm(arr[:3]))\n            if np.isfinite(val) and 0.005 < val < 50.0:\n                ref_norms.append(val)\n    ref_norm = float(np.median(ref_norms)) if ref_norms else None\n\n    if norm_raw > 1e-9 and ref_norm is not None and ref_norm > 1e-9:\n        best_factor = None\n        best_ratio = None\n        for factor in factors:\n            scaled = norm_raw * factor\n            if scaled <= 0 or not np.isfinite(scaled):\n                continue\n            ratio = abs(float(np.log(scaled / ref_norm)))\n            if best_ratio is None or ratio < best_ratio - 1e-9:\n                best_ratio = ratio\n                best_factor = factor\n        if best_factor is not None and best_ratio is not None and best_ratio < np.log(50.0):\n            return float(best_factor)\n\n    if norm_raw > 1e-9:\n        plausible = []\n        for factor in factors:\n            scaled = norm_raw * factor\n            if np.isfinite(scaled) and 0.005 <= scaled <= 100.0:\n                plausible.append((abs(np.log(scaled / 1.0)), factor))\n        if plausible:\n            return float(min(plausible)[1])\n\n    if unit_scale is not None and np.isfinite(unit_scale) and unit_scale > 0:\n        return float(unit_scale)\n    return 1.0\n\n\ndef _poses_are_close(\n    R1: Array, t1: Array, R2: Array, t2: Array, tol: float = 1e-3\n) -> bool:\n    return bool(\n        np.max(np.abs(np.asarray(R1) - np.asarray(R2))) < tol\n        and np.max(np.abs(np.asarray(t1) - np.asarray(t2))) < tol\n    )\n\n\ndef _solve_pose_for_K(\n    obj_raw: Array,\n    img: Array,\n    K: Array,\n    distortion: Array,\n    width: float,\n    height: float,\n    init_poses: Sequence[Tuple[Array, Array]],\n    translation_scale: float,\n) -> Optional[Tuple[float, Array, Array]]:\n    \"\"\"Full robust pose solve for one intrinsics hypothesis.\"\"\"\n    n = len(obj_raw)\n    base = max(float(width), float(height), 1.0)\n    has_dist = bool(np.any(np.abs(np.asarray(distortion, dtype=np.float64)) > 1e-12))\n    pinhole = np.zeros(5, dtype=np.float64)\n\n    reference_translations = [t for _R, t in init_poses if np.all(np.isfinite(t))]\n\n    # --- robust PnP RANSAC initialization ---------------------------------\n    pnp_candidates = _pnp_ransac_candidates(\n        obj_raw, img, K, distortion, width, height, seeds=(0,)\n    )\n    if has_dist:\n        # A corrupt OEM distortion vector can wreck RANSAC; also try pinhole.\n        pnp_candidates += _pnp_ransac_candidates(\n            obj_raw, img, K, pinhole, width, height, seeds=(0,)\n        )\n\n    def _best_of(\n        pool: Sequence[Tuple[Array, Array, Optional[Array]]]\n    ) -> Optional[Tuple[Array, Array, Optional[Array], float, float]]:\n        best = None\n        for R, t, mask in pool:\n            score, med = _robust_score(R, t, K, distortion, obj_raw, img)\n            if best is None or score < best[3]:\n                best = (R, t, mask, score, med)\n        return best\n\n    best_pnp = _best_of(pnp_candidates)\n\n    # Escalate with extra deterministic RANSAC seeds if the first sweep is\n    # unconvincing (hard outlier ratios / structured outliers).\n    if best_pnp is None or best_pnp[4] > max(2.0, 0.004 * base):\n        hard_thresholds = sorted({\n            max(3.0, 0.004 * base), max(8.0, 0.02 * base),\n        })\n        hard_flags = _pnp_solver_flags()[:2]\n        pnp_candidates += _pnp_ransac_candidates(\n            obj_raw, img, K, distortion, width, height,\n            seeds=(1, 2, 3, 5, 8), thresholds=hard_thresholds, flags=hard_flags,\n        )\n        if has_dist:\n            pnp_candidates += _pnp_ransac_candidates(\n                obj_raw, img, K, pinhole, width, height,\n                seeds=(1, 3), thresholds=hard_thresholds, flags=hard_flags,\n            )\n        best_retry = _best_of(pnp_candidates)\n        if best_retry is not None and (\n            best_pnp is None or best_retry[3] < best_pnp[3]\n        ):\n            best_pnp = best_retry\n\n    # --- convert point/translation scale to meters ------------------------\n    t_pnp_raw = best_pnp[1] if best_pnp is not None else None\n    point_scale = _choose_point_scale(\n        t_pnp_raw, reference_translations, translation_scale\n    )\n    if not np.isfinite(point_scale) or point_scale <= 0:\n        point_scale = 1.0\n    obj_m = obj_raw * point_scale\n\n    pre_candidates: List[Tuple[float, Array, Array, Optional[Array]]] = []\n    for R_p, t_p, mask_p in pnp_candidates:\n        t_p_m = np.asarray(t_p, dtype=np.float64).reshape(3) * point_scale\n        if not np.all(np.isfinite(t_p_m)):\n            continue\n        score_p, _ = _robust_score(\n            _project_so3(R_p), t_p_m, K, distortion, obj_m, img\n        )\n        pre_candidates.append((score_p, _project_so3(R_p), t_p_m, mask_p))\n\n    for R_i, t_i in init_poses:\n        t_i = np.asarray(t_i, dtype=np.float64).reshape(3)\n        if not (np.all(np.isfinite(R_i)) and np.all(np.isfinite(t_i))):\n            continue\n        score_i, _ = _robust_score(R_i, t_i, K, distortion, obj_m, img)\n        pre_candidates.append((score_i, _project_so3(R_i), t_i, None))\n\n    if pre_candidates:\n        pre_candidates.sort(key=lambda item: item[0])\n        chosen: List[Tuple[float, Array, Array, Optional[Array]]] = []\n        max_chosen = 6\n        for item in pre_candidates:\n            if len(chosen) >= max_chosen:\n                break\n            if any(_poses_are_close(item[1], item[2], c[1], c[2]) for c in chosen):\n                continue\n            chosen.append(item)\n        if not chosen:\n            chosen = [pre_candidates[0]]\n    else:\n        chosen = [(\n            1e12, np.eye(3, dtype=np.float64),\n            np.array([0.0, 0.0, 1.0], dtype=np.float64), None,\n        )]\n\n    # --- nonlinear robust refinement + candidate selection ----------------\n    best_final: Optional[Tuple[float, Array, Array]] = None\n    for _score_pre, R_c, t_c, mask_c in chosen:\n        R_ref, t_ref = _refine_pose(\n            R_c, t_c, K, distortion, obj_m, img, mask_c, width, height\n        )\n        score_ref, _ = _robust_score(R_ref, t_ref, K, distortion, obj_m, img)\n        if best_final is None or score_ref < best_final[0]:\n            best_final = (score_ref, R_ref, t_ref)\n\n    if best_final is None:\n        return None\n    return best_final\n\n\n# --------------------------------------------------------------------------\n# Entry point\n# --------------------------------------------------------------------------\n\ndef adapt_calibration(raw_task: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Recover robust lidar->cam extrinsics and normalized metadata.\n\n    Returned (R, t) always map lidar coordinates to the camera frame so that\n    X_cam = R @ X_lidar + t.  OEM direction metadata describes how stored raw\n    extrinsics were authored and is handled while building initialization\n    candidates; the final pose is selected by reprojection consistency.\n    \"\"\"\n    raw: Dict[str, Any] = raw_task if isinstance(raw_task, dict) else {}\n\n    # --- Normalize OEM fields ---------------------------------------------\n    points_3d = _parse_points_3d(raw)\n    points_2d = _parse_points_2d(raw)\n    if len(points_3d) == 0 or len(points_2d) == 0:\n        joint_3d, joint_2d = _parse_joint_correspondences(raw)\n        if joint_3d is not None and joint_2d is not None:\n            points_3d, points_2d = joint_3d, joint_2d\n\n    n = min(len(points_3d), len(points_2d))\n    if n > 0:\n        points_3d = points_3d[:n]\n        points_2d = points_2d[:n]\n        finite_rows = np.all(np.isfinite(points_3d), axis=1) & np.all(\n            np.isfinite(points_2d), axis=1\n        )\n        points_3d = points_3d[finite_rows]\n        points_2d = points_2d[finite_rows]\n    else:\n        points_3d = np.empty((0, 3), dtype=np.float64)\n        points_2d = np.empty((0, 2), dtype=np.float64)\n\n    width, height = _parse_image_size(raw, points_2d)\n    K = _parse_K(raw, width, height)\n    distortion = _sanitize_distortion(raw)\n    translation_scale = _translation_scale(raw)\n    timestamp_s = _parse_timestamp(raw)\n\n    # Coordinate-frame normalization: map lidar points to canonical FLU.\n    frame_M = _lidar_frame_matrix(raw)\n    if points_3d.size:\n        points_3d = points_3d @ frame_M.T\n\n    init_poses = _initial_poses(raw, translation_scale, frame_M)\n\n    obj_raw = points_3d\n    img = points_2d\n    if len(obj_raw) > 4000:\n        sel = np.unique(np.linspace(0, len(obj_raw) - 1, 4000).astype(int))\n        obj_raw = obj_raw[sel]\n        img = img[sel]\n\n    # --- Solve over intrinsics hypotheses (usually just one) --------------\n    K_candidates = _K_variants(raw, K, width, height)\n    best_overall: Optional[Tuple[float, Array, Array, Array]] = None\n    for K_try in K_candidates:\n        result = _solve_pose_for_K(\n            obj_raw, img, K_try, distortion, width, height,\n            init_poses, translation_scale,\n        )\n        if result is None:\n            continue\n        score_r, R_r, t_r = result\n        if best_overall is None or score_r < best_overall[0]:\n            best_overall = (score_r, R_r, t_r, K_try)\n\n    if best_overall is not None and (len(obj_raw) >= 4):\n        R_final = best_overall[1]\n        t_final = best_overall[2]\n        K = best_overall[3]\n    elif init_poses:\n        # No usable correspondences: fall back to the OEM extrinsic.\n        R_final, t_final = init_poses[0]\n    else:\n        R_final = np.eye(3, dtype=np.float64)\n        t_final = np.array([0.0, 0.0, 1.0], dtype=np.float64)\n\n    R_final = _project_so3(R_final)\n    t_final = np.asarray(t_final, dtype=np.float64).reshape(3)\n    if not np.all(np.isfinite(t_final)):\n        t_final = np.zeros(3, dtype=np.float64)\n    if not np.all(np.isfinite(R_final)):\n        R_final = np.eye(3, dtype=np.float64)\n    K = np.asarray(K, dtype=np.float64).reshape(3, 3)\n    if not np.all(np.isfinite(K)):\n        K = _default_K(width, height)\n    distortion = np.asarray(distortion, dtype=np.float64).reshape(-1)\n    if distortion.size == 0:\n        distortion = np.zeros(5, dtype=np.float64)\n    distortion[~np.isfinite(distortion)] = 0.0\n    if not np.isfinite(timestamp_s):\n        timestamp_s = 0.0\n\n    return {\n        \"R\": R_final,\n        \"t\": t_final,\n        \"K\": K,\n        \"timestamp_s\": float(timestamp_s),\n        \"distortion\": distortion,\n    }\n"
+  }
+}

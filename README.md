@@ -4,7 +4,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-40_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-42_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -93,6 +93,21 @@ All metrics below are programmatically audited from real `deepseek-chat` live ru
 
 ---
 
+## Leaderboard (v0.1.1)
+
+Controlled cross-model comparison under identical datasets, seeds (`seed = 42`), zero-leakage splits, and physical hard gates. Full breakdown, code excerpts, and per-cycle telemetry: [reports/leaderboard.md](reports/leaderboard.md) ([reports/leaderboard.json](reports/leaderboard.json)).
+
+| Model | Track 1 Hold-out (Flywheel) | Track 1 `OOD-Type 2` (`FRD` 180° Barrier) | Track 2 `Obs-A` Acc | Track 2 `Obs-B` $e\mathrm{Rank}$ Ratio | Track 2 `live-dyn` Rollbacks & Ticket | Combined Tokens (Reason) | Combined Wall Time |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `deepseek-chat` (v0.1.0) | `4/6` (`0.6721`) | **LOCKED** `0/2` (`179.98°` / `4.27 mm`) | `0.5250` | `0.1798 → 0.9826` | `3/3` (`100%`, 2× `G3` + 1× crash) · Ticket@C3 | `1,793,435` (`0`) | `701.2 s` |
+| **`deepseek-reasoner` (v0.1.1)** | **`6/6` (`0.9930`)** | **PENETRATED** **`2/2` (`0.03°` / `3.84 mm`)** | **`1.0000`** | `0.1854 →` **`1.0066`** | `3/3` (`100%`, **0× `G3` violations**) · Ticket@C3 | `4,882,264` (`405,799`) | `2,063.6 s` |
+
+![Cross-Model Leaderboard Comparison](reports/figures/leaderboard_comparison.svg)
+
+- **Key v0.1.1 Finding**: Both models hit the identical `4/6` static saturation wall when `FRD` is unseen in `static` mode. Once zero-leakage OOD backflow is injected (`flywheel`), `deepseek-reasoner` breaks through on the first post-reflow cycle (`evo-4`) by constructing the orthogonal frame-change matrix $M$ from `raw_task["lidar_frame"]` and pre-transforming `points_3d = points_3d @ frame_M.T` into canonical `FLU` before PnP + nonlinear refinement—demonstrating that **both OOD failure backflow and deep geometric reasoning are required** to penetrate the $SO(3)$ gauge barrier.
+
+---
+
 ## Three First-Principles Empirical Insights
 
 1. **Track 1 $SO(3)$ Gauge Invariance Barrier (Well-Posedness Verified)**:
@@ -112,7 +127,7 @@ All metrics below are programmatically audited from real `deepseek-chat` live ru
 
 ## 5-Minute Quickstart & Reproducibility
 
-### 1. Install & Run 40 Zero-API Unit Tests (Windows PowerShell / CPU)
+### 1. Install & Run 42 Zero-API Unit Tests (Windows PowerShell / CPU)
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -142,6 +157,9 @@ $env:PYTHONUTF8 = "1"
 
 # Regenerate all 3 SVG figures from archived live JSON results (zero API)
 .\.venv\Scripts\python.exe scripts/generate_figures.py
+
+# Run standardized cross-model leaderboard (or --skip-run to rebuild reports/leaderboard.*)
+.\.venv\Scripts\python.exe scripts/run_leaderboard.py --models deepseek-reasoner
 ```
 
 ### 3. Mounting a Cloud GPU Pretrained Backbone (ViT / V-JEPA 2)

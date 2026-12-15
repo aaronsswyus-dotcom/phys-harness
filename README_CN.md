@@ -4,7 +4,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-40_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-42_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -93,6 +93,21 @@ flowchart TD
 
 ---
 
+## Leaderboard (v0.1.1) — 跨模型推理横评榜单
+
+在完全相同的数据集、随机种子（`seed = 42`）、零泄露切分与两段式物理硬门控下开展跨模型实盘横评。完整分项指标、代码摘录与逐轮遥测见 [reports/leaderboard.md](reports/leaderboard.md)（机器可读归档：[reports/leaderboard.json](reports/leaderboard.json)）。
+
+| 模型 | Track 1 密封 Hold-out（`flywheel`） | Track 1 `OOD-Type 2`（`FRD` 180° 势垒） | Track 2 `Obs-A` Acc | Track 2 `Obs-B` $e\mathrm{Rank}$ 比值 | Track 2 `live-dyn` 回滚率与升级工单 | 合计 Tokens（含推理） | 合计耗时 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `deepseek-chat` (v0.1.0) | `4/6` (`0.6721`) | **锁死** `0/2` (`179.98°` / `4.27 mm`) | `0.5250` | `0.1798 → 0.9826` | `3/3`（`100%`，2 次 `G3` + 1 次异常）· C3 签发 | `1,793,435` (`0`) | `701.2 s` |
+| **`deepseek-reasoner` (v0.1.1)** | **`6/6` (`0.9930`)** | **击穿** **`2/2` (`0.03°` / `3.84 mm`)** | **`1.0000`** | `0.1854 →` **`1.0066`** | `3/3`（`100%`，**0 次 `G3` 违规**）· C3 签发 | `4,882,264` (`405,799`) | `2,063.6 s` |
+
+![跨模型推理横评对比](reports/figures/leaderboard_comparison.svg)
+
+- **v0.1.1 核心实证发现**：在静态模式（`static`，未见 `FRD` 样本）下，两款模型均卡在完全相同的 `4/6` 饱和墙；而在零泄露 OOD 失败回流池注入后（`flywheel`），`deepseek-reasoner` 于回流首轮（`evo-4`）即通过解析 `raw_task["lidar_frame"]` 构造正交坐标变换矩阵 $M$ 并前置变换 `points_3d = points_3d @ frame_M.T` 至标准 `FLU` 坐标系，一举将 `OOD-Type 2` 旋转误差从 `179.98°` 降至 `0.0285°`（密封 Hold-out **`6/6`**），印证了**“OOD 失败回流 + 深层几何推理”双因素缺一不可**。
+
+---
+
 ## 三个第一性原理核心实证洞见
 
 1. **Track 1 $SO(3)$ 规范不变性势垒（已核查 100% 良定）**：
@@ -112,7 +127,7 @@ flowchart TD
 
 ## 5 分钟快速上手与复现指南
 
-### 1. 安装与运行 40 项零 API 单元测试（Windows PowerShell / 纯 CPU）
+### 1. 安装与运行 42 项零 API 单元测试（Windows PowerShell / 纯 CPU）
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -142,6 +157,9 @@ $env:PYTHONUTF8 = "1"
 
 # 零 API 一键重绘全部 3 张矢量图
 .\.venv\Scripts\python.exe scripts/generate_figures.py
+
+# 运行标准化跨模型横评（或加 --skip-run 零 API 重建 reports/leaderboard.*）
+.\.venv\Scripts\python.exe scripts/run_leaderboard.py --models deepseek-reasoner
 ```
 
 ### 3. 挂载云端 GPU 预训练主干（ViT / V-JEPA 2）极简示例

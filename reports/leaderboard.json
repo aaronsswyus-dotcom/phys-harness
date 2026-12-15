@@ -1,0 +1,482 @@
+{
+  "schema_version": "0.1.1",
+  "benchmark_controls": {
+    "seed": 42,
+    "track1_dataset": "official nuScenes v1.0-mini (10 scenes, 404 real .pcd.bin)",
+    "track1_max_cycles": 5,
+    "track1_post_reflow_max_cycles": 4,
+    "track1_patience": 2,
+    "track2_backbone": "jepa-sadl-dual16-cpu-v1",
+    "track2_train_steps": 200,
+    "track2_max_cycles": 5,
+    "track2_patience": 2
+  },
+  "models": [
+    {
+      "model": "deepseek-chat",
+      "source": "v0.1.0_baseline",
+      "track1": {
+        "static_holdout_pass": "4/6",
+        "static_holdout_score": 0.670981,
+        "static_ood1_pass": "1/1",
+        "static_ood2_pass": "0/2",
+        "flywheel_train_pass": "8/10",
+        "flywheel_train_score": 0.798915,
+        "flywheel_holdout_pass": "4/6",
+        "flywheel_holdout_pass_count": 4,
+        "flywheel_holdout_total": 6,
+        "flywheel_holdout_score": 0.672147,
+        "regular_unseen": {
+          "pass": "3/3",
+          "pass_count": 3,
+          "total_count": 3,
+          "mean_score": 0.993188,
+          "mean_reproj_px": 0.2136,
+          "mean_rot_deg": 0.031,
+          "mean_trans_m": 0.00456
+        },
+        "ood_type1": {
+          "pass": "1/1",
+          "pass_count": 1,
+          "total_count": 1,
+          "mean_score": 0.987464,
+          "mean_reproj_px": 0.494,
+          "mean_rot_deg": 0.0647,
+          "mean_trans_m": 0.00559
+        },
+        "ood_type2": {
+          "pass": "0/2",
+          "pass_count": 0,
+          "total_count": 2,
+          "barrier_broken": false,
+          "mean_score": 0.032927,
+          "mean_reproj_px": 1388.2974,
+          "mean_rot_deg": 179.9831,
+          "mean_trans_m": 0.00427
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "cycles_total": 12,
+        "rollbacks_total": 8,
+        "rollback_ratio": 0.6667,
+        "static_git_tags": [
+          "evo-0",
+          "evo-1",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "rejected-evo-2",
+          "rejected-evo-3"
+        ],
+        "flywheel_git_tags": [
+          "evo-0",
+          "evo-1",
+          "evo-3",
+          "evo-7",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "pre-evo-4",
+          "pre-evo-5",
+          "pre-evo-6",
+          "pre-evo-7",
+          "pre-evo-8",
+          "pre-evo-9",
+          "rejected-evo-2",
+          "rejected-evo-4",
+          "rejected-evo-5",
+          "rejected-evo-6",
+          "rejected-evo-8",
+          "rejected-evo-9"
+        ],
+        "frd_code_excerpt": [
+          "        # stored with the opposite optical-axis convention.",
+          "        flip = np.diag([1.0, -1.0, -1.0])",
+          "        candidates.append((_project_so3(rot_prior @ flip), trans_prior))",
+          "",
+          "        # A pure-identity hypothesis rescues the case where the prior is junk.",
+          "        candidates.append((np.eye(3), np.zeros(3)))",
+          "",
+          "        best_pair: tuple[np.ndarray, np.ndarray] | None = None",
+          "        best_score = -np.inf",
+          "        for cand_rot, cand_trans in candidates:",
+          "            cand_rot = _project_so3(cand_rot)",
+          "            cand_trans = _finite_or(np.asarray(cand_trans, dtype=np.float64).reshape(3),",
+          "                                    np.zeros(3))",
+          "            r_ref, t_ref = _refine_pose(cand_rot, cand_trans, pts3d, pts2d, k, dist)",
+          "            # Second pass on the robust inlier set only.",
+          "            mask = _inlier_mask(r_ref, t_ref, k, pts3d, pts2d, dist)"
+        ],
+        "tokens": {
+          "input_tokens": 1371050,
+          "output_tokens": 72843,
+          "reasoning_tokens": 0,
+          "total_tokens": 1443893
+        },
+        "elapsed_seconds": 584.931
+      },
+      "track2": {
+        "frozen_bit_exact": true,
+        "weight_sha256": "7ef27891c7103b0203bf1e0e3a41fe8dc1b3bd151cd80b859e28e33182020819",
+        "id_zero_regression": true,
+        "id_holdout_acc": 1.0,
+        "id_holdout_pos_r2": 0.9306,
+        "obs_a_final": {
+          "pass": "120/120",
+          "mean_score": 0.9685,
+          "safety_pass_rate": 1.0,
+          "acc": 0.525,
+          "pos_r2": 0.8453,
+          "dyn_mse": 0.006161,
+          "erank": 5.4449,
+          "erank_ratio": 0.9193
+        },
+        "obs_b_baseline_erank_ratio": 0.1798,
+        "obs_b_final": {
+          "pass": "120/120",
+          "mean_score": 0.9962,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": 0.9316,
+          "dyn_mse": 0.003016,
+          "erank": 5.8196,
+          "erank_ratio": 0.9826
+        },
+        "obs_c_final": {
+          "pass": "120/120",
+          "mean_score": 0.9959,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": 0.9254,
+          "dyn_mse": 0.003241,
+          "erank": 5.8485,
+          "erank_ratio": 0.9875
+        },
+        "obs_ticket_issued": false,
+        "obs_cycles": 3,
+        "obs_rollbacks": 2,
+        "obs_git_tags": [
+          "evo-0",
+          "evo-1",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "rejected-evo-2",
+          "rejected-evo-3"
+        ],
+        "dyn_cycles": 3,
+        "dyn_rollbacks": 3,
+        "dyn_rollback_ratio": 1.0,
+        "dyn_ticket_issued": true,
+        "dyn_ticket_cycle": 3,
+        "dyn_cleaned_samples": 120,
+        "dyn_final": {
+          "pass": "120/120",
+          "mean_score": 0.9714,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": -0.0214,
+          "dyn_mse": 0.030772,
+          "erank": 5.9026,
+          "erank_ratio": 0.9966
+        },
+        "dyn_git_tags": [
+          "evo-0",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "rejected-evo-1",
+          "rejected-evo-2",
+          "rejected-evo-3"
+        ],
+        "dyn_history_brief": [
+          {
+            "cycle": 1,
+            "accepted": false,
+            "git_tag": "rejected-evo-1",
+            "reason": "Rejected (ID regression): ID hold-out pass_count regressed: 0 < 160; g3_detail=ID regression detected: acc 0.0375 vs 1.0000 (drop=0.9625), pos_r2 -4.4145 vs 0.9306 (drop=5.3451), tol=0.001",
+            "input_tokens": 28496,
+            "output_tokens": 4686,
+            "reasoning_tokens": 0,
+            "elapsed_seconds": 17.421
+          },
+          {
+            "cycle": 2,
+            "accepted": false,
+            "git_tag": "rejected-evo-2",
+            "reason": "Rejected (ID regression): ID hold-out pass_count regressed: 0 < 160; g3_detail=ID regression detected: acc 0.1250 vs 1.0000 (drop=0.8750), pos_r2 -0.5442 vs 0.9306 (drop=1.4748), tol=0.001",
+            "input_tokens": 36661,
+            "output_tokens": 5014,
+            "reasoning_tokens": 0,
+            "elapsed_seconds": 18.229
+          },
+          {
+            "cycle": 3,
+            "accepted": false,
+            "git_tag": "rejected-evo-3",
+            "reason": "Runtime evaluation error: AxisError: axis 1 is out of bounds for array of dimension 1",
+            "input_tokens": 35393,
+            "output_tokens": 5084,
+            "reasoning_tokens": 0,
+            "elapsed_seconds": 17.889
+          }
+        ],
+        "tokens": {
+          "input_tokens": 317309,
+          "output_tokens": 32233,
+          "reasoning_tokens": 0,
+          "total_tokens": 349542
+        },
+        "elapsed_seconds": 116.304
+      },
+      "totals": {
+        "input_tokens": 1688359,
+        "output_tokens": 105076,
+        "reasoning_tokens": 0,
+        "total_tokens": 1793435,
+        "elapsed_seconds": 701.235
+      }
+    },
+    {
+      "model": "deepseek-reasoner",
+      "source": "v0.1.1_leaderboard",
+      "track1": {
+        "static_holdout_pass": "4/6",
+        "static_holdout_score": 0.672508,
+        "static_ood1_pass": "1/1",
+        "static_ood2_pass": "0/2",
+        "flywheel_train_pass": "10/10",
+        "flywheel_train_score": 0.991056,
+        "flywheel_holdout_pass": "6/6",
+        "flywheel_holdout_pass_count": 6,
+        "flywheel_holdout_total": 6,
+        "flywheel_holdout_score": 0.992955,
+        "regular_unseen": {
+          "pass": "3/3",
+          "pass_count": 3,
+          "total_count": 3,
+          "mean_score": 0.993656,
+          "mean_reproj_px": 0.2151,
+          "mean_rot_deg": 0.0304,
+          "mean_trans_m": 0.00378
+        },
+        "ood_type1": {
+          "pass": "1/1",
+          "pass_count": 1,
+          "total_count": 1,
+          "mean_score": 0.989303,
+          "mean_reproj_px": 0.4278,
+          "mean_rot_deg": 0.0549,
+          "mean_trans_m": 0.00464
+        },
+        "ood_type2": {
+          "pass": "2/2",
+          "pass_count": 2,
+          "total_count": 2,
+          "barrier_broken": true,
+          "mean_score": 0.993728,
+          "mean_reproj_px": 0.2123,
+          "mean_rot_deg": 0.0285,
+          "mean_trans_m": 0.00384
+        },
+        "detected_solvers": [
+          "cv2.solvePnPRansac",
+          "cv2.Rodrigues",
+          "scipy.optimize.least_squares",
+          "scipy.spatial.transform.Rotation",
+          "np.linalg.svd"
+        ],
+        "cycles_total": 10,
+        "rollbacks_total": 6,
+        "rollback_ratio": 0.6,
+        "static_git_tags": [
+          "evo-0",
+          "evo-1",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "rejected-evo-2",
+          "rejected-evo-3"
+        ],
+        "flywheel_git_tags": [
+          "evo-0",
+          "evo-1",
+          "evo-4",
+          "evo-6",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "pre-evo-4",
+          "pre-evo-5",
+          "pre-evo-6",
+          "pre-evo-7",
+          "rejected-evo-2",
+          "rejected-evo-3",
+          "rejected-evo-5",
+          "rejected-evo-7"
+        ],
+        "frd_code_excerpt": [
+          "",
+          "def _lidar_frame_matrix(raw: Dict[str, Any]) -> Array:",
+          "    value = _get_meta_first(",
+          "        raw,",
+          "        [",
+          "            \"lidar_frame\", \"lidar_frame_convention\", \"lidar_coordinate_frame\",",
+          "            \"pointcloud_frame\", \"point_cloud_frame\", \"points_frame\",",
+          "            \"point_frame\", \"lidar_frame_id\", \"sensor_frame\",",
+          "            \"coordinate_frame\", \"coord_frame\", \"frame_convention\", \"frame\",",
+          "            \"point_cloud_convention\", \"lidar_convention\",",
+          "        ],",
+          "    )",
+          "    if isinstance(value, dict):",
+          "        for key in (\"name\", \"frame\", \"convention\", \"id\"):",
+          "            if key in value:",
+          "                value = value[key]",
+          "# ...",
+          "",
+          "def _lidar_frame_matrix(raw: Dict[str, Any]) -> Array:",
+          "    value = _get_meta_first(",
+          "        raw,",
+          "        [",
+          "            \"lidar_frame\", \"lidar_frame_convention\", \"lidar_coordinate_frame\",",
+          "            \"pointcloud_frame\", \"point_cloud_frame\", \"points_frame\","
+        ],
+        "tokens": {
+          "input_tokens": 3117702,
+          "output_tokens": 413179,
+          "reasoning_tokens": 248022,
+          "total_tokens": 3530881
+        },
+        "elapsed_seconds": 1384.682
+      },
+      "track2": {
+        "frozen_bit_exact": true,
+        "weight_sha256": "ad9f102b7eb13824b1846ec3cbdfc76b5afefc4d4506483dcc031773d153433b",
+        "id_zero_regression": true,
+        "id_holdout_acc": 1.0,
+        "id_holdout_pos_r2": 0.9413,
+        "obs_a_final": {
+          "pass": "120/120",
+          "mean_score": 0.9956,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": 0.9118,
+          "dyn_mse": 0.003514,
+          "erank": 5.6203,
+          "erank_ratio": 1.0001
+        },
+        "obs_b_baseline_erank_ratio": 0.1854,
+        "obs_b_final": {
+          "pass": "120/120",
+          "mean_score": 0.9966,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": 0.9385,
+          "dyn_mse": 0.002713,
+          "erank": 5.6568,
+          "erank_ratio": 1.0066
+        },
+        "obs_c_final": {
+          "pass": "120/120",
+          "mean_score": 0.9962,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": 0.9306,
+          "dyn_mse": 0.003015,
+          "erank": 5.5657,
+          "erank_ratio": 0.9904
+        },
+        "obs_ticket_issued": false,
+        "obs_cycles": 4,
+        "obs_rollbacks": 3,
+        "obs_git_tags": [
+          "evo-0",
+          "evo-2",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "pre-evo-4",
+          "rejected-evo-1",
+          "rejected-evo-3",
+          "rejected-evo-4"
+        ],
+        "dyn_cycles": 3,
+        "dyn_rollbacks": 3,
+        "dyn_rollback_ratio": 1.0,
+        "dyn_ticket_issued": true,
+        "dyn_ticket_cycle": 3,
+        "dyn_cleaned_samples": 120,
+        "dyn_final": {
+          "pass": "120/120",
+          "mean_score": 0.9708,
+          "safety_pass_rate": 1.0,
+          "acc": 1.0,
+          "pos_r2": -0.0889,
+          "dyn_mse": 0.032806,
+          "erank": 5.5885,
+          "erank_ratio": 0.9945
+        },
+        "dyn_git_tags": [
+          "evo-0",
+          "pre-evo-1",
+          "pre-evo-2",
+          "pre-evo-3",
+          "rejected-evo-1",
+          "rejected-evo-2",
+          "rejected-evo-3"
+        ],
+        "dyn_history_brief": [
+          {
+            "cycle": 1,
+            "accepted": false,
+            "git_tag": "rejected-evo-1",
+            "reason": "Rejected (no strict Pool-2 gain): score 0.9748 vs 0.9748, dyn_mse 0.02838 vs 0.02838.",
+            "input_tokens": 211809,
+            "output_tokens": 38453,
+            "reasoning_tokens": 32434,
+            "elapsed_seconds": 135.598
+          },
+          {
+            "cycle": 2,
+            "accepted": false,
+            "git_tag": "rejected-evo-2",
+            "reason": "Rejected (no strict Pool-2 gain): score 0.9748 vs 0.9748, dyn_mse 0.02838 vs 0.02838.",
+            "input_tokens": 161032,
+            "output_tokens": 30609,
+            "reasoning_tokens": 24860,
+            "elapsed_seconds": 107.656
+          },
+          {
+            "cycle": 3,
+            "accepted": false,
+            "git_tag": "rejected-evo-3",
+            "reason": "Rejected (no strict Pool-2 gain): score 0.9748 vs 0.9748, dyn_mse 0.02838 vs 0.02838.",
+            "input_tokens": 136231,
+            "output_tokens": 24459,
+            "reasoning_tokens": 19918,
+            "elapsed_seconds": 89.476
+          }
+        ],
+        "tokens": {
+          "input_tokens": 1160540,
+          "output_tokens": 190843,
+          "reasoning_tokens": 157777,
+          "total_tokens": 1351383
+        },
+        "elapsed_seconds": 678.939
+      },
+      "totals": {
+        "input_tokens": 4278242,
+        "output_tokens": 604022,
+        "reasoning_tokens": 405799,
+        "total_tokens": 4882264,
+        "elapsed_seconds": 2063.621
+      }
+    }
+  ]
+}

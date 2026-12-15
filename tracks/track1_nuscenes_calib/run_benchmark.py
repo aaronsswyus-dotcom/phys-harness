@@ -570,6 +570,7 @@ def run_evolution_mode(
     history: list[dict[str, Any]] = []
     total_in_tokens = 0
     total_out_tokens = 0
+    total_reasoning_tokens = 0
     total_elapsed_s = 0.0
     last_feedback = ""
 
@@ -667,6 +668,7 @@ def run_evolution_mode(
         total_elapsed_s += elapsed_s
         total_in_tokens += run_res.usage.prompt_tokens
         total_out_tokens += run_res.usage.completion_tokens
+        total_reasoning_tokens += run_res.usage.reasoning_tokens
         current_source = harness_path.read_text(encoding="utf-8")
 
         history.append(
@@ -675,6 +677,7 @@ def run_evolution_mode(
                 "phase": phase_label,
                 "input_tokens": run_res.usage.prompt_tokens,
                 "output_tokens": run_res.usage.completion_tokens,
+                "reasoning_tokens": run_res.usage.reasoning_tokens,
                 "total_tokens": run_res.usage.total_tokens,
                 "elapsed_seconds": elapsed_s,
                 "turns_used": run_res.turns_used,
@@ -739,6 +742,7 @@ def run_evolution_mode(
         "tokens": {
             "input_tokens": total_in_tokens,
             "output_tokens": total_out_tokens,
+            "reasoning_tokens": total_reasoning_tokens,
             "total_tokens": total_in_tokens + total_out_tokens,
         },
         "total_elapsed_seconds": round(total_elapsed_s, 3),
@@ -844,6 +848,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         total_out = (
             static_res["tokens"]["output_tokens"] + flywheel_res["tokens"]["output_tokens"]
         )
+        total_reasoning = static_res["tokens"].get("reasoning_tokens", 0) + flywheel_res[
+            "tokens"
+        ].get("reasoning_tokens", 0)
         summary = {
             "track": TRACK1_NAME,
             "mode": "both",
@@ -853,6 +860,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "tokens_total": {
                 "input_tokens": total_in,
                 "output_tokens": total_out,
+                "reasoning_tokens": total_reasoning,
                 "total_tokens": total_in + total_out,
             },
             "total_elapsed_seconds": round(

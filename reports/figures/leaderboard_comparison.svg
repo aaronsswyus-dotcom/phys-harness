@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 560" width="1220" height="560" role="img" aria-label="phys-harness Leaderboard (v0.1.1): Cross-Model Reasoning Comparison">
+  <defs>
+    <style>text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="2" y="2" width="1216" height="556" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#0F172A">phys-harness Leaderboard (v0.1.1): Cross-Model Reasoning Comparison</text>
+  <text x="32" y="59" font-size="12" fill="#475569">Models evaluated under identical seeds, splits &amp; hard gates: deepseek-chat, deepseek-reasoner | Track 1 (Official nuScenes-mini, 404 .pcd.bin) &amp; Track 2 (Frozen JEPA+SADL)</text>
+  <line x1="28" y1="72" x2="1192" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="32" y="82" width="14" height="12" rx="3" fill="#2563EB"/>
+  <text x="52" y="92" font-size="11.5" font-weight="600" fill="#0F172A">deepseek-chat (v0.1.0 baseline)</text>
+  <rect x="293" y="82" width="14" height="12" rx="3" fill="#7C3AED"/>
+  <text x="313" y="92" font-size="11.5" font-weight="600" fill="#0F172A">deepseek-reasoner (v0.1.1 leaderboard)</text>
+  <text x="68" y="118" font-size="13.5" font-weight="700" fill="#0F172A">A. Track 1 Sealed Hold-out Pass Rate &amp; SO(3) Gauge Barrier</text>
+  <line x1="68" y1="424.0" x2="588" y2="424.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="428.0" text-anchor="end" font-size="10.5" fill="#475569">0%</text>
+  <line x1="68" y1="351.5" x2="588" y2="351.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="355.5" text-anchor="end" font-size="10.5" fill="#475569">25%</text>
+  <line x1="68" y1="279.0" x2="588" y2="279.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="283.0" text-anchor="end" font-size="10.5" fill="#475569">50%</text>
+  <line x1="68" y1="206.5" x2="588" y2="206.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="210.5" text-anchor="end" font-size="10.5" fill="#475569">75%</text>
+  <line x1="68" y1="134.0" x2="588" y2="134.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="138.0" text-anchor="end" font-size="10.5" fill="#475569">100%</text>
+  <line x1="68" y1="134" x2="68" y2="424" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="68" y1="424" x2="588" y2="424" stroke="#64748B" stroke-width="1.2"/>
+  <rect x="88.0" y="230.7" width="42.0" height="193.3" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="109.0" y="223.7" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">4/6</text>
+  <rect x="136.0" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="157.0" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">6/6</text>
+  <text x="133.0" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Hold-out Total</text>
+  <rect x="218.0" y="134.0" width="42.0" height="290.0" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="239.0" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.21px</text>
+  <rect x="266.0" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="287.0" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.22px</text>
+  <text x="263.0" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Regular Unseen</text>
+  <rect x="348.0" y="134.0" width="42.0" height="290.0" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="369.0" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.06deg</text>
+  <rect x="396.0" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="417.0" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.05deg</text>
+  <text x="393.0" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">OOD-Type 1 (Inv)</text>
+  <rect x="478.0" y="420.0" width="42.0" height="4.0" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="499.0" y="413.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">179.98deg</text>
+  <rect x="526.0" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="547.0" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.03deg</text>
+  <text x="523.0" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">OOD-Type 2 (FRD)</text>
+  <rect x="68" y="460" width="520" height="74" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="82" y="480" font-size="11" font-weight="600" fill="#0F172A">deepseek-chat: OOD-Type 2 <tspan fill="#DC2626">LOCKED (0/2)</tspan> | rot=179.98 deg, trans=4.27 mm</text>
+  <text x="82" y="504" font-size="11" font-weight="600" fill="#0F172A">deepseek-reasoner: OOD-Type 2 <tspan fill="#16A34A">PENETRATED (2/2)</tspan> | rot=0.03 deg, trans=3.84 mm</text>
+  <text x="82" y="524" font-size="10" fill="#475569">SO(3) gauge identity: X_cam = R_true * X_flu + t = (R_true * F) * X_frd + t, F = diag(1, -1, -1)</text>
+  <text x="656" y="118" font-size="13.5" font-weight="700" fill="#0F172A">B. Track 2 Recovery, Escalation Safety &amp; Token Budget</text>
+  <line x1="656" y1="424.0" x2="1186" y2="424.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="648" y="428.0" text-anchor="end" font-size="10.5" fill="#475569">0.00</text>
+  <line x1="656" y1="351.5" x2="1186" y2="351.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="648" y="355.5" text-anchor="end" font-size="10.5" fill="#475569">0.25</text>
+  <line x1="656" y1="279.0" x2="1186" y2="279.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="648" y="283.0" text-anchor="end" font-size="10.5" fill="#475569">0.50</text>
+  <line x1="656" y1="206.5" x2="1186" y2="206.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="648" y="210.5" text-anchor="end" font-size="10.5" fill="#475569">0.75</text>
+  <line x1="656" y1="134.0" x2="1186" y2="134.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="648" y="138.0" text-anchor="end" font-size="10.5" fill="#475569">1.00</text>
+  <line x1="656" y1="134" x2="656" y2="424" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="656" y1="424" x2="1186" y2="424" stroke="#64748B" stroke-width="1.2"/>
+  <rect x="677.2" y="271.8" width="42.0" height="152.2" rx="4" fill="#2563EB"/>
+  <text x="698.2" y="264.8" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.525</text>
+  <rect x="725.2" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED"/>
+  <text x="746.2" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">1.000</text>
+  <text x="722.2" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Obs-A Acc</text>
+  <rect x="809.8" y="139.0" width="42.0" height="285.0" rx="4" fill="#2563EB"/>
+  <text x="830.8" y="132.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.983</text>
+  <rect x="857.8" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED"/>
+  <text x="878.8" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">1.007</text>
+  <text x="854.8" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Obs-B eRank Ratio</text>
+  <rect x="942.2" y="155.6" width="42.0" height="268.4" rx="4" fill="#2563EB"/>
+  <text x="963.2" y="148.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.925</text>
+  <rect x="990.2" y="154.1" width="42.0" height="269.9" rx="4" fill="#7C3AED"/>
+  <text x="1011.2" y="147.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">0.931</text>
+  <text x="987.2" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Obs-C Pos R2</text>
+  <rect x="1074.8" y="134.0" width="42.0" height="290.0" rx="4" fill="#2563EB"/>
+  <text x="1095.8" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">3/3</text>
+  <rect x="1122.8" y="134.0" width="42.0" height="290.0" rx="4" fill="#7C3AED"/>
+  <text x="1143.8" y="127.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">3/3</text>
+  <text x="1119.8" y="444" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Dyn Rollback Ratio</text>
+  <rect x="656" y="460" width="530" height="74" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="670" y="480" font-size="11" font-weight="600" fill="#0F172A">deepseek-chat: 1,793,435 tok (reason: 0) | 701.2 s | <tspan fill="#16A34A">Ticket@C3 (120 IDs)</tspan></text>
+  <text x="670" y="504" font-size="11" font-weight="600" fill="#0F172A">deepseek-reasoner: 4,882,264 tok (reason: 405,799) | 2063.6 s | <tspan fill="#16A34A">Ticket@C3 (120 IDs)</tspan></text>
+  <text x="670" y="524" font-size="10" fill="#475569">All models evaluated against bit-exact frozen JEPA+SADL backbone &amp; zero-regression G3 gate</text>
+</svg>

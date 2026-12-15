@@ -280,20 +280,23 @@ class WorkspaceToolBox:
 
 @dataclass(slots=True)
 class TokenUsage:
-    """Accumulated prompt, completion, and total token counts."""
+    """Accumulated prompt, completion, reasoning, and total token counts."""
 
     prompt_tokens: int = 0
     completion_tokens: int = 0
     total_tokens: int = 0
+    reasoning_tokens: int = 0
 
     def add(
         self,
         prompt_tokens: int,
         completion_tokens: int,
         total_tokens: int | None = None,
+        reasoning_tokens: int = 0,
     ) -> None:
         self.prompt_tokens += int(prompt_tokens)
         self.completion_tokens += int(completion_tokens)
+        self.reasoning_tokens += int(reasoning_tokens)
         if total_tokens is not None:
             self.total_tokens += int(total_tokens)
         else:
@@ -311,23 +314,81 @@ class EvolutionRunResult:
     stopped_reason: str = "completed"
 
 
-def _extract_usage(response: Any) -> tuple[int, int, int]:
-    """Extract (prompt_tokens, completion_tokens, total_tokens) from SDK or dict response."""
+def _extract_reasoning_tokens(usage: Any) -> int:
+    """Extract reasoning_tokens from OpenAI-compatible usage payloads (0 if absent)."""
+    if isinstance(usage, dict):
+        details = usage.get("completion_tokens_details")
+        if isinstance(details, dict) and details.get("reasoning_tokens") is not None:
+            return int(details.get("reasoning_tokens") or 0)
+        if usage.get("reasoning_tokens") is not None:
+            return int(usage.get("reasoning_tokens") or 0)
+        return 0
+
+    details = getattr(usage, "completion_tokens_details", None)
+    if details is not None:
+        if isinstance(details, dict) and details.get("reasoning_tokens") is not None:
+            return int(details.get("reasoning_tokens") or 0)
+        rt = getattr(details, "reasoning_tokens", None)
+        if rt is not None:
+            return int(rt or 0)
+
+    rt_direct = getattr(usage, "reasoning_tokens", None)
+    if rt_direct is not None:
+        return int(rt_direct or 0)
+    model_extra = getattr(usage, "model_extra", None)
+    if isinstance(model_extra, dict) and model_extra.get("reasoning_tokens") is not None:
+        return int(model_extra.get("reasoning_tokens") or 0)
+    return 0
+
+
+def _extract_usage(response: Any) -> tuple[int, int, int, int]:
+    """Extract (prompt, completion, total, reasoning) tokens from SDK or dict response."""
     usage = getattr(response, "usage", None)
     if usage is None and isinstance(response, dict):
         usage = response.get("usage")
     if usage is None:
-        return 0, 0, 0
+        return 0, 0, 0, 0
+    reasoning = _extract_reasoning_tokens(usage)
     if isinstance(usage, dict):
         prompt = int(usage.get("prompt_tokens", 0) or 0)
         completion = int(usage.get("completion_tokens", 0) or 0)
         total = int(usage.get("total_tokens", prompt + completion) or (prompt + completion))
-        return prompt, completion, total
+        return prompt, completion, total, reasoning
     prompt = int(getattr(usage, "prompt_tokens", 0) or 0)
     completion = int(getattr(usage, "completion_tokens", 0) or 0)
     total_raw = getattr(usage, "total_tokens", None)
     total = int(total_raw) if total_raw is not None else prompt + completion
-    return prompt, completion, total
+    return prompt, completion, total, reasoning
+
+
+def _extract_reasoning_fields(message: Any) -> dict[str, Any]:
+    """Preserve provider reasoning fields (e.g. reasoning_content) on assistant messages."""
+    extra_fields: dict[str, Any] = {}
+    model_extra = getattr(message, "model_extra", None)
+    for field_name in ("reasoning_content", "reasoning"):
+        val: Any = None
+        if isinstance(message, dict):
+            val = message.get(field_name)
+        else:
+            val = getattr(message, field_name, None)
+            if val is None and isinstance(model_extra, dict):
+                val = model_extra.get(field_name)
+        if val is not None:
+            extra_fields[field_name] = val
+    return extra_fields
+
+
+def _is_temperature_unsupported_error(exc: Exception) -> bool:
+    """Detect HTTP 400 errors caused by reasoning models rejecting the temperature parameter."""
+    status_code = getattr(exc, "status_code", None)
+    msg = str(exc).lower()
+    is_bad_request = (
+        status_code == 400
+        or type(exc).__name__ == "BadRequestError"
+        or "error code: 400" in msg
+        or "status 400" in msg
+    )
+    return is_bad_request and "temperature" in msg
 
 
 class OpenAICompatEvolver:
@@ -343,11 +404,13 @@ class OpenAICompatEvolver:
         base_url: str | None = None,
         max_turns: int = 8,
         temperature: float = 0.2,
+        omit_temperature: bool = False,
     ) -> None:
         self.toolbox = toolbox
         self.model = model or os.environ.get("PHYS_HARNESS_MODEL", "deepseek-chat")
         self.max_turns = max_turns
         self.temperature = temperature
+        self.omit_temperature = omit_temperature
         self._client = client
         self._api_key = api_key
         self._base_url = base_url
@@ -384,16 +447,29 @@ class OpenAICompatEvolver:
         usage = TokenUsage()
         tool_calls_log: list[dict[str, Any]] = []
         last_content = ""
+        drop_temperature = self.omit_temperature
 
         for turn in range(1, self.max_turns + 1):
-            response = client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                tools=tools,
-                temperature=self.temperature,
-            )
-            prompt_t, completion_t, total_t = _extract_usage(response)
-            usage.add(prompt_t, completion_t, total_t)
+            request_kwargs: dict[str, Any] = {
+                "model": self.model,
+                "messages": messages,
+                "tools": tools,
+            }
+            if not drop_temperature:
+                request_kwargs["temperature"] = self.temperature
+
+            try:
+                response = client.chat.completions.create(**request_kwargs)
+            except Exception as exc:  # noqa: BLE001
+                if not drop_temperature and _is_temperature_unsupported_error(exc):
+                    drop_temperature = True
+                    request_kwargs.pop("temperature", None)
+                    response = client.chat.completions.create(**request_kwargs)
+                else:
+                    raise
+
+            prompt_t, completion_t, total_t, reasoning_t = _extract_usage(response)
+            usage.add(prompt_t, completion_t, total_t, reasoning_tokens=reasoning_t)
 
             choice = response.choices[0]
             message = choice.message
@@ -422,13 +498,13 @@ class OpenAICompatEvolver:
                         },
                     }
                 )
-            messages.append(
-                {
-                    "role": "assistant",
-                    "content": content,
-                    "tool_calls": assistant_tool_calls_payload,
-                }
-            )
+            assistant_message_payload: dict[str, Any] = {
+                "role": "assistant",
+                "content": content,
+                "tool_calls": assistant_tool_calls_payload,
+            }
+            assistant_message_payload.update(_extract_reasoning_fields(message))
+            messages.append(assistant_message_payload)
 
             for tc in tool_calls:
                 fn_name = tc.function.name
