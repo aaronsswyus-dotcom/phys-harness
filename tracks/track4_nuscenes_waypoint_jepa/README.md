@@ -1,14 +1,36 @@
-# Track 4 (Lane C): `nuScenes-mini` Geometric Exoskeleton × Waypoint-Intent JEPA Convergence
+# Track 4 (Lane C): `nuScenes-mini` Geometric Exoskeleton × Waypoint-Intent JEPA
 
-**Plugin Scaffold (`v0.3.0-kernel`)** — Isolated lane converging Track 1's multi-sensor geometric calibration exoskeleton (`nuScenes v1.0-mini`) with an autonomous-driving waypoint-intent JEPA planner governed by Dual-RSI.
+Autonomous-driving convergence prototype combining a multi-sensor geometric calibration exoskeleton (`nuScenes v1.0-mini`) with an ego-waypoint intent JEPA planner governed by Dual-RSI (`phys_harness` `v0.3.0-kernel`).
 
-## Kernel Contract Mapping
+## Architecture Overview
 
-| Kernel Interface | Track 4 Plugin Responsibility |
-| :--- | :--- |
-| `IntentPolicyAdapter` | Encodes calibrated multi-sensor ego observations into `latent_z`, maps navigation route / target waypoints into abstract `intent_m`, and exposes `Direct` trajectory prediction alongside `Guarded` forward-model verified fallback with strict `validate_causal_history()` enforcement. |
-| `BlindDualRSIRouter` | Distinguishes calibration/sensor-frame corruption (triggering `HarnessRepairTicket` for outer geometric/photometric exoskeleton repair) from road-friction / vehicle-dynamics shifts (triggering `EscalationTicket` for inner planner adaptation). |
-| `EvolvableSlowLoopExecutor` | Applies gated `SlowLoopRecipe` inner-model updates on leak-checked scene-disjoint escalation queues with `WeightGate` zero-regression verification and SHA-256 checkpoint re-freezing. |
-| `LatencyGate` & `FuzzSafetyGate` | Enforces real-time perception-to-planning `G_latency` budgets and `G_fuzz_safety` resilience against corrupted point clouds, NaN calibration fields, and empty frames. |
+| Module | Kernel Contract | Responsibility |
+| :--- | :--- | :--- |
+| `data_pipeline.py` | Zero-leakage 4-pool `scene_token` split | Parses official `v1.0-mini/` JSON tables (`scene`, `sample`, `sample_data`, `ego_pose`, `calibrated_sensor`, `sensor`) and real `LIDAR_TOP/*.pcd.bin` point clouds (strict hard validation, zero silent fallback). Builds ego-local causal history $a_{t-H:t-1}$, lookahead navigation waypoint intent $m_t^{\text{nav}}$, BEV sector features, and three long-tail perturbations (`Geo-FRD-Flip`, `Geo-Extrinsic-Yaw-Drift`, `Veh-Dyn-Understeer`). |
+| `adapter.py` | `IntentPolicyAdapter` | `NuScenesWaypointJEPAAdapter`: encodes BEV + kinematics with SADL $k / q$ telemetry, builds waypoint intent without target camera images $z_g$, enforces `validate_causal_history()`, provides `predict_direct()` and forward-verified `predict_guarded(num_candidates=32)`, SHA-256 weight fingerprinting, and modular `WetDynamicsResidualBranch`. |
+| `baseline_harness.py` | `HarnessAuditor`, `LatencyGate`, `FuzzSafetyGate` | Unprotected pass-through baseline vs. production geometric exoskeleton performing $SO(3)$ `FRD -> FLU` rectification, physical/MAD impulse outlier filtering, extrinsic yaw drift restoration, and fuzz-safe numerical sanitization (`p95 <= 5.0 ms`). |
+| `verifier.py` | `TwoStageHardGateVerifier`, `LatencyGate`, `FuzzSafetyGate` | Evaluates `ADE` (m), `FDE` (m), `lane_safety_rate`, `G_latency`, `G_fuzz_safety`, and sealed `Pool 1` `ID Hold-out` zero-regression checks. |
+| `slow_loop.py` | `EvolvableSlowLoopExecutor` | `Track4WaypointSlowLoopExecutor`: compares aggressive `naive_no_replay` (rejected by `WeightGate` & atomically rolled back to `sha256_v1`) against `controlled_residual` (frozen `v1` base + Pool-2/Pool-0 residual branch promoted to `sha256_v2`). |
+| `run_benchmark.py` | `BlindDualRSIRouter` | End-to-end closed-loop demonstration validating zero-retrain geometric recovery (Stage A) and blind `Guarded` fallback + slow-loop `v2` evolution + blind Bayesian hold-out routing (Stage B). |
 
-> Status: Scaffold registered under `v0.3.0-kernel`. All `cv2` / `nuScenes` / driving-specific code stays strictly inside `tracks/track4_nuscenes_waypoint_jepa/` and never enters `phys_harness/`.
+## Quick Start
+
+### 1. Fast Offline Fixture Dry-Run (`< 2 s`)
+
+```bash
+python -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --use-fixture --mode dry-run
+```
+
+### 2. Real `nuScenes-mini` (10 Scenes + 404 `.pcd.bin`) Dry-Run
+
+```bash
+python -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --data-root data/nuscenes_mini --mode dry-run
+```
+
+Artifacts (`track4_benchmark_report.json`, `harness_repair_tickets.json`, `escalation_ticket.json`, `weight_transition_ledger.json`) are saved under `.run_workspace_track4/`.
+
+### 3. Unit Tests (`< 15 s`)
+
+```bash
+pytest tests/test_track4_nuscenes_waypoint_jepa.py -v --durations=0
+```
