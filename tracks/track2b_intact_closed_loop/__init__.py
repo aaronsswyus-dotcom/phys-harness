@@ -17,6 +17,11 @@ from tracks.track2b_intact_closed_loop.env import (
     StepObservation,
     build_four_pool_dataset,
 )
+from tracks.track2b_intact_closed_loop.live_dual_rsi import (
+    AdversarialMockSlowLoopEvolver,
+    ReasoningLLMSlowLoopEvolver,
+    Track2BLiveDualRSIPipeline,
+)
 from tracks.track2b_intact_closed_loop.slow_loop import (
     IntactEvolvableSlowLoopExecutor,
     default_evolution_recipes,
@@ -41,6 +46,7 @@ KERNEL_CONTRACTS = (
 )
 
 __all__ = [
+    "AdversarialMockSlowLoopEvolver",
     "ClosedLoopVerifier",
     "EPISODE_HORIZON",
     "EpisodeRolloutResult",
@@ -54,8 +60,10 @@ __all__ = [
     "LightweightIntactSADLAdapter",
     "ObstacleSpec",
     "ProductionGateSummary",
+    "ReasoningLLMSlowLoopEvolver",
     "StepObservation",
     "TRACK_ID",
+    "Track2BLiveDualRSIPipeline",
     "U_MAX",
     "build_four_pool_dataset",
     "default_evolution_recipes",

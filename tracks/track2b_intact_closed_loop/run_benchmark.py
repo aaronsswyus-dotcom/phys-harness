@@ -37,6 +37,11 @@ from phys_harness.protocol import EscalationTicket
 from tracks.track2b_intact_closed_loop import baseline_harness
 from tracks.track2b_intact_closed_loop.adapter import train_frozen_v1_adapter
 from tracks.track2b_intact_closed_loop.env import FourPoolDataset, build_four_pool_dataset
+from tracks.track2b_intact_closed_loop.live_dual_rsi import (
+    AdversarialMockSlowLoopEvolver,
+    ReasoningLLMSlowLoopEvolver,
+    Track2BLiveDualRSIPipeline,
+)
 from tracks.track2b_intact_closed_loop.slow_loop import (
     IntactEvolvableSlowLoopExecutor,
     default_evolution_recipes,
@@ -437,27 +442,99 @@ def _print_summary(summary: dict[str, Any]) -> None:
         )
 
 
+def _print_live_dual_rsi_summary(summary: dict[str, Any]) -> None:
+    print(
+        f"=== Track 2B (Lane A) Live Dual-RSI ({summary['mode']}, "
+        f"{summary['elapsed_seconds']}s) ==="
+    )
+    print(
+        f"sha256_v1: {summary['sha256_v1'][:16]}...  ->  "
+        f"sha256_final: {summary['sha256_final'][:16]}... "
+        f"(promoted={summary['promoted']}, round={summary['promoted_round']})"
+    )
+    evo = summary["stage4_live_slow_loop_evolution"]
+    print("[Stage 4: Live Slow-Loop Code Evolution Rounds]")
+    for rnd in evo["rounds"]:
+        status = "ACCEPTED" if rnd["accepted"] else f"REJECTED({rnd['failure_stage']})"
+        print(
+            f"  - Round {rnd['round_index']}: {status:<28s} | "
+            f"ast={rnd['ast_passed']} | w_chg={rnd['weight_changed']} | "
+            f"dual_rb={rnd['dual_rolled_back']} | tag={rnd['git_tag']} | "
+            f"code_sha={rnd['policy_code_sha256'][:10]}..."
+        )
+    print("[Stage 5: Single-Unlock Sealed Blind Hold-out Suites]")
+    for label, row in summary["stage5_sealed_blind_holdout_suites"].items():
+        print(
+            f"  - {label:<14s}: goal={row['goal_success_rate']:.2%}, "
+            f"col={row['collision_rate']:.2%}, dist={row['mean_final_dist']:.3f}, "
+            f"max_conv_step={row['max_branch_converged_step']}, "
+            f"dom@3={row['dominant_branch_at_step3']}"
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Track 2B (Lane A): Pure-CPU INTACT+SADL closed-loop Dual-RSI benchmark."
     )
     parser.add_argument(
         "--mode",
-        choices=("dry-run",),
+        choices=("dry-run", "dry-run-live-rsi", "live-dual-rsi"),
         default="dry-run",
-        help="Execution mode (zero-API deterministic CPU dry-run).",
+        help=(
+            "Execution mode: 'dry-run' (v0.3.0 zero-API), 'dry-run-live-rsi' "
+            "(v0.4.0 zero-API adversarial mock slow-loop code evolution), or "
+            "'live-dual-rsi' (live OpenAI-compatible reasoning LLM slow-loop evolution)."
+        ),
     )
     parser.add_argument(
         "--workspace",
         type=Path,
-        default=Path(".run_workspace_track2b"),
-        help="Output directory for dry-run artifacts.",
+        default=None,
+        help="Output directory for run artifacts (defaults by mode).",
     )
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--max-rounds", type=int, default=4)
+    parser.add_argument("--model", type=str, default=None)
+    parser.add_argument("--base-url", type=str, default=None)
+    parser.add_argument("--api-key", type=str, default=None)
+    parser.add_argument(
+        "--no-dotenv",
+        action="store_true",
+        help="Do not load .env automatically (useful for strict environment isolation).",
+    )
     args = parser.parse_args(argv)
 
-    summary = run_dry_run_benchmark(workspace_dir=args.workspace, seed=args.seed)
-    _print_summary(summary)
+    if args.mode == "dry-run":
+        ws = args.workspace or Path(".run_workspace_track2b")
+        summary = run_dry_run_benchmark(workspace_dir=ws, seed=args.seed)
+        _print_summary(summary)
+        return 0
+
+    ws = args.workspace or Path(".run_workspace_track2b_live")
+    pipeline = Track2BLiveDualRSIPipeline(workspace_dir=ws, seed=args.seed)
+
+    if args.mode == "dry-run-live-rsi":
+        summary = pipeline.run(
+            policy_generator=AdversarialMockSlowLoopEvolver(),
+            mode_label="dry-run-live-rsi",
+            max_rounds=args.max_rounds,
+        )
+        _print_live_dual_rsi_summary(summary)
+        return 0
+
+    # --mode live-dual-rsi: strictly requires real LLM credentials (no silent mock fallback).
+    llm_evolver = ReasoningLLMSlowLoopEvolver(
+        model=args.model,
+        api_key=args.api_key,
+        base_url=args.base_url,
+        load_dotenv=not args.no_dotenv,
+    )
+    summary = pipeline.run(
+        policy_generator=llm_evolver,
+        mode_label="live-dual-rsi",
+        max_rounds=args.max_rounds,
+    )
+    _print_live_dual_rsi_summary(summary)
     return 0
 
 
