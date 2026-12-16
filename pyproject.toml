@@ -29,6 +29,13 @@ track1 = [
 track2 = [
     "torch>=2.2",
 ]
+track5 = [
+    "rdkit",
+]
+track5-foundation = [
+    "torch>=2.2",
+    "transformers",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
