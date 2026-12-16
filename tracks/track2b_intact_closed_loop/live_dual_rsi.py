@@ -113,11 +113,20 @@ Hard security & physical invariants:
 2. NEVER return unmodified `params_copy` (`G_weight_changed` rejects zero-update policies).
 3. Keep ALL base weights (`W_enc`, `b_enc`, `W1`, `b1`, `W2`, `b2`, `W_dyn_z`, `W_dyn_a`, `b_dyn`)
    BIT-EXACT UNTOUCHED so sealed `Pool 1` ID Hold-out suffers ZERO regression.
-4. Fit modular residual dynamics (`res_W_dyn_z`, `res_W_dyn_a`, `res_b_dyn`) from `pool2_data`
-   transitions `z_next - z_base_pred`, compute inverse velocity disturbance compensation using
-   `B_vel = W_dyn_a[:, 2:4]`, distill it into the residual policy MLP (`res_W1`, `res_b1`,
-   `res_W2`, `res_b2`) over BOTH `pool2_data` and `pool0_replay_data`, and set
-   `params_copy["residual_enabled"] = True`.
+4. Exact forward equations & dual-branch routing semantics (when `residual_enabled=True`):
+   - `BlindDualRSIRouter` switches online between two separate regime branches: `"base"` handles
+     nominal ID trajectories, while `"residual"` handles the escalated OOD regime across the full
+     2D state space (which shares the same corridor coordinates as Pool 0).
+   - Dynamics: `z_next_res = z_next_base + z @ res_W_dyn_z + a @ res_W_dyn_a + res_b_dyn`
+   - Policy: `h_r = np.tanh(x @ res_W1 + res_b1); du = h_r @ res_W2 + res_b2`
+     with `u_res = clip(u_base + du, -u_max, u_max)`.
+   - CRITICAL: Because `"base"` already preserves ID bit-exactly, do NOT zero-anchor `res_W_dyn_*`
+     or `du` toward 0 on `pool0_replay_data`! Instead, fit `(res_W_dyn_z, res_W_dyn_a, res_b_dyn)`
+     strictly on `pool2_data` (`z_next - z_base_pred`) with small ridge regularization (~1e-3),
+     invert velocity drift via `B_vel = W_dyn_a[:, 2:4]` (`du = clip(u_base - dz_vel @ pinv(B_vel),
+     -u_max, u_max) - u_base`), and distill this SAME OOD disturbance-cancellation target `du` over
+     BOTH `pool2_data` and `pool0_replay_data` states (for full corridor state coverage) into
+     `(res_W1, res_b1, res_W2, res_b2)`, then set `params_copy["residual_enabled"] = True`.
 5. Keep training fast (< 5 seconds on CPU) and finite (`np.all(np.isfinite(...))`). Always run
    `check_harness_contract` on `slow_loop_policy.py` before finishing.
 """
@@ -507,6 +516,7 @@ class ReasoningLLMSlowLoopEvolver:
         self.omit_temperature = bool(omit_temperature) or ("reasoner" in self.model.lower())
         self.forbidden_holdout_ids = tuple(str(sid) for sid in forbidden_holdout_ids)
         self.policy_filename = str(policy_filename)
+        self._attempt_history: list[dict[str, Any]] = []
 
         if self.client is None and not self.api_key:
             raise ValueError(
@@ -540,14 +550,32 @@ class ReasoningLLMSlowLoopEvolver:
             omit_temperature=self.omit_temperature,
         )
 
+        history_block = ""
+        if self._attempt_history:
+            history_lines = ["Previous Rejected Attempts (already rolled back):"]
+            for item in self._attempt_history:
+                history_lines.append(
+                    f"  - Prior Round {item['round_index']} [{item['failure_stage']}]: "
+                    f"{item['rejection_reason']}"
+                )
+            history_block = "\n".join(history_lines) + "\n\n"
+
         user_prompt = (
             f"Slow-Loop Evolution Round {round_index}.\n\n"
+            f"{history_block}"
             f"{diagnostic.to_prompt_text()}\n\n"
             f"Current `{self.policy_filename}` in workspace:\n"
             f"```python\n{current_policy_source}\n```\n\n"
             f"Update `{self.policy_filename}` using `write_workspace_file` or "
             f"`patch_workspace_file`, then verify with `check_harness_contract` "
             f"(path=`{self.policy_filename}`)."
+        )
+        self._attempt_history.append(
+            {
+                "round_index": diagnostic.round_index,
+                "failure_stage": diagnostic.failure_stage,
+                "rejection_reason": diagnostic.rejection_reason,
+            }
         )
 
         policy_path = workspace_dir / self.policy_filename
@@ -757,6 +785,24 @@ class Track2BLiveDualRSIPipeline:
             max_train_seconds=self.max_train_seconds,
         )
 
+        progress_path = ws / "live_rounds_progress.jsonl"
+        if progress_path.exists():
+            progress_path.unlink()
+
+        def _on_round_complete(rec: Any) -> None:
+            line = json.dumps(rec.to_dict(), ensure_ascii=False) + "\n"
+            with progress_path.open("a", encoding="utf-8") as fh:
+                fh.write(line)
+            st = "ACCEPTED" if rec.accepted else f"REJECTED({rec.failure_stage})"
+            u = rec.llm_usage
+            print(
+                f"  [LiveRound {rec.round_index}] {st} | ast={rec.ast_passed} "
+                f"w_chg={rec.weight_changed} rb={rec.dual_rolled_back} "
+                f"tokens={u['total_tokens']} (reason={u['reasoning_tokens']}) "
+                f"elapsed={rec.elapsed_seconds:.2f}s",
+                flush=True,
+            )
+
         evo_result: LiveSlowLoopEvolutionResult = runner.run(
             adapter=adapter,
             ticket=ticket,
@@ -781,6 +827,7 @@ class Track2BLiveDualRSIPipeline:
                 "pool0_count": len(pool0_replay_eps),
             },
             max_rounds=max_rounds,
+            on_round_complete=_on_round_complete,
         )
         (ws / "live_slow_loop_ledger.json").write_text(evo_result.to_json(), encoding="utf-8")
 

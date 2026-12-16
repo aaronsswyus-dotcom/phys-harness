@@ -813,6 +813,7 @@ class LiveSlowLoopEvolutionRunner:
         telemetry_summary: dict[str, Any] | None = None,
         data_counts: dict[str, int] | None = None,
         max_rounds: int = 4,
+        on_round_complete: Callable[[DualRSIRoundRecord], None] | None = None,
     ) -> LiveSlowLoopEvolutionResult:
         """Execute Round-0 baseline check followed by up to ``max_rounds`` evolution rounds."""
         if max_rounds < 0:
@@ -900,6 +901,8 @@ class LiveSlowLoopEvolutionRunner:
             llm_usage=_normalize_usage(None),
         )
         rounds.append(rec0)
+        if on_round_complete is not None:
+            on_round_complete(rec0)
         if rec0.accepted:
             promoted = True
             promoted_round = 0
@@ -944,6 +947,8 @@ class LiveSlowLoopEvolutionRunner:
                     llm_usage=round_usage,
                 )
                 rounds.append(rec)
+                if on_round_complete is not None:
+                    on_round_complete(rec)
                 if rec.accepted:
                     promoted = True
                     promoted_round = r_idx

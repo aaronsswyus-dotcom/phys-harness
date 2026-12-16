@@ -541,3 +541,101 @@ def test_live_dual_rsi_strictly_fails_without_api_key_no_silent_mock_fallback(
                 str(tmp_path / "ws_no_key"),
             ]
         )
+
+
+def test_reasoning_evolver_attempt_history_and_round_callback(tmp_path: Path) -> None:
+    """Verify cross-round attempt_history injection and on_round_complete callback (zero API)."""
+    captured_prompts: list[str] = []
+
+    class _FakeMsg:
+        def __init__(self, content: str) -> None:
+            self.content = content
+            self.tool_calls = []
+
+    class _FakeChoice:
+        def __init__(self, content: str) -> None:
+            self.message = _FakeMsg(content)
+
+    class _FakeResp:
+        def __init__(self, content: str) -> None:
+            self.choices = [_FakeChoice(content)]
+            self.usage = {
+                "prompt_tokens": 20,
+                "completion_tokens": 10,
+                "total_tokens": 30,
+                "completion_tokens_details": {"reasoning_tokens": 7},
+            }
+
+    class _FakeCompletions:
+        def create(self, **kwargs: Any) -> _FakeResp:
+            user_msg = kwargs["messages"][-1]["content"]
+            captured_prompts.append(user_msg)
+            if len(captured_prompts) == 1:
+                # Round 1: returns lazy no-op -> rejected by G_weight_changed.
+                code = (
+                    "```python\n"
+                    "def evolve_slow_loop_update(params_copy, d2, d0, ctx):\n"
+                    "    return params_copy\n"
+                    "```\n"
+                )
+            else:
+                # Round 2: returns compliant update -> promoted.
+                code = (
+                    "```python\n"
+                    "import numpy as np\n"
+                    "def evolve_slow_loop_update(params_copy, d2, d0, ctx):\n"
+                    "    params_copy['res_w'] = np.array([0.5, 0.5], dtype=np.float32)\n"
+                    "    return params_copy\n"
+                    "```\n"
+                )
+            return _FakeResp(code)
+
+    class _FakeClient:
+        def __init__(self) -> None:
+            self.chat = type("Chat", (), {"completions": _FakeCompletions()})()
+
+    ws = tmp_path / "cb_ws"
+    ws.mkdir()
+    baseline = (
+        "import numpy as np\n"
+        "def evolve_slow_loop_update(params_copy, d2, d0, ctx):\n"
+        "    params_copy['base_w'] = np.array([0.2, 0.2], dtype=np.float32)\n"
+        "    return params_copy\n"
+    )
+    (ws / "slow_loop_policy.py").write_text(baseline, encoding="utf-8")
+
+    evolver = ReasoningLLMSlowLoopEvolver(
+        model="deepseek-reasoner",
+        client=_FakeClient(),
+        forbidden_holdout_ids=["pool1_ho_01"],
+        load_dotenv=False,
+    )
+    adapter = _MiniDualAdapter()
+    runner = LiveSlowLoopEvolutionRunner(
+        track_name="mini_dual_track",
+        git_gate=_FastFileSnapshotGitGate(ws),  # type: ignore[arg-type]
+        slow_loop_executor=_MiniSlowExecutor(),
+        extract_params_fn=_extract_mini,
+        apply_params_fn=_apply_mini,
+        parameter_schema={"base_w": [2], "res_w": [2]},
+    )
+
+    callback_stages: list[tuple[int, str]] = []
+    res = runner.run(
+        adapter=adapter,
+        ticket=_make_mini_ticket(),
+        policy_generator=evolver,
+        forbidden_holdout_ids=["pool1_ho_01", "pool3_ho_01"],
+        pool2_data={},
+        pool0_replay_data={},
+        max_rounds=2,
+        on_round_complete=lambda rec: callback_stages.append((rec.round_index, rec.failure_stage)),
+    )
+    assert res.promoted is True
+    assert res.promoted_round == 2
+    assert callback_stages == [(0, "weight_gate"), (1, "weight_unchanged"), (2, "accepted")]
+    assert len(captured_prompts) == 2
+    assert "Previous Rejected Attempts" in captured_prompts[1]
+    assert "G_weight_changed" in captured_prompts[1]
+    assert res.total_llm_usage["reasoning_tokens"] == 14
+
