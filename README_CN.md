@@ -3,9 +3,9 @@
 **[English](README.md) | [中文](README_CN.md)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.3.0-7C3AED.svg)](reports/v030_sun_jepa_report.md)
+[![Release](https://img.shields.io/badge/Release-v0.4.0-7C3AED.svg)](reports/v040_live_dual_rsi_report.md)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-71_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-78_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -54,6 +54,35 @@ flowchart TD
         KeepOuter --> Evolver
     end
 ```
+
+---
+
+## 版本演进里程碑（`v0.1.0 → v0.4.0`）
+
+| 版本 | 核心架构突破 | 关键实证指标 | 完整报告 |
+| :--- | :--- | :--- | :--- |
+| **`v0.1.0`** | 净室外环 Harness RSI + 快慢正交升级协议 | Track 1 `4/6`（`0.214 px` / `4.56 mm`）；Track 2 `Obs-B` $e\mathrm{Rank}$ `0.18 → 0.98`，`Dyn-OOD` 签发工单 | [Track 1](reports/track1_report.md) · [Track 2](reports/track2_report.md) |
+| **`v0.1.1`** | 跨模型推理横评榜单（`deepseek-reasoner`） | 击穿 Track 1 `FRD` 180° $SO(3)$ 势垒（`6/6`，`0.03°` / `3.84 mm`）；Track 2 `Obs-A` `1.0000` | [横评榜单](reports/leaderboard.md) |
+| **`v0.2.0`** | 受控慢环执行器与新一代 SHA-256 重冻结 | `naive_no_replay` 拒收回滚 `v1`；`controlled_slow_loop` 晋级 `v2`（MSE `-78.7%`，ID 退化 `0.0000`） | [闭环报告](reports/track2_closed_loop_report.md) |
+| **`v0.3.0`** | 领域无关 SUN-JEPA 内核与三线盲态双 RSI | 纯标准库 + `numpy` 内核；Track 2B `100%` 盲态到达、Track 3 `97.6%` 挽回、Track 4 真实 `nuScenes` 湿滑 `98.5%` 安全 | [v0.3.0 报告](reports/v030_sun_jepa_report.md) |
+| **`v0.4.0`** | **Live Dual-RSI：推理模型自主编写慢环演化代码** | `deepseek-reasoner` 自主生成 `slow_loop_policy.py` → 首轮晋级 `sha256_v2`（4/4 密封盲态 `100%` 到达 / `0%` 碰撞） | [v0.4.0 报告](reports/v040_live_dual_rsi_report.md) |
+
+---
+
+## v0.4.0：Live Dual-RSI — 推理模型驱动的慢环代码自进化
+
+`v0.4.0` 通过零重依赖内核模块 [`phys_harness/slow_loop_evolver.py`](phys_harness/slow_loop_evolver.py)（`SlowLoopCodeAuditor`、`SlowLoopDiagnosticReport`、`LiveSlowLoopEvolutionRunner`），将内环权重更新从人工预置配方跃迁至**真实推理模型自主编写慢环训练代码（`slow_loop_policy.py`）**。每一轮候选策略均须串联通过四道宿主独占硬门控（`G_ast_slow_loop` → `G_train_budget` → `G_weight_changed` → `WeightGate`），任一失败即触发**权重与 Git 代码双态锁步原子回滚**。完整技术报告：[reports/v040_live_dual_rsi_report.md](reports/v040_live_dual_rsi_report.md)（实盘归档 JSON：[reports/track2b_live_dual_rsi_results.json](reports/track2b_live_dual_rsi_results.json)）。
+
+| `deepseek-reasoner` 实盘对照（`Track 2B`） | 演化轮次 | 生效 SHA-256 | `Pool 1` ID（`n = 8`） | `Pool 2` OOD（`n = 6`） | 密封 `Pool 3 Dyn-OOD`（到达 / 碰撞 / Guarded） | Token（推理）与墙钟耗时 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Round 0 基线**（无回放覆写基座） | `R0` | `6c5b7614...`（`v1` 回滚） | `0/8` *(灾难性遗忘)* | `0/6`（`83.3%` 碰撞） | *(被拦并双态原子回滚)* | `0`（`0`）· `0.96 s` CPU |
+| **首轮诊断实盘**（未阐明双分支路由） | `R1 – R3` | `6c5b7614...`（`v1` 回滚） | **`8/8`**（`100%`） | `2/6 – 3/6`（`33 – 67%` 碰撞） | `83.33%` / `0.00%` / `94.44%`（`90` 工单） | `558,819`（`81,440`）· `373.4 s` |
+| **晋级实盘**（补齐双分支契约 + 历史） | **`R1`** | **`47ed7efb...`（`v2`）** | **`8/8`**（`0.9780`） | **`6/6`**（`0.9550`，`5.56%` Guarded） | **`100.00%` / `0.00%` / `5.56%`（`0` 工单）** | **`338,733`**（`36,422`）· `159.6 s` |
+
+- **推理模型自主涌现的第一性原理优化**：Round 1 中 `deepseek-reasoner` 独立合成 `558` 行纯 NumPy 慢环策略（`c733935a5d...`，纯 CPU 仅耗时 `1.022 s`），自主设计了动作环谱半径 $\rho < 0.5$ 自洽精修、3 次确定性重启 Adam + 输出层加权岭回归闭式重拟合与走廊状态抖动增强，在单次解锁的 4 项密封盲态 Hold-out（`ID`、`Obs-Visual`、`Obs-Actuator`、`Dyn-OOD`）上全数取得 **`100.00%` 到达率、`0.00%` 碰撞率与 1 步贝叶斯收敛**。
+- **异步控制与演化边界**：车端/具身毫秒级主控以 **`0.196 ms` p95**（`G_latency <= 5.0 ms`）运行并依靠 `Direct → Guarded` 瞬时零碰撞兜底；而推理模型慢环代码综合耗时 `159.6 s`、消耗 `338.7k` Tokens，实证确立了 Live Dual-RSI 必须部署为**消费零泄露 `EscalationTicket` 队列的低频异步后台管线**。
+
+![v0.4.0 Live Dual-RSI 架构、deepseek-reasoner 实盘对照与密封盲态终测](reports/figures/v040_live_dual_rsi.svg)
 
 ---
 
@@ -158,7 +187,7 @@ flowchart TD
 
 ## 5 分钟快速上手与复现指南
 
-### 1. 安装与运行 71 项零 API 单元测试（Windows PowerShell / 纯 CPU）
+### 1. 安装与运行 78 项零 API 单元测试（Windows PowerShell / 纯 CPU）
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -192,7 +221,11 @@ $env:PYTHONUTF8 = "1"
 .\.venv\Scripts\python.exe -m tracks.track3_sim2real_intact.run_benchmark --backend mock --mode dry-run
 .\.venv\Scripts\python.exe -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --data-root data/nuscenes_mini --mode dry-run
 
-# 零 API 一键重绘全部 5 张核心及 v0.3.0 矢量图
+# v0.4.0 Live Dual-RSI：零 API 四轮对抗攻防干跑与真实 deepseek-reasoner 慢环自进化
+.\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode dry-run-live-rsi
+.\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode live-dual-rsi --model deepseek-reasoner --max-rounds 2
+
+# 零 API 一键重绘全部 6 张核心及 v0.3.0 / v0.4.0 矢量图
 .\.venv\Scripts\python.exe scripts/generate_figures.py
 
 # 运行标准化跨模型横评（或加 --skip-run 零 API 重建 reports/leaderboard.*）

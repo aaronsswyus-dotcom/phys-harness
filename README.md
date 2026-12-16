@@ -3,9 +3,9 @@
 **[English](README.md) | [中文](README_CN.md)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.3.0-7C3AED.svg)](reports/v030_sun_jepa_report.md)
+[![Release](https://img.shields.io/badge/Release-v0.4.0-7C3AED.svg)](reports/v040_live_dual_rsi_report.md)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-71_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-78_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -54,6 +54,35 @@ flowchart TD
         KeepOuter --> Evolver
     end
 ```
+
+---
+
+## Release Evolution (`v0.1.0 → v0.4.0`)
+
+| Release | Core Milestone | Key Verified Result | Primary Report |
+| :--- | :--- | :--- | :--- |
+| **`v0.1.0`** | Clean-room Outer Harness RSI + Fast–Slow Escalation Protocol | Track 1 `4/6` (`0.214 px` / `4.56 mm`); Track 2 `Obs-B` $e\mathrm{Rank}$ `0.18 → 0.98`, `Dyn-OOD` `EscalationTicket` | [Track 1](reports/track1_report.md) · [Track 2](reports/track2_report.md) |
+| **`v0.1.1`** | Cross-Model Reasoning Leaderboard (`deepseek-reasoner`) | Track 1 `FRD` 180° $SO(3)$ barrier penetrated (`6/6`, `0.03°` / `3.84 mm`); Track 2 `Obs-A` `1.0000` | [Leaderboard](reports/leaderboard.md) |
+| **`v0.2.0`** | Gated Slow-Loop Executor & SHA-256 Re-Freeze | `naive_no_replay` rejected/rolled back (`v1`); `controlled_slow_loop` promoted (`v2`, `-78.7%` MSE, `0.0000` ID reg) | [Closed Loop](reports/track2_closed_loop_report.md) |
+| **`v0.3.0`** | Domain-Agnostic SUN-JEPA Kernel & 3-Lane Blind Dual-RSI | Pure stdlib + `numpy` kernel; Track 2B `100%` blind goal, Track 3 `97.6%` interface recovery, Track 4 real `nuScenes` `98.5%` wet safety | [v0.3.0 Report](reports/v030_sun_jepa_report.md) |
+| **`v0.4.0`** | **Live Dual-RSI: Reasoning-Model Slow-Loop Code Evolution** | `deepseek-reasoner` autonomously synthesizes `slow_loop_policy.py` → Round-1 `sha256_v2` promotion (`4/4` sealed blind `100%` goal / `0%` col) | [v0.4.0 Report](reports/v040_live_dual_rsi_report.md) |
+
+---
+
+## v0.4.0: Live Dual-RSI — Autonomous Slow-Loop Code Evolution with Reasoning Models
+
+`v0.4.0` upgrades inner-loop weight evolution from human-authored recipes to **autonomous reasoning-model code synthesis** via [`phys_harness/slow_loop_evolver.py`](phys_harness/slow_loop_evolver.py) (`SlowLoopCodeAuditor`, `SlowLoopDiagnosticReport`, `LiveSlowLoopEvolutionRunner`, pure Python stdlib + `numpy`). Every candidate `slow_loop_policy.py` faces four host-exclusive serial hard gates (`G_ast_slow_loop` → `G_train_budget` → `G_weight_changed` → `WeightGate`) with **lock-step dual atomic rollback** of both model weights and workspace Git code. Full technical report: [reports/v040_live_dual_rsi_report.md](reports/v040_live_dual_rsi_report.md) (verbatim archive: [reports/track2b_live_dual_rsi_results.json](reports/track2b_live_dual_rsi_results.json)).
+
+| Live `deepseek-reasoner` Run (`Track 2B`) | Rounds | Active SHA-256 | `Pool 1` ID (`n = 8`) | `Pool 2` OOD (`n = 6`) | Sealed `Pool 3 Dyn-OOD` (`Goal` / `Col` / `Guarded`) | Tokens (`Reason`) & Wall Time |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Round-0 Baseline** (naive no-replay) | `R0` | `6c5b7614...` (`v1` RB) | `0/8` *(forgetting)* | `0/6` (`83.3%` col) | *(blocked & dual rolled back)* | `0` (`0`) · `0.96 s` CPU |
+| **Diagnostic Run 1** (ambiguous branch prompt) | `R1 – R3` | `6c5b7614...` (`v1` RB) | **`8/8`** (`100%`) | `2/6 – 3/6` (`33 – 67%` col) | `83.33%` / `0.00%` / `94.44%` (`90` tickets) | `558,819` (`81,440`) · `373.4 s` |
+| **Promoted Run 2** (explicit branch contract) | **`R1`** | **`47ed7efb...` (`v2`)** | **`8/8`** (`0.9780`) | **`6/6`** (`0.9550`, `5.56%` Guarded) | **`100.00%` / `0.00%` / `5.56%` (`0` tickets)** | **`338,733`** (`36,422`) · `159.6 s` |
+
+- **Autonomous First-Principles Policy Synthesis**: On Round 1, `deepseek-reasoner` wrote a 558-line pure-NumPy adaptation algorithm (`c733935a5d...`, `1.022 s` CPU execution) combining action-loop spectral-radius ($\rho < 0.5$) self-consistency refinement, 3-restart deterministic Adam + closed-form weighted ridge output refit, and corridor jitter augmentation—achieving **`100.00%` goal / `0.00%` collision / 1-step blind Bayesian convergence** across all 4 single-unlock sealed suites (`ID`, `Obs-Visual`, `Obs-Actuator`, `Dyn-OOD`).
+- **Asynchronous Control-vs-Evolution Boundary**: Fast online control runs at **`0.196 ms` p95** (`G_latency <= 5.0 ms`) with instant `Direct → Guarded` survival (`0.0%` collision), whereas live reasoning-model slow-loop synthesis requires `159.6 s` and `338.7k` tokens—strictly confirming that Live Dual-RSI must run as a **low-frequency asynchronous background pipeline** fed by leak-checked `EscalationTicket` queues.
+
+![v0.4.0 Live Dual-RSI Architecture, deepseek-reasoner Contrast, and Sealed Hold-out Results](reports/figures/v040_live_dual_rsi.svg)
 
 ---
 
@@ -158,7 +187,7 @@ Controlled cross-model comparison under identical datasets, seeds (`seed = 42`),
 
 ## 5-Minute Quickstart & Reproducibility
 
-### 1. Install & Run 71 Zero-API Unit Tests (Windows PowerShell / CPU)
+### 1. Install & Run 78 Zero-API Unit Tests (Windows PowerShell / CPU)
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -192,7 +221,11 @@ $env:PYTHONUTF8 = "1"
 .\.venv\Scripts\python.exe -m tracks.track3_sim2real_intact.run_benchmark --backend mock --mode dry-run
 .\.venv\Scripts\python.exe -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --data-root data/nuscenes_mini --mode dry-run
 
-# Regenerate all 5 core + v0.3.0 SVG figures from archived JSON results (zero API)
+# v0.4.0 Live Dual-RSI: Zero-API 4-round adversarial sandbox & live deepseek-reasoner evolution
+.\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode dry-run-live-rsi
+.\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode live-dual-rsi --model deepseek-reasoner --max-rounds 2
+
+# Regenerate all 6 core + v0.3.0 + v0.4.0 SVG figures from archived JSON results (zero API)
 .\.venv\Scripts\python.exe scripts/generate_figures.py
 
 # Run standardized cross-model leaderboard (or --skip-run to rebuild reports/leaderboard.*)
