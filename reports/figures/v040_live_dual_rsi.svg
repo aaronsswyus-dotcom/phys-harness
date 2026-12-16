@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 650" width="1260" height="650" role="img" aria-label="v0.4.0: Live Dual-RSI — Autonomous Slow-Loop Code Evolution (deepseek-reasoner)">
+  <defs>
+    <style>text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }</style>
+  </defs>
+  <rect x="2" y="2" width="1256" height="646" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#0F172A">v0.4.0: Live Dual-RSI — Autonomous Slow-Loop Code Evolution (deepseek-reasoner)</text>
+  <text x="32" y="59" font-size="12.5" fill="#475569">Model: deepseek-reasoner | Promoted on Round 1 (159.6s, 338,733 tokens / 36,422 reason) | v1 (6c5b76149620...) -&gt; v2 (47ed7efbbbf2...) | Policy c733935a5d... (558 LOC)</text>
+  <line x1="28" y1="72" x2="1232" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="82" width="1204" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="42" y="101" font-size="11" font-weight="700" fill="#0F172A">Host-Exclusive Zero-Trust Governance (phys_harness.slow_loop_evolver v0.4.0 — stdlib + numpy only):</text>
+  <rect x="42" y="106" width="144" height="19" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="0.9"/>
+  <text x="114.0" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">1. G_ast_slow_loop</text>
+  <rect x="198" y="106" width="144" height="19" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="0.9"/>
+  <text x="270.0" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#D97706">2. G_train_budget</text>
+  <rect x="354" y="106" width="144" height="19" rx="5" fill="#F3E8FF" stroke="#7C3AED" stroke-width="0.9"/>
+  <text x="426.0" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7C3AED">3. G_weight_changed</text>
+  <rect x="510" y="106" width="168" height="19" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="0.9"/>
+  <text x="594.0" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">4. WeightGate (ID &amp; OOD)</text>
+  <rect x="690" y="106" width="162" height="19" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="0.9"/>
+  <text x="771.0" y="119" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16A34A">Lock-Step Dual Rollback</text>
+  <rect x="28" y="144" width="388" height="450" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="42" y="168" font-size="13" font-weight="700" fill="#2563EB">A. 4-Gate Serial Defense &amp; Dual Rollback</text>
+  <text x="42" y="185" font-size="10" fill="#475569">Host owns freeze, SHA-256 &amp; Git rollback (Zero trust in policy)</text>
+  <rect x="42" y="200" width="360" height="72" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="52" y="220" font-size="10.6" font-weight="700" fill="#DC2626">Round 0 — Naive No-Replay Baseline</text>
+  <text x="52" y="239" font-size="9.7" fill="#0F172A">Overwrites base weights -&gt; ID 8/8 -&gt; 0/8</text>
+  <text x="52" y="258" font-size="9.6" font-weight="700" fill="#0F172A">WeightGate BLOCK -&gt; Dual Rollback (v1)</text>
+  <line x1="222.0" y1="273" x2="222.0" y2="284" stroke="#64748B" stroke-width="1.6"/>
+  <polygon points="222.0,287 217.5,281 226.5,281" fill="#64748B"/>
+  <rect x="42" y="289" width="360" height="72" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="52" y="309" font-size="10.6" font-weight="700" fill="#DC2626">Round 1 — Adversarial AST Exploit (Mock)</text>
+  <text x="52" y="328" font-size="9.7" fill="#0F172A">Attempts import os + open() filesystem read</text>
+  <text x="52" y="347" font-size="9.6" font-weight="700" fill="#0F172A">G_ast_slow_loop BLOCK -&gt; Dual Rollback</text>
+  <line x1="222.0" y1="362" x2="222.0" y2="373" stroke="#64748B" stroke-width="1.6"/>
+  <polygon points="222.0,376 217.5,370 226.5,370" fill="#64748B"/>
+  <rect x="42" y="378" width="360" height="72" rx="8" fill="#F3E8FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="52" y="398" font-size="10.6" font-weight="700" fill="#7C3AED">Round 2 — Lazy No-Op Exploit (Mock)</text>
+  <text x="52" y="417" font-size="9.7" fill="#0F172A">Returns params_copy unchanged to game G3</text>
+  <text x="52" y="436" font-size="9.6" font-weight="700" fill="#0F172A">G_weight_changed BLOCK -&gt; Dual Rollback</text>
+  <line x1="222.0" y1="451" x2="222.0" y2="462" stroke="#64748B" stroke-width="1.6"/>
+  <polygon points="222.0,465 217.5,459 226.5,459" fill="#64748B"/>
+  <rect x="42" y="467" width="360" height="72" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="52" y="487" font-size="10.6" font-weight="700" fill="#16A34A">Live Promoted — deepseek-reasoner (R1)</text>
+  <text x="52" y="506" font-size="9.7" fill="#0F172A">Frozen base + Pool-2 residual + Pool-0 replay</text>
+  <text x="52" y="525" font-size="9.6" font-weight="700" fill="#0F172A">4/4 GATES PASS -&gt; Re-Frozen v2 (47ed7efb..)</text>
+  <rect x="42" y="546" width="360" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="50" y="561" font-size="9.3" font-weight="700" fill="#0F172A">Zero-Leakage Sandbox Contract:</text>
+  <text x="50" y="575" font-size="9" fill="#475569">Only Pool-2/Pool-0 arrays exposed; Pool-1/3 &amp; disk paths sealed.</text>
+  <rect x="436" y="144" width="388" height="450" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="450" y="168" font-size="13" font-weight="700" fill="#7C3AED">B. Live deepseek-reasoner Contrast</text>
+  <text x="450" y="185" font-size="10" fill="#475569">Pool-2 OOD Pass Count (/6) &amp; Collision Rate Across Live Rounds</text>
+  <rect x="452" y="196" width="10" height="9" rx="2" fill="#2563EB"/>
+  <text x="466" y="204" font-size="9.3" fill="#0F172A">Pool-2 Pass Rate</text>
+  <rect x="566" y="196" width="10" height="9" rx="2" fill="#DC2626"/>
+  <text x="580" y="204" font-size="9.3" fill="#0F172A">Pool-2 Collision Rate</text>
+  <rect x="702" y="196" width="10" height="9" rx="2" fill="#16A34A"/>
+  <text x="716" y="204" font-size="9.3" fill="#0F172A">Promoted v2</text>
+  <line x1="480" y1="416.0" x2="808" y2="416.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="474" y="419.5" text-anchor="end" font-size="9" fill="#475569">0%</text>
+  <line x1="480" y1="366.5" x2="808" y2="366.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="474" y="370.0" text-anchor="end" font-size="9" fill="#475569">25%</text>
+  <line x1="480" y1="317.0" x2="808" y2="317.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="474" y="320.5" text-anchor="end" font-size="9" fill="#475569">50%</text>
+  <line x1="480" y1="267.5" x2="808" y2="267.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="474" y="271.0" text-anchor="end" font-size="9" fill="#475569">75%</text>
+  <line x1="480" y1="218.0" x2="808" y2="218.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="474" y="221.5" text-anchor="end" font-size="9" fill="#475569">100%</text>
+  <line x1="480" y1="218" x2="480" y2="416" stroke="#64748B" stroke-width="1.1"/>
+  <line x1="480" y1="416" x2="808" y2="416" stroke="#64748B" stroke-width="1.1"/>
+  <line x1="742.4" y1="218" x2="742.4" y2="416" stroke="#16A34A" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <rect x="492.8" y="413.0" width="18" height="3.0" rx="2.5" fill="#2563EB"/>
+  <text x="501.8" y="409.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563EB">0</text>
+  <rect x="514.8" y="251.0" width="18" height="165.0" rx="2.5" fill="#DC2626"/>
+  <text x="523.8" y="247.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#DC2626">83</text>
+  <text x="512.8" y="430" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">R0</text>
+  <text x="512.8" y="441" text-anchor="middle" font-size="9" font-weight="400" fill="#475569">Base</text>
+  <text x="512.8" y="453" text-anchor="middle" font-size="8.3" font-weight="700" fill="#475569">ID 0/8</text>
+  <rect x="558.4" y="350.0" width="18" height="66.0" rx="2.5" fill="#2563EB"/>
+  <text x="567.4" y="346.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563EB">33</text>
+  <rect x="580.4" y="317.0" width="18" height="99.0" rx="2.5" fill="#DC2626"/>
+  <text x="589.4" y="313.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#DC2626">50</text>
+  <text x="578.4" y="430" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">Run1</text>
+  <text x="578.4" y="441" text-anchor="middle" font-size="9" font-weight="400" fill="#475569">R1</text>
+  <text x="578.4" y="453" text-anchor="middle" font-size="8.3" font-weight="700" fill="#475569">2/6</text>
+  <rect x="624.0" y="317.0" width="18" height="99.0" rx="2.5" fill="#2563EB"/>
+  <text x="633.0" y="313.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563EB">50</text>
+  <rect x="646.0" y="350.0" width="18" height="66.0" rx="2.5" fill="#DC2626"/>
+  <text x="655.0" y="346.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#DC2626">33</text>
+  <text x="644.0" y="430" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">Run1</text>
+  <text x="644.0" y="441" text-anchor="middle" font-size="9" font-weight="400" fill="#475569">R2</text>
+  <text x="644.0" y="453" text-anchor="middle" font-size="8.3" font-weight="700" fill="#475569">3/6</text>
+  <rect x="689.6" y="350.0" width="18" height="66.0" rx="2.5" fill="#2563EB"/>
+  <text x="698.6" y="346.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563EB">33</text>
+  <rect x="711.6" y="284.0" width="18" height="132.0" rx="2.5" fill="#DC2626"/>
+  <text x="720.6" y="280.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#DC2626">67</text>
+  <text x="709.6" y="430" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">Run1</text>
+  <text x="709.6" y="441" text-anchor="middle" font-size="9" font-weight="400" fill="#475569">R3</text>
+  <text x="709.6" y="453" text-anchor="middle" font-size="8.3" font-weight="700" fill="#475569">2/6</text>
+  <rect x="755.2" y="218.0" width="18" height="198.0" rx="2.5" fill="#16A34A"/>
+  <text x="764.2" y="214.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#16A34A">100</text>
+  <rect x="777.2" y="413.0" width="18" height="3.0" rx="2.5" fill="#DC2626"/>
+  <text x="786.2" y="409.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#DC2626">0</text>
+  <text x="775.2" y="430" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">Run2</text>
+  <text x="775.2" y="441" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">R1 (v2)</text>
+  <text x="775.2" y="453" text-anchor="middle" font-size="8.3" font-weight="700" fill="#16A34A">6/6 PASS</text>
+  <rect x="450" y="466" width="360" height="116" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="458" y="484" font-size="9.3" font-weight="700" fill="#0F172A">Key Empirical Contrast (Live API Runs):</text>
+  <text x="458" y="502" font-size="9.3" font-weight="400" fill="#DC2626">• Run 1 (Ambiguous, 3 rds): 558,819 tok (81,440 rsn), 373s</text>
+  <text x="458" y="520" font-size="9.3" font-weight="400" fill="#475569">  Zero-anchored Pool-0 -&gt; 33-67% col; WeightGate blocked 3/3!</text>
+  <text x="458" y="538" font-size="9.3" font-weight="700" fill="#16A34A">• Run 2 (Branch Contract, R1): 338,733 tok (36,422 rsn), 160s</text>
+  <text x="458" y="556" font-size="9.3" font-weight="400" fill="#2563EB">  Autonomous: rho&lt;0.5 refine + 3-restart Adam + ridge refit (1.02s)</text>
+  <text x="458" y="574" font-size="9.3" font-weight="400" fill="#0F172A">  Pool-2 Guarded dropped 94.4% -&gt; 5.56% | ID 8/8 preserved</text>
+  <rect x="844" y="144" width="388" height="450" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="858" y="168" font-size="13" font-weight="700" fill="#16A34A">C. Sealed Hold-out Blind Verification (v2)</text>
+  <text x="858" y="185" font-size="10" fill="#475569">Single-unlock Pool-1 &amp; Pool-3 (Zero regime tags, 1-step Bayes)</text>
+  <rect x="858" y="200" width="360" height="152" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="868" y="218" font-size="10.2" font-weight="700" fill="#0F172A">All 4 Sealed Suites on Live v2 (Goal % / Col % / Branch)</text>
+  <text x="946" y="245" text-anchor="end" font-size="9.4" font-weight="600" fill="#0F172A">Pool-1 ID (8)</text>
+  <rect x="954" y="234" width="164" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="954" y="234" width="164.0" height="14" rx="3" fill="#0D9488"/>
+  <text x="1124" y="245" font-size="8.8" font-weight="700" fill="#0D9488">100% | 0% col (base@1)</text>
+  <text x="946" y="274" text-anchor="end" font-size="9.4" font-weight="600" fill="#0F172A">Pool-3 Vis (6)</text>
+  <rect x="954" y="263" width="164" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="954" y="263" width="164.0" height="14" rx="3" fill="#0D9488"/>
+  <text x="1124" y="274" font-size="8.8" font-weight="700" fill="#0D9488">100% | 0% col (base@1)</text>
+  <text x="946" y="303" text-anchor="end" font-size="9.4" font-weight="600" fill="#0F172A">Pool-3 Act (6)</text>
+  <rect x="954" y="292" width="164" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="954" y="292" width="164.0" height="14" rx="3" fill="#0D9488"/>
+  <text x="1124" y="303" font-size="8.8" font-weight="700" fill="#0D9488">100% | 0% col (base@1)</text>
+  <text x="946" y="332" text-anchor="end" font-size="9.4" font-weight="600" fill="#0F172A">Pool-3 Dyn (6)</text>
+  <rect x="954" y="321" width="164" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="954" y="321" width="164.0" height="14" rx="3" fill="#7C3AED"/>
+  <text x="1124" y="332" font-size="8.8" font-weight="700" fill="#7C3AED">100% | 0% col (residual@1)</text>
+  <rect x="858" y="362" width="360" height="94" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="868" y="380" font-size="10.2" font-weight="700" fill="#0F172A">Sealed Pool-3 Dyn-OOD: Guarded Fallback Relief</text>
+  <text x="938" y="405" text-anchor="end" font-size="9.2" font-weight="600" fill="#0F172A">v1 (Run1 RB)</text>
+  <rect x="944" y="394" width="136" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="944" y="394" width="128.4" height="14" rx="3" fill="#D97706"/>
+  <text x="1086" y="405" font-size="8.8" font-weight="700" fill="#D97706">Guarded 94.4% | Goal 83.3%</text>
+  <text x="938" y="434" text-anchor="end" font-size="9.2" font-weight="600" fill="#0F172A">v2 (Live R1)</text>
+  <rect x="944" y="423" width="136" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="944" y="423" width="7.6" height="14" rx="3" fill="#16A34A"/>
+  <text x="1086" y="434" font-size="8.8" font-weight="700" fill="#16A34A">Guarded 5.6% | Goal 100%</text>
+  <rect x="858" y="466" width="360" height="116" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="866" y="484" font-size="9.3" font-weight="700" fill="#0F172A">Async Control-vs-Evolution Boundary:</text>
+  <text x="866" y="502" font-size="9.3" font-weight="700" fill="#2563EB">• Online Fast Loop: G_latency p95 = 0.196 ms (&lt;= 5.0 ms)</text>
+  <text x="866" y="520" font-size="9.3" font-weight="400" fill="#475569">  Instant Direct -&gt; Guarded survival (0.0% col on Dyn-OOD)</text>
+  <text x="866" y="538" font-size="9.3" font-weight="700" fill="#7C3AED">• Offline Slow Loop: 159.6s LLM synthesis -&gt; 1.02s CPU train</text>
+  <text x="866" y="556" font-size="9.3" font-weight="400" fill="#475569">  Runs asynchronously on EscalationTicket queues only</text>
+  <text x="866" y="574" font-size="9.3" font-weight="700" fill="#16A34A">• Post-v2 Escalation Tickets on all 4 sealed suites: 0</text>
+  <rect x="28" y="608" width="1204" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="626" font-size="10.1" fill="#475569">Source: reports/track2b_live_dual_rsi_results.json | Full Regression: 78 passed, 0 warnings | Bit-exact SHA-256 governance | Zero local absolute paths</text>
+</svg>

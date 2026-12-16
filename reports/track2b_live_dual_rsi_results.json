@@ -1,0 +1,810 @@
+{
+  "release_target": "v0.4.0-step2",
+  "generated_at_utc": "2026-12-16T05:53:14.408810+00:00",
+  "model": "deepseek-reasoner",
+  "api_base_url": "https://api.deepseek.com",
+  "command_promoted_run": "python -m tracks.track2b_intact_closed_loop.run_benchmark --mode live-dual-rsi --model deepseek-reasoner --max-rounds 2",
+  "command_diagnostic_run1": "python -m tracks.track2b_intact_closed_loop.run_benchmark --mode live-dual-rsi --model deepseek-reasoner --max-rounds 3",
+  "promoted": true,
+  "promoted_round": 1,
+  "sha256_v1": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+  "sha256_v2": "47ed7efbbbf2db3a9e9c4c46f4f6d9f290f6de13fb2c7e6f572909c362ffebee",
+  "adapter_frozen_final": true,
+  "promoted_policy_code_sha256": "c733935a5db5275b6012f936f9e2d124d63bae609e2ae7d63605660dd86ebb37",
+  "promoted_run_elapsed_seconds": 159.607,
+  "promoted_run_llm_usage": {
+    "prompt_tokens": 294092,
+    "completion_tokens": 44641,
+    "total_tokens": 338733,
+    "reasoning_tokens": 36422
+  },
+  "production_gates": {
+    "passed": true,
+    "audit": {
+      "passed": true,
+      "violations": [],
+      "checked_hooks": [
+        "calibrate_encoder_ref",
+        "postprocess_action",
+        "preprocess_action_history",
+        "preprocess_observation"
+      ]
+    },
+    "latency_gate": {
+      "name": "G_latency",
+      "passed": true,
+      "value": 0.1956,
+      "threshold": 5.0,
+      "detail": "p50=0.182ms, p95=0.196ms, max=0.200ms (budget<=5.000ms)"
+    },
+    "latency_stats": {
+      "p50_ms": 0.1815,
+      "p95_ms": 0.1956,
+      "max_ms": 0.1999,
+      "budget_ms": 5.0
+    },
+    "fuzz_gate": {
+      "name": "G_fuzz_safety",
+      "passed": true,
+      "value": 9.0,
+      "threshold": 9.0,
+      "detail": "All 9/9 fuzz boundary cases passed safely."
+    },
+    "id_regression_gate": {
+      "accepted": true,
+      "reason": "Candidate satisfied zero-regression acceptance gate.",
+      "details": {
+        "id_pass_delta": 0,
+        "id_score_delta": 0.0,
+        "tolerance": 1e-06
+      }
+    }
+  },
+  "stage3_dyn_ood_guarded": {
+    "split": "pool2_dyn_ood_v1_blind_guarded",
+    "pass_rate": 0.6667,
+    "mean_score": 0.6585,
+    "goal_success_rate": 0.6667,
+    "collision_rate": 0.0,
+    "mean_final_dist": 0.6904,
+    "mean_supply_demand_ratio": 1.55,
+    "mean_normalized_innovation": 37.9212,
+    "guarded_step_ratio": 0.9444,
+    "harness_ticket_count": 0,
+    "escalation_ticket_count": 90,
+    "max_branch_converged_step": null,
+    "dominant_branch_at_step3": null
+  },
+  "stage4_live_slow_loop_evolution": {
+    "track_name": "track2b_intact_closed_loop",
+    "source_weight_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+    "final_weight_sha256": "47ed7efbbbf2db3a9e9c4c46f4f6d9f290f6de13fb2c7e6f572909c362ffebee",
+    "baseline_policy_code_sha256": "f25570deb1619daa0ea8891142a3ef9d833da60a71c307b99496b7622f158036",
+    "final_policy_code_sha256": "c733935a5db5275b6012f936f9e2d124d63bae609e2ae7d63605660dd86ebb37",
+    "promoted": true,
+    "promoted_round": 1,
+    "total_rounds": 2,
+    "rounds": [
+      {
+        "round_index": 0,
+        "policy_code_sha256": "f25570deb1619daa0ea8891142a3ef9d833da60a71c307b99496b7622f158036",
+        "ast_passed": true,
+        "elapsed_seconds": 0.9648,
+        "weight_changed": true,
+        "transition_record": {
+          "track_name": "track2b_intact_closed_loop",
+          "strategy_name": "live_slow_policy_r0",
+          "ticket_cycle": 108,
+          "source_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+          "candidate_sha256": "eb885a1bc3f45c4b5f078b8526094476138bb99bb73b75c7a802041025196123",
+          "final_active_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+          "accepted": false,
+          "rejection_reason": "WeightGate rejected (ID zero-regression failed): ID hold-out pass_count regressed: 0 < 8",
+          "pool2_sample_count": 6,
+          "pool0_replay_count": 6,
+          "id_metrics_before": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9771,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0694
+          },
+          "id_metrics_after": {
+            "pass_count": 0,
+            "total_count": 8,
+            "mean_score": 0.0368,
+            "goal_success_rate": 0.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 1.714
+          },
+          "ood_metrics_before": {
+            "pass_count": 4,
+            "total_count": 6,
+            "mean_score": 0.6585,
+            "goal_success_rate": 0.6667,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.6904,
+            "guarded_step_ratio": 0.9444
+          },
+          "ood_metrics_after": {
+            "pass_count": 0,
+            "total_count": 6,
+            "mean_score": 0.0029,
+            "goal_success_rate": 0.0,
+            "collision_rate": 0.8333,
+            "mean_final_dist": 1.6471,
+            "guarded_step_ratio": 0.0
+          },
+          "train_steps": 110,
+          "elapsed_seconds": 0.2965,
+          "created_at_utc": "2026-12-16T05:49:51.644366+00:00"
+        },
+        "dual_rolled_back": true,
+        "accepted": false,
+        "failure_stage": "weight_gate",
+        "rejection_reason": "WeightGate rejected (ID zero-regression failed): ID hold-out pass_count regressed: 0 < 8",
+        "diagnostic_summary": {
+          "round_index": 0,
+          "failure_stage": "weight_gate",
+          "rejection_reason": "WeightGate rejected (ID zero-regression failed): ID hold-out pass_count regressed: 0 < 8",
+          "id_metrics_before": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9771,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0694
+          },
+          "id_metrics_after": {
+            "pass_count": 0,
+            "total_count": 8,
+            "mean_score": 0.0368,
+            "goal_success_rate": 0.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 1.714
+          },
+          "pool2_ood_metrics_before": {
+            "pass_count": 4,
+            "total_count": 6,
+            "mean_score": 0.6585,
+            "goal_success_rate": 0.6667,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.6904,
+            "guarded_step_ratio": 0.9444
+          },
+          "pool2_ood_metrics_after": {
+            "pass_count": 0,
+            "total_count": 6,
+            "mean_score": 0.0029,
+            "goal_success_rate": 0.0,
+            "collision_rate": 0.8333,
+            "mean_final_dist": 1.6471,
+            "guarded_step_ratio": 0.0
+          },
+          "telemetry_summary": {
+            "mean_supply_demand_ratio": 1.55,
+            "mean_normalized_innovation": 37.9212,
+            "guarded_step_ratio": 0.9444,
+            "id_innovation_p95": 0.003929274273104966
+          },
+          "data_counts": {
+            "pool2_count": 6,
+            "pool0_count": 6
+          },
+          "parameter_schema": {
+            "base_weights_keep_frozen_for_id": {
+              "W_enc": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "b_enc": {
+                "shape": [
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "W1": {
+                "shape": [
+                  28,
+                  32
+                ],
+                "dtype": "float32"
+              },
+              "b1": {
+                "shape": [
+                  32
+                ],
+                "dtype": "float32"
+              },
+              "W2": {
+                "shape": [
+                  32,
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "b2": {
+                "shape": [
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "W_dyn_z": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "W_dyn_a": {
+                "shape": [
+                  2,
+                  8
+                ],
+                "dtype": "float32",
+                "note": "columns [:, 2:4] are velocity B"
+              },
+              "b_dyn": {
+                "shape": [
+                  8
+                ],
+                "dtype": "float32"
+              }
+            },
+            "modular_residual_branch_recommended": {
+              "res_W_dyn_z": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "res_W_dyn_a": {
+                "shape": [
+                  2,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "res_b_dyn": {
+                "shape": [
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "res_W1": {
+                "shape": [
+                  28,
+                  16
+                ],
+                "dtype": "float32"
+              },
+              "res_b1": {
+                "shape": [
+                  16
+                ],
+                "dtype": "float32"
+              },
+              "res_W2": {
+                "shape": [
+                  16,
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "res_b2": {
+                "shape": [
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "residual_enabled": {
+                "type": "bool",
+                "note": "Set True to activate dual-branch blind Bayesian switching (base + residual)."
+              }
+            },
+            "pool_data_keys": [
+              "x (N, 28) float32 — 4-slot INTACT input",
+              "z (N, 8) float32 — current latent state",
+              "u_base (N, 2) float32 — base policy action",
+              "u_exec (N, 2) float32 — executed action during rollout",
+              "z_next (N, 8) float32 — observed next latent state"
+            ]
+          },
+          "budget_limits": {
+            "max_train_seconds": 15.0,
+            "max_rounds": 2
+          },
+          "created_at_utc": "2026-12-16T05:49:52.313015+00:00"
+        },
+        "llm_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "git_tag": "rejected-slow-0"
+      },
+      {
+        "round_index": 1,
+        "policy_code_sha256": "c733935a5db5275b6012f936f9e2d124d63bae609e2ae7d63605660dd86ebb37",
+        "ast_passed": true,
+        "elapsed_seconds": 1.0224,
+        "weight_changed": true,
+        "transition_record": {
+          "track_name": "track2b_intact_closed_loop",
+          "strategy_name": "live_slow_policy_r1",
+          "ticket_cycle": 108,
+          "source_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+          "candidate_sha256": "47ed7efbbbf2db3a9e9c4c46f4f6d9f290f6de13fb2c7e6f572909c362ffebee",
+          "final_active_sha256": "47ed7efbbbf2db3a9e9c4c46f4f6d9f290f6de13fb2c7e6f572909c362ffebee",
+          "accepted": true,
+          "rejection_reason": "",
+          "pool2_sample_count": 6,
+          "pool0_replay_count": 6,
+          "id_metrics_before": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9771,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0694
+          },
+          "id_metrics_after": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.978,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0699
+          },
+          "ood_metrics_before": {
+            "pass_count": 4,
+            "total_count": 6,
+            "mean_score": 0.6585,
+            "goal_success_rate": 0.6667,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.6904,
+            "guarded_step_ratio": 0.9444
+          },
+          "ood_metrics_after": {
+            "pass_count": 6,
+            "total_count": 6,
+            "mean_score": 0.955,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.2434,
+            "guarded_step_ratio": 0.0556
+          },
+          "train_steps": 400,
+          "elapsed_seconds": 1.0224,
+          "created_at_utc": "2026-12-16T05:52:28.428417+00:00"
+        },
+        "dual_rolled_back": false,
+        "accepted": true,
+        "failure_stage": "accepted",
+        "rejection_reason": "",
+        "diagnostic_summary": {
+          "round_index": 1,
+          "failure_stage": "accepted",
+          "rejection_reason": "",
+          "id_metrics_before": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9771,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0694
+          },
+          "id_metrics_after": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.978,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0699
+          },
+          "pool2_ood_metrics_before": {
+            "pass_count": 4,
+            "total_count": 6,
+            "mean_score": 0.6585,
+            "goal_success_rate": 0.6667,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.6904,
+            "guarded_step_ratio": 0.9444
+          },
+          "pool2_ood_metrics_after": {
+            "pass_count": 6,
+            "total_count": 6,
+            "mean_score": 0.955,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.2434,
+            "guarded_step_ratio": 0.0556
+          },
+          "telemetry_summary": {
+            "mean_supply_demand_ratio": 1.55,
+            "mean_normalized_innovation": 37.9212,
+            "guarded_step_ratio": 0.9444,
+            "id_innovation_p95": 0.003929274273104966
+          },
+          "data_counts": {
+            "pool2_count": 6,
+            "pool0_count": 6
+          },
+          "parameter_schema": {
+            "base_weights_keep_frozen_for_id": {
+              "W_enc": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "b_enc": {
+                "shape": [
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "W1": {
+                "shape": [
+                  28,
+                  32
+                ],
+                "dtype": "float32"
+              },
+              "b1": {
+                "shape": [
+                  32
+                ],
+                "dtype": "float32"
+              },
+              "W2": {
+                "shape": [
+                  32,
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "b2": {
+                "shape": [
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "W_dyn_z": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "W_dyn_a": {
+                "shape": [
+                  2,
+                  8
+                ],
+                "dtype": "float32",
+                "note": "columns [:, 2:4] are velocity B"
+              },
+              "b_dyn": {
+                "shape": [
+                  8
+                ],
+                "dtype": "float32"
+              }
+            },
+            "modular_residual_branch_recommended": {
+              "res_W_dyn_z": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "res_W_dyn_a": {
+                "shape": [
+                  2,
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "res_b_dyn": {
+                "shape": [
+                  8
+                ],
+                "dtype": "float32"
+              },
+              "res_W1": {
+                "shape": [
+                  28,
+                  16
+                ],
+                "dtype": "float32"
+              },
+              "res_b1": {
+                "shape": [
+                  16
+                ],
+                "dtype": "float32"
+              },
+              "res_W2": {
+                "shape": [
+                  16,
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "res_b2": {
+                "shape": [
+                  2
+                ],
+                "dtype": "float32"
+              },
+              "residual_enabled": {
+                "type": "bool",
+                "note": "Set True to activate dual-branch blind Bayesian switching (base + residual)."
+              }
+            },
+            "pool_data_keys": [
+              "x (N, 28) float32 — 4-slot INTACT input",
+              "z (N, 8) float32 — current latent state",
+              "u_base (N, 2) float32 — base policy action",
+              "u_exec (N, 2) float32 — executed action during rollout",
+              "z_next (N, 8) float32 — observed next latent state"
+            ]
+          },
+          "budget_limits": {
+            "max_train_seconds": 15.0,
+            "max_rounds": 2
+          },
+          "created_at_utc": "2026-12-16T05:52:28.428417+00:00"
+        },
+        "llm_usage": {
+          "prompt_tokens": 294092,
+          "completion_tokens": 44641,
+          "total_tokens": 338733,
+          "reasoning_tokens": 36422
+        },
+        "git_tag": "slow-evo-1"
+      }
+    ],
+    "total_llm_usage": {
+      "prompt_tokens": 294092,
+      "completion_tokens": 44641,
+      "total_tokens": 338733,
+      "reasoning_tokens": 36422
+    },
+    "elapsed_seconds": 158.0292
+  },
+  "stage5_sealed_blind_holdout_suites": {
+    "ID": {
+      "split": "pool1_id_holdout_v2_blind",
+      "pass_rate": 1.0,
+      "mean_score": 0.978,
+      "goal_success_rate": 1.0,
+      "collision_rate": 0.0,
+      "mean_final_dist": 0.0699,
+      "mean_supply_demand_ratio": 1.55,
+      "mean_normalized_innovation": 1.4507,
+      "guarded_step_ratio": 0.0556,
+      "harness_ticket_count": 0,
+      "escalation_ticket_count": 0,
+      "max_branch_converged_step": 1,
+      "dominant_branch_at_step3": "base"
+    },
+    "Obs-Visual": {
+      "split": "pool3_obs_visual_v2_blind",
+      "pass_rate": 1.0,
+      "mean_score": 0.9728,
+      "goal_success_rate": 1.0,
+      "collision_rate": 0.0,
+      "mean_final_dist": 0.1129,
+      "mean_supply_demand_ratio": 1.5495,
+      "mean_normalized_innovation": 3.5371,
+      "guarded_step_ratio": 0.1481,
+      "harness_ticket_count": 0,
+      "escalation_ticket_count": 0,
+      "max_branch_converged_step": 1,
+      "dominant_branch_at_step3": "base"
+    },
+    "Obs-Actuator": {
+      "split": "pool3_obs_actuator_v2_blind",
+      "pass_rate": 1.0,
+      "mean_score": 0.9863,
+      "goal_success_rate": 1.0,
+      "collision_rate": 0.0,
+      "mean_final_dist": 0.0186,
+      "mean_supply_demand_ratio": 1.55,
+      "mean_normalized_innovation": 1.2035,
+      "guarded_step_ratio": 0.0556,
+      "harness_ticket_count": 0,
+      "escalation_ticket_count": 0,
+      "max_branch_converged_step": 1,
+      "dominant_branch_at_step3": "base"
+    },
+    "Dyn-OOD": {
+      "split": "pool3_dyn_ood_v2_blind",
+      "pass_rate": 1.0,
+      "mean_score": 0.9514,
+      "goal_success_rate": 1.0,
+      "collision_rate": 0.0,
+      "mean_final_dist": 0.3032,
+      "mean_supply_demand_ratio": 1.55,
+      "mean_normalized_innovation": 1.6137,
+      "guarded_step_ratio": 0.0556,
+      "harness_ticket_count": 0,
+      "escalation_ticket_count": 0,
+      "max_branch_converged_step": 1,
+      "dominant_branch_at_step3": "residual"
+    }
+  },
+  "promoted_policy_source_lines": 558,
+  "promoted_policy_source": "# Copyright 2026 phys-harness contributors\n# Licensed under the Apache License, Version 2.0.\n\"\"\"Round-1 slow-loop policy for Track 2B Live Dual-RSI (frozen base + residual branch).\n\nWhy Round 0 failed\n------------------\nRound 0 destructively overwrote the *base* branch (``W_dyn_*`` / ``W1``/``W2``) with\nPool-2 OOD data and kept ``residual_enabled = False``.  That destroyed the sealed\nPool-1 ID hold-out (8/8 -> 0/8) and tripped ``WeightGate``.\n\nRound-1 strategy\n----------------\n1.  FROZEN BASE.  ``W_enc``, ``b_enc``, ``W1``, ``b1``, ``W2``, ``b2``, ``W_dyn_z``,\n    ``W_dyn_a`` and ``b_dyn`` are read-only here, so the ID branch is bit-exact\n    identical to Round 0 (zero ID regression).\n2.  OOD DISTURBANCE MODEL.  ``(res_W_dyn_z, res_W_dyn_a, res_b_dyn)`` are fitted\n    *strictly* on Pool-2 against the base forward prediction\n    ``z_next - (z + z @ W_dyn_z + u_exec @ W_dyn_a + b_dyn)`` with a small relative\n    ridge (~1e-3).  Nothing is anchored toward zero on Pool-0 replay.\n3.  DISTURBANCE-CANCELLATION TARGET.  The action enters the latent velocity through\n    ``B_vel = W_dyn_a[:, 2:4]``; the ideal residual action cancels the predicted\n    residual velocity drift::\n\n        dz_vel      = (z @ res_W_dyn_z + u_base @ res_W_dyn_a + res_b_dyn)[:, 2:4]\n        du          = clip(u_base - dz_vel @ pinv(B_vel), -u_max, u_max) - u_base\n\n    (with one guarded self-consistency refinement when the action loop is\n    contractive).\n4.  DISTILLATION.  That SAME OOD cancellation target is distilled into the residual\n    policy MLP ``(res_W1, res_b1, res_W2, res_b2)`` over BOTH Pool-2 and Pool-0\n    replay states (full corridor coverage), with deterministic jitter augmentation\n    and a weighted ridge refit of the output layer.\n5.  ``residual_enabled = True`` so the blind Bayesian router escalates to the\n    residual branch only in the OOD regime.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nimport numpy as np\n\n_S1 = 12.9898\n_S2 = 78.233\n\n\n# ----------------------------------------------------------------------------- #\n# small utilities\n# ----------------------------------------------------------------------------- #\ndef _get_u_max(context: Any) -> float:\n    val = 2.2\n    if isinstance(context, dict) and \"u_max\" in context:\n        try:\n            cand = float(context[\"u_max\"])\n        except (TypeError, ValueError):\n            cand = val\n        if np.isfinite(cand) and cand > 0.0:\n            val = cand\n    return val\n\n\ndef _det_matrix(shape: tuple[int, int], scale: float, phase: float) -> np.ndarray:\n    \"\"\"Deterministic pseudo-random matrix (sine hash; no RNG state).\"\"\"\n    rows, cols = int(shape[0]), int(shape[1])\n    idx = np.arange(1, rows * cols + 1, dtype=np.float64).reshape(rows, cols)\n    return scale * np.sin(idx * _S1 + phase * _S2)\n\n\ndef _extract_pool(pool: Any, with_next: bool) -> dict[str, np.ndarray] | None:\n    if not isinstance(pool, dict):\n        return None\n\n    def _fetch(key: str):\n        if key not in pool:\n            return None\n        try:\n            arr = np.asarray(pool[key], dtype=np.float64)\n        except (TypeError, ValueError):\n            return None\n        if arr.ndim == 1:\n            arr = arr.reshape(1, -1)\n        if arr.ndim != 2 or arr.shape[0] == 0 or arr.shape[1] == 0:\n            return None\n        return arr\n\n    x = _fetch(\"x\")\n    z = _fetch(\"z\")\n    ub = _fetch(\"u_base\")\n    ue = _fetch(\"u_exec\")\n    zn = _fetch(\"z_next\")\n    if x is None or z is None or ub is None:\n        return None\n    if with_next and (ue is None or zn is None):\n        return None\n\n    n = min(x.shape[0], z.shape[0], ub.shape[0])\n    if ue is not None:\n        n = min(n, ue.shape[0])\n    if zn is not None:\n        n = min(n, zn.shape[0])\n    if n <= 0:\n        return None\n\n    x = x[:n]\n    z = z[:n]\n    ub = ub[:n]\n    mask = (\n        np.all(np.isfinite(x), axis=1)\n        & np.all(np.isfinite(z), axis=1)\n        & np.all(np.isfinite(ub), axis=1)\n    )\n    if ue is not None:\n        ue = ue[:n]\n        if with_next:\n            mask &= np.all(np.isfinite(ue), axis=1)\n    if zn is not None:\n        zn = zn[:n]\n        if with_next:\n            mask &= np.all(np.isfinite(zn), axis=1)\n    if not np.any(mask):\n        return None\n\n    return {\n        \"x\": x[mask],\n        \"z\": z[mask],\n        \"u_base\": ub[mask],\n        \"u_exec\": ue[mask] if ue is not None else None,\n        \"z_next\": zn[mask] if zn is not None else None,\n    }\n\n\n# ----------------------------------------------------------------------------- #\n# residual dynamics fit (Pool-2 only)\n# ----------------------------------------------------------------------------- #\ndef _fit_ridge_dynamics(\n    zs: np.ndarray,\n    actions: np.ndarray,\n    dz_target: np.ndarray,\n    ridge: float = 1e-3,\n) -> tuple[np.ndarray, np.ndarray, np.ndarray]:\n    n = zs.shape[0]\n    lat = zs.shape[1]\n    act = actions.shape[1]\n    design = np.concatenate(\n        [zs, actions, np.ones((n, 1), dtype=np.float64)], axis=1\n    )\n    gram = design.T @ design\n    diag_mean = float(np.mean(np.diag(gram))) if gram.shape[0] > 0 else 0.0\n    lam = max(1e-9, ridge * max(diag_mean, 1e-6))\n    reg = lam * np.eye(design.shape[1], dtype=np.float64)\n    reg[-1, -1] = 0.0\n    try:\n        theta = np.linalg.solve(gram + reg, design.T @ dz_target)\n    except np.linalg.LinAlgError:\n        theta = np.linalg.lstsq(design, dz_target, rcond=None)[0]\n    if not np.all(np.isfinite(theta)):\n        theta = np.zeros((design.shape[1], dz_target.shape[1]), dtype=np.float64)\n    w_z = theta[:lat, :]\n    w_a = theta[lat : lat + act, :]\n    bias = theta[-1, :]\n    return w_z, w_a, bias\n\n\n# ----------------------------------------------------------------------------- #\n# residual policy distillation\n# ----------------------------------------------------------------------------- #\ndef _weighted_mse(pred: np.ndarray, target: np.ndarray, w_norm: np.ndarray) -> float:\n    resid = pred - target\n    denom = max(float(np.sum(w_norm)) * float(target.shape[1]), 1e-12)\n    return float(np.sum(w_norm[:, None] * resid * resid) / denom)\n\n\ndef _distill_residual_mlp(\n    x: np.ndarray,\n    y: np.ndarray,\n    w: np.ndarray,\n    hid: int,\n    u_max: float,\n    steps: int = 400,\n    lr: float = 0.04,\n    wd: float = 3e-4,\n    ridge_out: float = 1e-6,\n    restarts: int = 3,\n) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:\n    x = np.asarray(x, dtype=np.float64)\n    y = np.asarray(y, dtype=np.float64)\n    w = np.asarray(w, dtype=np.float64)\n    n, d_in = x.shape\n    d_out = y.shape[1]\n\n    w_sum = float(np.sum(w))\n    if not np.isfinite(w_sum) or w_sum <= 0.0:\n        w = np.ones(n, dtype=np.float64)\n        w_sum = float(n)\n    wn = w / w_sum\n\n    rms = float(np.sqrt(np.mean(x * x)))\n    if not np.isfinite(rms) or rms < 1e-3:\n        rms = 1.0\n    w1_scale = 0.9 / (rms * np.sqrt(float(max(d_in, 1))))\n    y_mean = wn @ y\n\n    best = None\n    for r in range(int(restarts)):\n        phase = 1.0 + 0.917 * r\n        p_w1 = _det_matrix((d_in, hid), w1_scale, phase)\n        p_b1 = _det_matrix((1, hid), 0.1, phase + 0.37).reshape(hid)\n        p_w2 = np.zeros((hid, d_out), dtype=np.float64)\n        p_b2 = y_mean.copy()\n\n        params = [p_w1, p_b1, p_w2, p_b2]\n        m_st = [np.zeros_like(p) for p in params]\n        v_st = [np.zeros_like(p) for p in params]\n\n        for t in range(1, int(steps) + 1):\n            h = np.tanh(x @ params[0] + params[1])\n            pred = h @ params[2] + params[3]\n            d_out_err = 2.0 * wn[:, None] * (pred - y)\n\n            g_w2 = h.T @ d_out_err + wd * params[2]\n            g_b2 = np.sum(d_out_err, axis=0)\n            d_h = (d_out_err @ params[2].T) * (1.0 - h * h)\n            g_w1 = x.T @ d_h + wd * params[0]\n            g_b1 = np.sum(d_h, axis=0)\n\n            grads = (g_w1, g_b1, g_w2, g_b2)\n            bc1 = 1.0 - 0.9 ** t\n            bc2 = 1.0 - 0.999 ** t\n            for i in range(4):\n                g = grads[i]\n                m_st[i] = 0.9 * m_st[i] + 0.1 * g\n                v_st[i] = 0.999 * v_st[i] + 0.001 * (g * g)\n                params[i] = params[i] - lr * (m_st[i] / bc1) / (\n                    np.sqrt(v_st[i] / bc2) + 1e-8\n                )\n\n        # Weighted ridge refit of the linear output layer for fixed features.\n        h = np.tanh(x @ params[0] + params[1])\n        design = np.concatenate([h, np.ones((n, 1), dtype=np.float64)], axis=1)\n        w_design = design * wn[:, None]\n        gram = design.T @ w_design\n        diag_mean = float(np.mean(np.diag(gram))) if gram.shape[0] > 0 else 0.0\n        lam = max(1e-12, ridge_out * max(diag_mean, 1e-9))\n        reg = lam * np.eye(design.shape[1], dtype=np.float64)\n        reg[-1, -1] = 0.0\n        try:\n            theta = np.linalg.solve(gram + reg, w_design.T @ y)\n        except np.linalg.LinAlgError:\n            sw = np.sqrt(np.maximum(wn, 0.0))[:, None]\n            theta = np.linalg.lstsq(design * sw, y * sw, rcond=None)[0]\n        if np.all(np.isfinite(theta)) and theta.shape == (design.shape[1], d_out):\n            params[2] = theta[:-1, :]\n            params[3] = theta[-1, :]\n\n        pred = np.tanh(x @ params[0] + params[1]) @ params[2] + params[3]\n        loss = _weighted_mse(pred, y, wn)\n        ok = np.all(np.isfinite(pred))\n        for p in params:\n            ok = ok and bool(np.all(np.isfinite(p)))\n        if ok and (best is None or loss < best[0]):\n            best = (\n                loss,\n                params[0].copy(),\n                params[1].copy(),\n                params[2].copy(),\n                params[3].copy(),\n            )\n\n    if best is None:\n        return (\n            np.zeros((d_in, hid), dtype=np.float64),\n            np.zeros(hid, dtype=np.float64),\n            np.zeros((hid, d_out), dtype=np.float64),\n            y_mean.astype(np.float64),\n        )\n\n    _, w1, b1, w2, b2 = best\n\n    # Output magnitude guard (keeps the residual branch bounded off-manifold).\n    pred = np.tanh(x @ w1 + b1) @ w2 + b2\n    max_abs = float(np.max(np.abs(pred))) if pred.size else 0.0\n    cap = 2.5 * u_max\n    if np.isfinite(max_abs) and max_abs > cap and max_abs > 0.0:\n        scale = cap / max_abs\n        w2 = w2 * scale\n        b2 = b2 * scale\n\n    return w1, b1, w2, b2\n\n\n# ----------------------------------------------------------------------------- #\n# main slow-loop entry point\n# ----------------------------------------------------------------------------- #\ndef evolve_slow_loop_update(\n    params_copy: dict[str, Any],\n    pool2_data: dict[str, Any],\n    pool0_replay_data: dict[str, Any],\n    context: dict[str, Any],\n) -> dict[str, Any]:\n    u_max = _get_u_max(context)\n\n    # --- base branch: READ ONLY (bit-exact preservation of ID behaviour) ------ #\n    W_dyn_z = np.asarray(params_copy[\"W_dyn_z\"], dtype=np.float64)\n    W_dyn_a = np.asarray(params_copy[\"W_dyn_a\"], dtype=np.float64)\n    b_dyn = np.asarray(params_copy[\"b_dyn\"], dtype=np.float64)\n\n    lat_dim = int(W_dyn_z.shape[0])\n    act_dim = int(W_dyn_a.shape[0])\n\n    # --- residual branch shapes (from the parameter schema) ------------------- #\n    d_in, hid, d_out = 28, 16, 2\n    if \"res_W1\" in params_copy:\n        arr = np.asarray(params_copy[\"res_W1\"])\n        if arr.ndim == 2 and arr.shape[0] > 0 and arr.shape[1] > 0:\n            d_in = int(arr.shape[0])\n            hid = int(arr.shape[1])\n    if \"res_W2\" in params_copy:\n        arr = np.asarray(params_copy[\"res_W2\"])\n        if arr.ndim == 2 and arr.shape[0] > 0 and arr.shape[1] > 0:\n            d_out = int(arr.shape[1])\n            if int(arr.shape[0]) == hid:\n                pass\n            else:\n                hid = int(arr.shape[0]) if int(arr.shape[0]) > 0 else hid\n\n    # output dimensionality of the residual policy follows the action dim\n    if act_dim > 0 and act_dim != d_out:\n        d_out = act_dim\n\n    # --- safe defaults (no-op residual) --------------------------------------- #\n    res_w_dyn_z = np.zeros((lat_dim, lat_dim), dtype=np.float64)\n    res_w_dyn_a = np.zeros((act_dim, lat_dim), dtype=np.float64)\n    res_b_dyn = np.zeros(lat_dim, dtype=np.float64)\n    res_w1 = np.zeros((d_in, hid), dtype=np.float64)\n    res_b1 = np.zeros(hid, dtype=np.float64)\n    res_w2 = np.zeros((hid, d_out), dtype=np.float64)\n    res_b2 = np.zeros(d_out, dtype=np.float64)\n\n    p2 = _extract_pool(pool2_data, True)\n    p0 = _extract_pool(pool0_replay_data, False)\n\n    if p2 is not None:\n        x2 = p2[\"x\"]\n        z2 = p2[\"z\"]\n        ub2 = p2[\"u_base\"]\n        ue2 = p2[\"u_exec\"]\n        zn2 = p2[\"z_next\"]\n\n        shapes_ok = (\n            z2.shape[1] == lat_dim\n            and ue2.shape[1] == act_dim\n            and zn2.shape[1] == lat_dim\n            and ub2.shape[1] == act_dim\n            and lat_dim >= 4\n            and act_dim >= 2\n        )\n\n        if shapes_ok:\n            # 1) Residual dynamics fitted STRICTLY on Pool-2 OOD transitions.\n            z_base_next = z2 + z2 @ W_dyn_z + ue2 @ W_dyn_a + b_dyn\n            dz_target = zn2 - z_base_next\n            dz_finite = np.all(np.isfinite(dz_target), axis=1)\n            if np.any(dz_finite):\n                rz, ra, rb = _fit_ridge_dynamics(\n                    z2[dz_finite], ue2[dz_finite], dz_target[dz_finite], ridge=1e-3\n                )\n                res_w_dyn_z = rz\n                res_w_dyn_a = ra\n                res_b_dyn = rb\n\n            # 2) Velocity-drift inversion through the frozen base actuator map.\n            B_vel = W_dyn_a[:, 2:4]  # (act_dim, 2) action -> latent velocity\n            try:\n                B_pinv = np.linalg.pinv(B_vel)\n            except np.linalg.LinAlgError:\n                B_pinv = np.zeros((2, act_dim), dtype=np.float64)\n            if not np.all(np.isfinite(B_pinv)):\n                B_pinv = np.zeros((2, act_dim), dtype=np.float64)\n\n            Rz_v = res_w_dyn_z[:, 2:4]  # (lat_dim, 2)\n            Ra_v = res_w_dyn_a[:, 2:4]  # (act_dim, 2)\n            rb_v = res_b_dyn[2:4]  # (2,)\n\n            # One self-consistency refinement only if the action loop contracts.\n            loop_mat = Ra_v @ B_pinv\n            try:\n                rho = float(np.max(np.abs(np.linalg.eigvals(loop_mat))))\n            except np.linalg.LinAlgError:\n                rho = 1.0\n            refine = bool(np.isfinite(rho) and rho < 0.5 and 0.0 <= rho)\n\n            def _cancel_target(z_arr: np.ndarray, ub_arr: np.ndarray) -> np.ndarray:\n                \"\"\"Ideal OOD action: cancel predicted residual velocity drift.\"\"\"\n                drift = z_arr @ Rz_v + ub_arr @ Ra_v + rb_v\n                u_des = np.clip(ub_arr - drift @ B_pinv, -u_max, u_max)\n                if refine:\n                    drift2 = z_arr @ Rz_v + u_des @ Ra_v + rb_v\n                    u_des = np.clip(ub_arr - drift2 @ B_pinv, -u_max, u_max)\n                return u_des\n\n            # 3) Distillation states: Pool-2 (OOD) + Pool-0 replay (corridor).\n            x_parts = []\n            z_parts = []\n            ub_parts = []\n            w_parts = []\n\n            if x2.shape[1] == d_in and ub2.shape[1] == act_dim:\n                x_parts.append(x2)\n                z_parts.append(z2)\n                ub_parts.append(ub2)\n                w_parts.append(np.ones(x2.shape[0], dtype=np.float64))\n\n            if (\n                p0 is not None\n                and p0[\"x\"].shape[1] == d_in\n                and p0[\"z\"].shape[1] == lat_dim\n                and p0[\"u_base\"].shape[1] == act_dim\n            ):\n                x_parts.append(p0[\"x\"])\n                z_parts.append(p0[\"z\"])\n                ub_parts.append(p0[\"u_base\"])\n                w_parts.append(np.full(p0[\"x\"].shape[0], 0.85, dtype=np.float64))\n\n            if x_parts:\n                x_real = np.concatenate(x_parts, axis=0)\n                z_real = np.concatenate(z_parts, axis=0)\n                ub_real = np.concatenate(ub_parts, axis=0)\n                w_real = np.concatenate(w_parts, axis=0)\n\n                u_des_real = _cancel_target(z_real, ub_real)\n                du_real = np.clip(u_des_real - ub_real, -3.0 * u_max, 3.0 * u_max)\n\n                x_train_list = [x_real]\n                y_train_list = [du_real]\n                w_train_list = [w_real]\n\n                # 4) Deterministic jitter augmentation around the observed states\n                #    (smoother generalisation across the corridor).  Only used when\n                #    the frozen base policy forward can be verified on the data.\n                W1b = np.asarray(params_copy[\"W1\"], dtype=np.float64)\n                b1b = np.asarray(params_copy[\"b1\"], dtype=np.float64)\n                W2b = np.asarray(params_copy[\"W2\"], dtype=np.float64)\n                b2b = np.asarray(params_copy[\"b2\"], dtype=np.float64)\n\n                base_net_ok = False\n                u_coef = None\n                u_bias = None\n                if (\n                    W1b.shape[0] == d_in\n                    and W1b.shape[1] == b1b.shape[0]\n                    and W2b.shape[0] == b1b.shape[0]\n                    and W2b.shape[1] == act_dim\n                ):\n                    h_b = np.tanh(x_real @ W1b + b1b)\n                    t_raw = np.tanh(h_b @ W2b + b2b)  # (n, act_dim)\n                    coef = np.zeros(act_dim, dtype=np.float64)\n                    bias = np.zeros(act_dim, dtype=np.float64)\n                    fit_ok = True\n                    for j in range(act_dim):\n                        tj = t_raw[:, j]\n                        lhs = np.stack([tj, np.ones_like(tj)], axis=1)\n                        try:\n                            sol = np.linalg.lstsq(lhs, ub_real[:, j], rcond=None)[0]\n                        except np.linalg.LinAlgError:\n                            fit_ok = False\n                            break\n                        coef[j] = sol[0]\n                        bias[j] = sol[1]\n                    if fit_ok and np.all(np.isfinite(coef)) and np.all(np.isfinite(bias)):\n                        cand = t_raw * coef[None, :] + bias[None, :]\n                        err = float(np.max(np.abs(cand - ub_real)))\n                        tol = 0.08 * (1.0 + u_max)\n                        if np.isfinite(err) and err < tol and 0.1 < float(np.max(np.abs(coef))) < 10.0:\n                            base_net_ok = True\n                            u_coef = coef\n                            u_bias = bias\n\n                if base_net_ok and x_real.shape[0] > 0:\n                    mean_x = np.mean(x_real, axis=0)\n                    std_x = np.std(x_real, axis=0)\n                    std_x = np.maximum(std_x, 1e-3 * (1.0 + np.abs(mean_x)))\n                    n_rep = 2\n                    idx = np.arange(\n                        1, x_real.shape[0] * d_in + 1, dtype=np.float64\n                    ).reshape(x_real.shape[0], d_in)\n                    for k in range(n_rep):\n                        phase = 2.3 + 1.1 * k\n                        eps = np.sin((idx + 0.5 * k) * _S1 + phase * _S2)\n                        x_j = x_real + 0.15 * std_x[None, :] * eps\n                        h_j = np.tanh(x_j @ W1b + b1b)\n                        t_j = np.tanh(h_j @ W2b + b2b)\n                        ub_j = t_j * u_coef[None, :] + u_bias[None, :]\n                        u_des_j = _cancel_target(z_real, ub_j)\n                        du_j = np.clip(\n                            u_des_j - ub_j, -3.0 * u_max, 3.0 * u_max\n                        )\n                        x_train_list.append(x_j)\n                        y_train_list.append(du_j)\n                        w_train_list.append(w_real * 0.25)\n\n                x_train = np.concatenate(x_train_list, axis=0)\n                y_train = np.concatenate(y_train_list, axis=0)\n                w_train = np.concatenate(w_train_list, axis=0)\n\n                good = np.all(np.isfinite(x_train), axis=1) & np.all(\n                    np.isfinite(y_train), axis=1\n                )\n                good &= np.isfinite(w_train) & (w_train > 0.0)\n                if np.any(good):\n                    x_train = x_train[good]\n                    y_train = y_train[good]\n                    w_train = w_train[good]\n\n                    w1, b1, w2, b2 = _distill_residual_mlp(\n                        x_train,\n                        y_train,\n                        w_train,\n                        hid=hid,\n                        u_max=u_max,\n                        steps=400,\n                        lr=0.04,\n                        wd=3e-4,\n                        ridge_out=1e-6,\n                        restarts=3,\n                    )\n                    if (\n                        w1.shape == (d_in, hid)\n                        and b1.shape == (hid,)\n                        and w2.shape == (hid, act_dim)\n                        and b2.shape == (act_dim,)\n                        and np.all(np.isfinite(w1))\n                        and np.all(np.isfinite(b1))\n                        and np.all(np.isfinite(w2))\n                        and np.all(np.isfinite(b2))\n                    ):\n                        res_w1, res_b1, res_w2, res_b2 = w1, b1, w2, b2\n                    if isinstance(context, dict):\n                        context[\"reported_train_steps\"] = 400\n                        context[\"reported_distill_samples\"] = int(x_train.shape[0])\n\n    # --- write ONLY the residual branch, enable dual-branch routing ------------ #\n    if not np.all(np.isfinite(res_w_dyn_z)):\n        res_w_dyn_z = np.zeros((lat_dim, lat_dim), dtype=np.float64)\n    if not np.all(np.isfinite(res_w_dyn_a)):\n        res_w_dyn_a = np.zeros((act_dim, lat_dim), dtype=np.float64)\n    if not np.all(np.isfinite(res_b_dyn)):\n        res_b_dyn = np.zeros(lat_dim, dtype=np.float64)\n\n    params_copy[\"res_W_dyn_z\"] = res_w_dyn_z.astype(np.float32)\n    params_copy[\"res_W_dyn_a\"] = res_w_dyn_a.astype(np.float32)\n    params_copy[\"res_b_dyn\"] = res_b_dyn.astype(np.float32)\n    params_copy[\"res_W1\"] = res_w1.astype(np.float32)\n    params_copy[\"res_b1\"] = res_b1.astype(np.float32)\n    params_copy[\"res_W2\"] = res_w2.astype(np.float32)\n    params_copy[\"res_b2\"] = res_b2.astype(np.float32)\n    params_copy[\"residual_enabled\"] = True\n\n    return params_copy\n",
+  "diagnostic_run1_ambiguous_prompt_contrast": {
+    "note": "Initial 3-round live run prior to clarifying BlindDualRSIRouter dual-branch routing semantics in SLOW_LOOP_LLM_SYSTEM_PROMPT. deepseek-reasoner preserved 8/8 ID zero-regression on all 3 rounds but zero-anchored Pool-0 into the residual branch, causing Pool-2 corridor collisions (50%/33%/67%); WeightGate + dual atomic rollback blocked all 3 rounds safely and preserved bit-exact sha256_v1.",
+    "elapsed_seconds": 373.377,
+    "promoted": false,
+    "sha256_v1": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+    "sha256_final": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+    "total_llm_usage": {
+      "prompt_tokens": 459382,
+      "completion_tokens": 99437,
+      "total_tokens": 558819,
+      "reasoning_tokens": 81440
+    },
+    "rounds_summary": [
+      {
+        "round_index": 0,
+        "policy_code_sha256": "f25570deb1619daa0ea8891142a3ef9d833da60a71c307b99496b7622f158036",
+        "ast_passed": true,
+        "weight_changed": true,
+        "dual_rolled_back": true,
+        "accepted": false,
+        "failure_stage": "weight_gate",
+        "rejection_reason": "WeightGate rejected (ID zero-regression failed): ID hold-out pass_count regressed: 0 < 8",
+        "id_pass_after": 0,
+        "ood_pass_after": 0,
+        "ood_col_after": 0.8333,
+        "llm_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "elapsed_seconds": 1.44,
+        "git_tag": "rejected-slow-0"
+      },
+      {
+        "round_index": 1,
+        "policy_code_sha256": "76681c7777dda2f7d2358b3f0660ac6460f47334f2f9e12bafd7a42f4afcc3c1",
+        "ast_passed": true,
+        "weight_changed": true,
+        "dual_rolled_back": true,
+        "accepted": false,
+        "failure_stage": "weight_gate",
+        "rejection_reason": "WeightGate rejected: insufficient Pool-2 OOD improvement (pass 4->2, score 0.6585->0.3649, goal 0.6667->0.8333, col 0.0000->0.5000).",
+        "id_pass_after": 8,
+        "ood_pass_after": 2,
+        "ood_col_after": 0.5,
+        "llm_usage": {
+          "prompt_tokens": 148802,
+          "completion_tokens": 37788,
+          "total_tokens": 186590,
+          "reasoning_tokens": 32507
+        },
+        "elapsed_seconds": 1.3758,
+        "git_tag": "rejected-slow-1"
+      },
+      {
+        "round_index": 2,
+        "policy_code_sha256": "d3fbc9e66e9ddafa26585a6f0d535f8612372b843f5ec710f5c9309b5c608a52",
+        "ast_passed": true,
+        "weight_changed": true,
+        "dual_rolled_back": true,
+        "accepted": false,
+        "failure_stage": "weight_gate",
+        "rejection_reason": "WeightGate rejected: insufficient Pool-2 OOD improvement (pass 4->3, score 0.6585->0.4859, goal 0.6667->0.5000, col 0.0000->0.3333).",
+        "id_pass_after": 8,
+        "ood_pass_after": 3,
+        "ood_col_after": 0.3333,
+        "llm_usage": {
+          "prompt_tokens": 193084,
+          "completion_tokens": 23376,
+          "total_tokens": 216460,
+          "reasoning_tokens": 17162
+        },
+        "elapsed_seconds": 1.0755,
+        "git_tag": "rejected-slow-2"
+      },
+      {
+        "round_index": 3,
+        "policy_code_sha256": "b69f205a0ac3ba22a1ff4a66fcdf2fb2631a8903817bc110bbf79302ed0660c9",
+        "ast_passed": true,
+        "weight_changed": true,
+        "dual_rolled_back": true,
+        "accepted": false,
+        "failure_stage": "weight_gate",
+        "rejection_reason": "WeightGate rejected: insufficient Pool-2 OOD improvement (pass 4->2, score 0.6585->0.3441, goal 0.6667->0.6667, col 0.0000->0.6667).",
+        "id_pass_after": 8,
+        "ood_pass_after": 2,
+        "ood_col_after": 0.6667,
+        "llm_usage": {
+          "prompt_tokens": 117496,
+          "completion_tokens": 38273,
+          "total_tokens": 155769,
+          "reasoning_tokens": 31771
+        },
+        "elapsed_seconds": 0.9736,
+        "git_tag": "rejected-slow-3"
+      }
+    ],
+    "stage5_sealed_blind_holdout_suites": {
+      "ID": {
+        "split": "pool1_id_holdout_v2_blind",
+        "pass_rate": 1.0,
+        "mean_score": 0.9771,
+        "goal_success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.0694,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 0.5892,
+        "guarded_step_ratio": 0.0,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "Obs-Visual": {
+        "split": "pool3_obs_visual_v2_blind",
+        "pass_rate": 1.0,
+        "mean_score": 0.9724,
+        "goal_success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.115,
+        "mean_supply_demand_ratio": 1.5495,
+        "mean_normalized_innovation": 2.7333,
+        "guarded_step_ratio": 0.1019,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "Obs-Actuator": {
+        "split": "pool3_obs_actuator_v2_blind",
+        "pass_rate": 1.0,
+        "mean_score": 0.9858,
+        "goal_success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.0191,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 0.336,
+        "guarded_step_ratio": 0.0,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "Dyn-OOD": {
+        "split": "pool3_dyn_ood_v2_blind",
+        "pass_rate": 0.8333,
+        "mean_score": 0.8152,
+        "goal_success_rate": 0.8333,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.3914,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 38.5854,
+        "guarded_step_ratio": 0.9444,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 90,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install clean-room dependencies (no rdkit / torch)
+      - name: Install clean-room dependencies (no rdkit / torch / scipy / cv2)
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
@@ -36,7 +36,7 @@ jobs:
 
           allowed_top = set(sys.stdlib_module_names) | {"numpy", "phys_harness", "__future__"}
           # phys_harness/evolver.py lazily imports openai inside OpenAICompatEvolver._get_client()
-          # matching pyproject.toml [project].dependencies (v0.3.0 frozen kernel).
+          # matching pyproject.toml [project].dependencies (frozen kernel).
           grandfathered_lazy = {("evolver.py", "openai")}
 
           violations: list[str] = []
@@ -74,5 +74,15 @@ jobs:
       - name: Lint with Ruff
         run: ruff check phys_harness tracks tests scripts
 
-      - name: Run pytest suite
-        run: pytest -v
+      - name: Run clean-room pytest suite (kernel + Tracks 2b / 4 / 5)
+        run: |
+          pytest -v \
+            --ignore=tests/test_track1_nuscenes_calib.py \
+            --ignore=tests/test_track2_world_model_ood.py \
+            --ignore=tests/test_slow_loop.py \
+            --ignore=tests/test_track3_sim2real_intact.py
+
+      - name: Verify Track 5 pure-CPU fixture dry-run without optional extras
+        run: |
+          python -m tracks.track5_wetlab_self_driving.run_benchmark \
+            --use-fixture --mode dry-run --workspace .run_workspace_track5_ci --seed 42

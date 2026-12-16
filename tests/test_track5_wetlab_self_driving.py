@@ -157,9 +157,20 @@ def test_causal_history_anti_leakage_enforcement(
     fitted_v1_adapter: WetLabIntentPolicyAdapter,
 ) -> None:
     """Adapter must reject future/current step index, duplicates, target ID, or missing meta."""
-    sample = shared_fixture_bundle.pool1_id_holdout[0]
+    sample = shared_fixture_bundle.pool1_id_holdout[dp.HISTORY_STEPS]
     pre_obs = preprocess_observation_exoskeleton(sample.to_raw_observation())
     valid_ctx, _ = fitted_v1_adapter.build_step_context(sample, pre_obs)
+
+    # First record of every pool must have strictly empty causal history (no self-leakage).
+    first_rec = shared_fixture_bundle.pool1_id_holdout[0]
+    assert first_rec.step_idx == 0
+    assert first_rec.history_indices == ()
+    assert first_rec.history_action_ids == ()
+    assert first_rec.action_history.shape == (0, dp.ACTION_DIM)
+    first_ctx, _ = fitted_v1_adapter.build_step_context(
+        first_rec, preprocess_observation_exoskeleton(first_rec.to_raw_observation())
+    )
+    assert fitted_v1_adapter.predict_direct(first_ctx).mode == "direct"
 
     out_direct = fitted_v1_adapter.predict_direct(valid_ctx)
     out_guarded = fitted_v1_adapter.predict_guarded(valid_ctx, num_candidates=16)
@@ -526,3 +537,141 @@ def test_cli_fixture_dry_run_end_to_end(tmp_path: Path) -> None:
     assert roi["plates_rescued_by_exoskeleton"] > 0
     assert roi["wells_saved_by_guarded_pilot"] > 0
     assert roi["total_estimated_savings_usd"] > 0.0
+
+
+def test_real_csv_explicit_batch_split_preserves_original_batches(tmp_path: Path) -> None:
+    """P1 regression: real CSV with original batch column must split strictly by original batch."""
+    rows = [
+        "mol,CID,pIC50,plate_batch",
+        # 8 distinct scaffolds across 4 original experimental batches (2 scaffolds per batch).
+        "c1ccc2ncncc2c1,C01,6.5,EXP_BATCH_A",
+        "c1ccc2ncncc2c1F,C02,6.6,EXP_BATCH_A",
+        "c1ccc2[nH]ccc2c1,C03,6.2,EXP_BATCH_A",
+        "c1ccc2[nH]cnc2c1,C04,6.4,EXP_BATCH_B",
+        "c1ccc2[nH]cnc2c1Cl,C05,6.3,EXP_BATCH_B",
+        "c1ccc2ncccc2c1,C06,6.1,EXP_BATCH_B",
+        "O=S(=O)(Nc1ccccc1)c2ccccc2,C07,7.1,EXP_BATCH_C",
+        "O=S(=O)(Nc1ccccc1)c2ccccc2F,C08,7.2,EXP_BATCH_C",
+        "OB(O)c1ccc2ccccc2c1,C09,7.0,EXP_BATCH_C",
+        "C1COCCOCCOCCOCCO1,C10,7.4,EXP_BATCH_D",
+        "O=c1ccc2ccccc2o1,C11,7.3,EXP_BATCH_D",
+        "c1ccc2c(c1)[nH]c3ccccc23,C12,7.5,EXP_BATCH_D",
+    ]
+    csv_file = tmp_path / "bace.csv"
+    csv_file.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    bundle = load_wetlab_csv_dataset(
+        tmp_path,
+        dataset_kind="bace",
+        batch_col="plate_batch",
+        seed=42,
+    )
+    bundle.assert_zero_leakage()
+    assert bundle.has_explicit_batch_col is True
+
+    # Every record must retain its exact original CSV batch_id (never overwritten synthetically).
+    original_batches = {"EXP_BATCH_A", "EXP_BATCH_B", "EXP_BATCH_C", "EXP_BATCH_D"}
+    all_recs = (
+        bundle.pool0_train
+        + bundle.pool1_id_holdout
+        + bundle.pool2_ood_backflow
+        + bundle.pool3_ood_holdout
+    )
+    assert {r.batch_id for r in all_recs} == original_batches
+    assert len(all_recs) == 12
+
+    # Missing explicit batch_col must fail loudly with KeyError.
+    with pytest.raises(KeyError, match="nonexistent_batch"):
+        load_wetlab_csv_dataset(tmp_path, dataset_kind="bace", batch_col="nonexistent_batch")
+
+    # Fewer than 4 original batches in a CSV with explicit batch column must raise ValueError.
+    bad_rows = [
+        "mol,CID,pIC50,batch_id",
+        "c1ccc2ncncc2c1,C1,6.5,B1",
+        "c1ccc2ncncc2c1F,C2,6.6,B1",
+        "c1ccc2[nH]ccc2c1,C3,6.2,B1",
+        "c1ccc2[nH]cnc2c1,C4,6.4,B2",
+        "c1ccc2ncccc2c1,C5,6.1,B2",
+        "O=S(=O)(Nc1ccccc1)c2ccccc2,C6,7.1,B2",
+        "OB(O)c1ccc2ccccc2c1,C7,7.0,B3",
+        "C1COCCOCCOCCOCCO1,C8,7.4,B3",
+    ]
+    bad_dir = tmp_path / "too_few_batches"
+    bad_dir.mkdir()
+    (bad_dir / "bace.csv").write_text("\n".join(bad_rows) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="at least 4 distinct original batches"):
+        load_wetlab_csv_dataset(bad_dir, dataset_kind="bace")
+
+
+def test_p2_causal_window_slice_bounds_and_tox21_polarity(
+    tmp_path: Path,
+    fitted_v1_adapter: WetLabIntentPolicyAdapter,
+) -> None:
+    """P2 regression: step-0 causal history, build_intent slice bounds & Tox21 polarity."""
+    # 1. _partition_four_way never slices out of bounds or yields empty pools for n=4..12.
+    for n in range(4, 13):
+        p0, p1, p2, p3 = dp._partition_four_way(list(range(n)))  # noqa: SLF001
+        assert all(len(p) >= 1 for p in (p0, p1, p2, p3))
+        assert len(p0) + len(p1) + len(p2) + len(p3) == n
+
+    # 2. build_intent must read mol_features[MOL_FEAT_DIM-8:-6], NEVER assay readout z[24:27].
+    z_a = np.zeros(32, dtype=np.float32)
+    z_a[dp.MOL_FEAT_DIM - 8] = 0.75
+    z_a[dp.MOL_FEAT_DIM - 7] = 0.40
+    z_b = z_a.copy()
+    z_b[24:27] = np.array([9.9, -8.8, 0.99], dtype=np.float32)  # tamper post-assay channels
+    goal = {"target_pIC50": 7.5, "max_toxicity": 0.25}
+    intent_a = fitted_v1_adapter.build_intent(z_a, goal)
+    intent_b = fitted_v1_adapter.build_intent(z_b, goal)
+    assert np.allclose(intent_a, intent_b)
+    assert np.isclose(intent_a[-2], 0.75)
+    assert np.isclose(intent_a[-1], 0.40)
+
+    # 3. Tox21 label polarity: 0 (non-toxic) -> true_toxicity=0.0, higher true_activity than 1.
+    tox_rows = [
+        "mol_id,smiles,NR-AR,NR-AhR,SR-MMP,batch_id",
+        "M1,c1ccc2ncncc2c1,0,0,0,TB1",
+        "M2,c1ccc2ncncc2c1F,0,0,0,TB1",
+        "M3,c1ccc2[nH]ccc2c1,1,0,0,TB2",
+        "M4,c1ccc2[nH]ccc2c1Cl,0,1,0,TB2",
+        "M5,O=S(=O)(Nc1ccccc1)c2ccccc2,1,1,1,TB3",
+        "M6,O=S(=O)(Nc1ccccc1)c2ccccc2F,1,1,1,TB3",
+        "M7,C1COCCOCCOCCOCCO1,1,1,0,TB4",
+        "M8,C1COCCOCCOCCOCCO1C,0,0,0,TB4",
+    ]
+    tox_dir = tmp_path / "tox21_polarity"
+    tox_dir.mkdir()
+    (tox_dir / "tox21.csv").write_text("\n".join(tox_rows) + "\n", encoding="utf-8")
+
+    tox_bundle = load_wetlab_csv_dataset(tox_dir, dataset_kind="tox21", seed=42)
+    tox_bundle.assert_zero_leakage()
+    all_tox = (
+        tox_bundle.pool0_train
+        + tox_bundle.pool1_id_holdout
+        + tox_bundle.pool2_ood_backflow
+        + tox_bundle.pool3_ood_holdout
+    )
+    by_raw = {r.sample_id.split("_")[1]: r for r in all_tox}
+
+    # Non-toxic (0/3) has true_toxicity=0.0 and high desirability activity (8.0).
+    assert np.isclose(by_raw["M1"].true_toxicity, 0.0)
+    assert np.isclose(by_raw["M1"].true_activity, 8.0)
+    # Toxic (3/3) has true_toxicity=1.0 and lower desirability activity (5.0).
+    assert np.isclose(by_raw["M5"].true_toxicity, 1.0)
+    assert np.isclose(by_raw["M5"].true_activity, 5.0)
+    assert by_raw["M1"].true_activity > by_raw["M5"].true_activity
+
+    # Every pool's causal history indices strictly satisfy 0 <= h < step_idx with zero self-leak.
+    for pool in (
+        tox_bundle.pool0_train,
+        tox_bundle.pool1_id_holdout,
+        tox_bundle.pool2_ood_backflow,
+        tox_bundle.pool3_ood_holdout,
+    ):
+        assert pool[0].step_idx == 0
+        assert pool[0].history_indices == ()
+        assert pool[0].action_history.shape == (0, dp.ACTION_DIM)
+        for rec in pool:
+            assert all(0 <= h < rec.step_idx for h in rec.history_indices)
+            assert len(rec.history_indices) == rec.action_history.shape[0]
+

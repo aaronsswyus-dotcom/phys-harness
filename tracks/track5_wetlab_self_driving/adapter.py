@@ -363,8 +363,8 @@ class WetLabIntentPolicyAdapter(IntentPolicyAdapter):
                 max_vol / 100.0,
                 min_vol / 100.0,
                 planned_wells / FULL_PLATE_WELLS,
-                float(z[-8]),  # heavy-atom proxy from mol_features
-                float(z[-7]),  # aromatic ratio from mol_features
+                float(z[MOL_FEAT_DIM - 8]),  # heavy-atom proxy from mol_features
+                float(z[MOL_FEAT_DIM - 7]),  # aromatic ratio from mol_features
             ],
             dtype=np.float32,
         )

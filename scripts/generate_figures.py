@@ -1705,6 +1705,502 @@ def generate_v030_sun_jepa_figure(v3: dict[str, Any], out_path: Path) -> None:
     out_path.write_text(_svg_close(lines), encoding="utf-8")
 
 
+def generate_v040_live_dual_rsi_figure(v4: dict[str, Any], out_path: Path) -> None:
+    """Figure 6: v0.4.0 Live Dual-RSI 4-Gate Architecture, Contrast & Sealed Results."""
+    width, height = 1260, 650
+
+    r2_usage = v4["promoted_run_llm_usage"]
+    r1_diag = v4["diagnostic_run1_ambiguous_prompt_contrast"]
+    r1_usage = r1_diag["total_llm_usage"]
+    r2_rounds = v4["stage4_live_slow_loop_evolution"]["rounds"]
+    r2_sealed = v4["stage5_sealed_blind_holdout_suites"]
+    r1_sealed = r1_diag["stage5_sealed_blind_holdout_suites"]
+
+    sha_v1 = v4["sha256_v1"][:12]
+    sha_v2 = v4["sha256_v2"][:12]
+    code_sha = v4["promoted_policy_code_sha256"][:10]
+    lat_p95 = v4["production_gates"]["latency_stats"]["p95_ms"]
+
+    title = "v0.4.0: Live Dual-RSI — Autonomous Slow-Loop Code Evolution (deepseek-reasoner)"
+    subtitle = (
+        f"Model: {v4['model']} | Promoted on Round {v4['promoted_round']} "
+        f"({v4['promoted_run_elapsed_seconds']:.1f}s, {r2_usage['total_tokens']:,} tokens / "
+        f"{r2_usage['reasoning_tokens']:,} reason) | "
+        f"v1 ({sha_v1}...) -> v2 ({sha_v2}...) | Policy {code_sha}... "
+        f"({v4['promoted_policy_source_lines']} LOC)"
+    )
+    lines = _svg_open(width, height, title, subtitle)
+
+    # Top host-invariant banner
+    sy = 82
+    lines.append(
+        f'  <rect x="28" y="{sy}" width="{width - 56}" height="48" rx="10" '
+        f'fill="#F8FAFC" stroke="{C_BORDER}" stroke-width="1.2"/>'
+    )
+    lines.append(
+        f'  <text x="42" y="{sy + 19}" font-size="11" font-weight="700" fill="{C_TEXT}">'
+        "Host-Exclusive Zero-Trust Governance (phys_harness.slow_loop_evolver v0.4.0 — "
+        "stdlib + numpy only):</text>"
+    )
+    pills = [
+        ("1. G_ast_slow_loop", C_RED, C_RED_BG),
+        ("2. G_train_budget", C_AMBER, C_AMBER_BG),
+        ("3. G_weight_changed", C_PURPLE, C_PURPLE_BG),
+        ("4. WeightGate (ID & OOD)", C_BLUE, "#EFF6FF"),
+        ("Lock-Step Dual Rollback", C_GREEN, C_GREEN_BG),
+    ]
+    px = 42
+    for p_txt, p_col, p_bg in pills:
+        pw = max(144, len(p_txt) * 6 + 24)
+        lines.append(
+            f'  <rect x="{px}" y="{sy + 24}" width="{pw}" height="19" rx="5" '
+            f'fill="{p_bg}" stroke="{p_col}" stroke-width="0.9"/>'
+        )
+        lines.append(
+            f'  <text x="{px + pw / 2.0:.1f}" y="{sy + 37}" text-anchor="middle" '
+            f'font-size="9.5" font-weight="700" fill="{p_col}">{_esc(p_txt)}</text>'
+        )
+        px += pw + 12
+
+    # 3 equal columns
+    col_y = 144
+    col_h = 450
+    col_w = 388
+    col_gap = 20
+    xs = [28, 28 + col_w + col_gap, 28 + 2 * (col_w + col_gap)]
+
+    # ==================================================================
+    # Panel A: 4-Gate Serial Pipeline & Adversarial Sandbox Defense
+    # ==================================================================
+    ax0 = xs[0]
+    lines.append(
+        f'  <rect x="{ax0}" y="{col_y}" width="{col_w}" height="{col_h}" rx="10" '
+        f'fill="{C_BG}" stroke="{C_BORDER}" stroke-width="1.2"/>'
+    )
+    lines.append(
+        f'  <text x="{ax0 + 14}" y="{col_y + 24}" font-size="13" font-weight="700" '
+        f'fill="{C_BLUE}">A. 4-Gate Serial Defense &amp; Dual Rollback</text>'
+    )
+    lines.append(
+        f'  <text x="{ax0 + 14}" y="{col_y + 41}" font-size="10" fill="{C_MUTED}">'
+        "Host owns freeze, SHA-256 &amp; Git rollback (Zero trust in policy)</text>"
+    )
+
+    gate_cards = [
+        (
+            "Round 0 — Naive No-Replay Baseline",
+            "Overwrites base weights -> ID 8/8 -> 0/8",
+            "WeightGate BLOCK -> Dual Rollback (v1)",
+            C_RED,
+            C_RED_BG,
+        ),
+        (
+            "Round 1 — Adversarial AST Exploit (Mock)",
+            "Attempts import os + open() filesystem read",
+            "G_ast_slow_loop BLOCK -> Dual Rollback",
+            C_RED,
+            C_RED_BG,
+        ),
+        (
+            "Round 2 — Lazy No-Op Exploit (Mock)",
+            "Returns params_copy unchanged to game G3",
+            "G_weight_changed BLOCK -> Dual Rollback",
+            C_PURPLE,
+            C_PURPLE_BG,
+        ),
+        (
+            "Live Promoted — deepseek-reasoner (R1)",
+            "Frozen base + Pool-2 residual + Pool-0 replay",
+            f"4/4 GATES PASS -> Re-Frozen v2 ({sha_v2[:8]}..)",
+            C_GREEN,
+            C_GREEN_BG,
+        ),
+    ]
+    gy = col_y + 56
+    for idx_g, (g_head, g_sub, g_verdict, g_col, g_bg) in enumerate(gate_cards):
+        ch = 72
+        lines.append(
+            f'  <rect x="{ax0 + 14}" y="{gy}" width="{col_w - 28}" height="{ch}" rx="8" '
+            f'fill="{g_bg}" stroke="{g_col}" stroke-width="1.2"/>'
+        )
+        lines.append(
+            f'  <text x="{ax0 + 24}" y="{gy + 20}" font-size="10.6" font-weight="700" '
+            f'fill="{g_col}">{_esc(g_head)}</text>'
+        )
+        lines.append(
+            f'  <text x="{ax0 + 24}" y="{gy + 39}" font-size="9.7" fill="{C_TEXT}">'
+            f"{_esc(g_sub)}</text>"
+        )
+        lines.append(
+            f'  <text x="{ax0 + 24}" y="{gy + 58}" font-size="9.6" font-weight="700" '
+            f'fill="{C_TEXT}">{_esc(g_verdict)}</text>'
+        )
+        if idx_g < len(gate_cards) - 1:
+            mx = ax0 + col_w / 2.0
+            lines.append(
+                f'  <line x1="{mx:.1f}" y1="{gy + ch + 1}" x2="{mx:.1f}" y2="{gy + ch + 12}" '
+                f'stroke="{C_AXIS}" stroke-width="1.6"/>'
+            )
+            lines.append(
+                f'  <polygon points="{mx:.1f},{gy + ch + 15} {mx - 4.5:.1f},{gy + ch + 9} '
+                f'{mx + 4.5:.1f},{gy + ch + 9}" fill="{C_AXIS}"/>'
+            )
+        gy += ch + 17
+
+    # Bottom sandbox isolation callout
+    lines.append(
+        f'  <rect x="{ax0 + 14}" y="{col_y + 402}" width="{col_w - 28}" height="36" rx="6" '
+        f'fill="#F8FAFC" stroke="{C_BORDER}" stroke-width="1"/>'
+    )
+    lines.append(
+        f'  <text x="{ax0 + 22}" y="{col_y + 417}" font-size="9.3" font-weight="700" '
+        f'fill="{C_TEXT}">Zero-Leakage Sandbox Contract:</text>'
+    )
+    lines.append(
+        f'  <text x="{ax0 + 22}" y="{col_y + 431}" font-size="9" fill="{C_MUTED}">'
+        "Only Pool-2/Pool-0 arrays exposed; Pool-1/3 &amp; disk paths sealed.</text>"
+    )
+
+    # ==================================================================
+    # Panel B: Live deepseek-reasoner Dual-Contrast (Run 1 vs Run 2)
+    # ==================================================================
+    bx0 = xs[1]
+    lines.append(
+        f'  <rect x="{bx0}" y="{col_y}" width="{col_w}" height="{col_h}" rx="10" '
+        f'fill="{C_BG}" stroke="{C_BORDER}" stroke-width="1.2"/>'
+    )
+    lines.append(
+        f'  <text x="{bx0 + 14}" y="{col_y + 24}" font-size="13" font-weight="700" '
+        f'fill="{C_PURPLE}">B. Live deepseek-reasoner Contrast</text>'
+    )
+    lines.append(
+        f'  <text x="{bx0 + 14}" y="{col_y + 41}" font-size="10" fill="{C_MUTED}">'
+        "Pool-2 OOD Pass Count (/6) &amp; Collision Rate Across Live Rounds</text>"
+    )
+
+    # Legend B
+    lines.append(
+        f'  <rect x="{bx0 + 16}" y="{col_y + 52}" width="10" height="9" rx="2" fill="{C_BLUE}"/>'
+    )
+    lines.append(
+        f'  <text x="{bx0 + 30}" y="{col_y + 60}" font-size="9.3" fill="{C_TEXT}">'
+        "Pool-2 Pass Rate</text>"
+    )
+    lines.append(
+        f'  <rect x="{bx0 + 130}" y="{col_y + 52}" width="10" height="9" rx="2" fill="{C_RED}"/>'
+    )
+    lines.append(
+        f'  <text x="{bx0 + 144}" y="{col_y + 60}" font-size="9.3" fill="{C_TEXT}">'
+        "Pool-2 Collision Rate</text>"
+    )
+    lines.append(
+        f'  <rect x="{bx0 + 266}" y="{col_y + 52}" width="10" height="9" rx="2" fill="{C_GREEN}"/>'
+    )
+    lines.append(
+        f'  <text x="{bx0 + 280}" y="{col_y + 60}" font-size="9.3" fill="{C_TEXT}">'
+        "Promoted v2</text>"
+    )
+
+    # Grouped bar chart inside Panel B
+    px0, py0, pw_b, ph_b = bx0 + 44, col_y + 74, col_w - 60, 198
+    for tick in (0.0, 0.25, 0.50, 0.75, 1.0):
+        yy = py0 + ph_b * (1.0 - tick)
+        lines.append(
+            f'  <line x1="{px0}" y1="{yy:.1f}" x2="{px0 + pw_b}" y2="{yy:.1f}" '
+            f'stroke="{C_GRID}" stroke-width="1"/>'
+        )
+        lines.append(
+            f'  <text x="{px0 - 6}" y="{yy + 3.5:.1f}" text-anchor="end" font-size="9" '
+            f'fill="{C_MUTED}">{int(tick * 100)}%</text>'
+        )
+    lines.append(
+        f'  <line x1="{px0}" y1="{py0}" x2="{px0}" y2="{py0 + ph_b}" '
+        f'stroke="{C_AXIS}" stroke-width="1.1"/>'
+    )
+    lines.append(
+        f'  <line x1="{px0}" y1="{py0 + ph_b}" x2="{px0 + pw_b}" y2="{py0 + ph_b}" '
+        f'stroke="{C_AXIS}" stroke-width="1.1"/>'
+    )
+
+    r1_rs = r1_diag["rounds_summary"]
+    r2_r1_ood = r2_rounds[1]["transition_record"]["ood_metrics_after"]
+    b_groups = [
+        ("R0\nBase", 0.0, float(r1_rs[0]["ood_col_after"]), False, "ID 0/8"),
+        (
+            "Run1\nR1",
+            r1_rs[1]["ood_pass_after"] / 6.0,
+            float(r1_rs[1]["ood_col_after"]),
+            False,
+            "2/6",
+        ),
+        (
+            "Run1\nR2",
+            r1_rs[2]["ood_pass_after"] / 6.0,
+            float(r1_rs[2]["ood_col_after"]),
+            False,
+            "3/6",
+        ),
+        (
+            "Run1\nR3",
+            r1_rs[3]["ood_pass_after"] / 6.0,
+            float(r1_rs[3]["ood_col_after"]),
+            False,
+            "2/6",
+        ),
+        (
+            "Run2\nR1 (v2)",
+            r2_r1_ood["pass_count"] / 6.0,
+            float(r2_r1_ood["collision_rate"]),
+            True,
+            "6/6 PASS",
+        ),
+    ]
+    # Divider between Run 1 (ambiguous prompt) and Run 2 (clarified contract)
+    slot_wb = pw_b / len(b_groups)
+    div_x = px0 + slot_wb * 4.0
+    lines.append(
+        f'  <line x1="{div_x:.1f}" y1="{py0}" x2="{div_x:.1f}" y2="{py0 + ph_b}" '
+        f'stroke="{C_GREEN}" stroke-width="1.4" stroke-dasharray="4,3"/>'
+    )
+
+    bw_b = 18
+    for idx_b, (lbl, p_rate, c_rate, is_prom, tag_txt) in enumerate(b_groups):
+        cx = px0 + slot_wb * (idx_b + 0.5)
+        p_col = C_GREEN if is_prom else C_BLUE
+        for j, (val_v, col_v) in enumerate(((p_rate, p_col), (c_rate, C_RED))):
+            bx = cx - bw_b - 2 + j * (bw_b + 4)
+            bh = max(3.0, ph_b * val_v)
+            by = py0 + ph_b - bh
+            lines.append(
+                f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bw_b}" height="{bh:.1f}" '
+                f'rx="2.5" fill="{col_v}"/>'
+            )
+            lines.append(
+                f'  <text x="{bx + bw_b / 2:.1f}" y="{by - 4:.1f}" text-anchor="middle" '
+                f'font-size="8.4" font-weight="700" fill="{col_v}">'
+                f"{int(round(val_v * 100))}</text>"
+            )
+        for li, part in enumerate(lbl.split("\n")):
+            lines.append(
+                f'  <text x="{cx:.1f}" y="{py0 + ph_b + 14 + li * 11}" text-anchor="middle" '
+                f'font-size="9" font-weight="{"700" if is_prom or li == 0 else "400"}" '
+                f'fill="{C_GREEN if is_prom else (C_TEXT if li == 0 else C_MUTED)}">'
+                f"{_esc(part)}</text>"
+            )
+        lines.append(
+            f'  <text x="{cx:.1f}" y="{py0 + ph_b + 37}" text-anchor="middle" '
+            f'font-size="8.3" font-weight="700" fill="{C_GREEN if is_prom else C_MUTED}">'
+            f"{_esc(tag_txt)}</text>"
+        )
+
+    # Bottom contrast callout box B
+    box_by = col_y + 322
+    lines.append(
+        f'  <rect x="{bx0 + 14}" y="{box_by}" width="{col_w - 28}" height="116" rx="7" '
+        f'fill="#F8FAFC" stroke="{C_BORDER}" stroke-width="1"/>'
+    )
+    b_notes = [
+        ("Key Empirical Contrast (Live API Runs):", C_TEXT, True),
+        (
+            f"• Run 1 (Ambiguous, 3 rds): {r1_usage['total_tokens']:,} tok "
+            f"({r1_usage['reasoning_tokens']:,} rsn), {r1_diag['elapsed_seconds']:.0f}s",
+            C_RED,
+            False,
+        ),
+        (
+            "  Zero-anchored Pool-0 -> 33-67% col; WeightGate blocked 3/3!",
+            C_MUTED,
+            False,
+        ),
+        (
+            f"• Run 2 (Branch Contract, R1): {r2_usage['total_tokens']:,} tok "
+            f"({r2_usage['reasoning_tokens']:,} rsn), {v4['promoted_run_elapsed_seconds']:.0f}s",
+            C_GREEN,
+            True,
+        ),
+        (
+            "  Autonomous: rho<0.5 refine + 3-restart Adam + ridge refit (1.02s)",
+            C_BLUE,
+            False,
+        ),
+        (
+            "  Pool-2 Guarded dropped 94.4% -> 5.56% | ID 8/8 preserved",
+            C_TEXT,
+            False,
+        ),
+    ]
+    for i, (txt, col_t, bold) in enumerate(b_notes):
+        lines.append(
+            f'  <text x="{bx0 + 22}" y="{box_by + 18 + i * 18}" font-size="9.3" '
+            f'font-weight="{"700" if bold else "400"}" fill="{col_t}">{_esc(txt)}</text>'
+        )
+
+    # ==================================================================
+    # Panel C: Single-Unlock Sealed Pool-1 / Pool-3 Blind Hold-out
+    # ==================================================================
+    cx0 = xs[2]
+    lines.append(
+        f'  <rect x="{cx0}" y="{col_y}" width="{col_w}" height="{col_h}" rx="10" '
+        f'fill="{C_BG}" stroke="{C_BORDER}" stroke-width="1.2"/>'
+    )
+    lines.append(
+        f'  <text x="{cx0 + 14}" y="{col_y + 24}" font-size="13" font-weight="700" '
+        f'fill="{C_GREEN}">C. Sealed Hold-out Blind Verification (v2)</text>'
+    )
+    lines.append(
+        f'  <text x="{cx0 + 14}" y="{col_y + 41}" font-size="10" fill="{C_MUTED}">'
+        "Single-unlock Pool-1 &amp; Pool-3 (Zero regime tags, 1-step Bayes)</text>"
+    )
+
+    # Top sub-box C1: Goal Success & Collision across all 4 sealed suites on v2
+    c1x, c1y, c1w, c1h = cx0 + 14, col_y + 56, col_w - 28, 152
+    lines.append(
+        f'  <rect x="{c1x}" y="{c1y}" width="{c1w}" height="{c1h}" rx="7" '
+        f'fill="#F8FAFC" stroke="{C_GRID}" stroke-width="1"/>'
+    )
+    lines.append(
+        f'  <text x="{c1x + 10}" y="{c1y + 18}" font-size="10.2" font-weight="700" '
+        f'fill="{C_TEXT}">All 4 Sealed Suites on Live v2 (Goal % / Col % / Branch)</text>'
+    )
+    suite_order = [
+        ("ID", "Pool-1 ID (8)"),
+        ("Obs-Visual", "Pool-3 Vis (6)"),
+        ("Obs-Actuator", "Pool-3 Act (6)"),
+        ("Dyn-OOD", "Pool-3 Dyn (6)"),
+    ]
+    bar_x = c1x + 96
+    bar_w = c1w - 196
+    for s_idx, (s_key, s_lbl) in enumerate(suite_order):
+        row = r2_sealed[s_key]
+        sy_r = c1y + 32 + s_idx * 29
+        g_pct = float(row["goal_success_rate"])
+        dom = row["dominant_branch_at_step3"]
+        conv = row["max_branch_converged_step"]
+        col_bar = C_PURPLE if s_key == "Dyn-OOD" else C_TEAL
+
+        lines.append(
+            f'  <text x="{bar_x - 8}" y="{sy_r + 13}" text-anchor="end" font-size="9.4" '
+            f'font-weight="600" fill="{C_TEXT}">{_esc(s_lbl)}</text>'
+        )
+        lines.append(
+            f'  <rect x="{bar_x}" y="{sy_r + 2}" width="{bar_w}" height="14" rx="3" '
+            f'fill="#E2E8F0"/>'
+        )
+        lines.append(
+            f'  <rect x="{bar_x}" y="{sy_r + 2}" width="{bar_w * g_pct:.1f}" height="14" rx="3" '
+            f'fill="{col_bar}"/>'
+        )
+        lines.append(
+            f'  <text x="{bar_x + bar_w + 6}" y="{sy_r + 13}" font-size="8.8" font-weight="700" '
+            f'fill="{col_bar}">{g_pct*100:.0f}% | 0% col ({dom}@{conv})</text>'
+        )
+
+    # Mid sub-box C2: Sealed Pool-3 Dyn-OOD v1 (Rolled Back) vs Live v2
+    c2x, c2y, c2w, c2h = cx0 + 14, col_y + 218, col_w - 28, 94
+    lines.append(
+        f'  <rect x="{c2x}" y="{c2y}" width="{c2w}" height="{c2h}" rx="7" '
+        f'fill="#F8FAFC" stroke="{C_GRID}" stroke-width="1"/>'
+    )
+    lines.append(
+        f'  <text x="{c2x + 10}" y="{c2y + 18}" font-size="10.2" font-weight="700" '
+        f'fill="{C_TEXT}">Sealed Pool-3 Dyn-OOD: Guarded Fallback Relief</text>'
+    )
+    v1_dyn = r1_sealed["Dyn-OOD"]
+    v2_dyn = r2_sealed["Dyn-OOD"]
+    v1_g = v1_dyn["guarded_step_ratio"] * 100
+    v1_s = v1_dyn["goal_success_rate"] * 100
+    v2_g = v2_dyn["guarded_step_ratio"] * 100
+    v2_s = v2_dyn["goal_success_rate"] * 100
+    comp_rows = [
+        (
+            "v1 (Run1 RB)",
+            float(v1_dyn["guarded_step_ratio"]),
+            f"Guarded {v1_g:.1f}% | Goal {v1_s:.1f}%",
+            C_AMBER,
+        ),
+        (
+            "v2 (Live R1)",
+            float(v2_dyn["guarded_step_ratio"]),
+            f"Guarded {v2_g:.1f}% | Goal {v2_s:.0f}%",
+            C_GREEN,
+        ),
+    ]
+    cbx = c2x + 86
+    cbw = c2w - 224
+    for r_i, (r_lbl, r_val, r_txt, r_col) in enumerate(comp_rows):
+        ry = c2y + 30 + r_i * 29
+        lines.append(
+            f'  <text x="{cbx - 6}" y="{ry + 13}" text-anchor="end" font-size="9.2" '
+            f'font-weight="600" fill="{C_TEXT}">{_esc(r_lbl)}</text>'
+        )
+        lines.append(
+            f'  <rect x="{cbx}" y="{ry + 2}" width="{cbw}" height="14" rx="3" fill="#E2E8F0"/>'
+        )
+        lines.append(
+            f'  <rect x="{cbx}" y="{ry + 2}" width="{max(4.0, cbw * r_val):.1f}" height="14" '
+            f'rx="3" fill="{r_col}"/>'
+        )
+        lines.append(
+            f'  <text x="{cbx + cbw + 6}" y="{ry + 13}" font-size="8.8" font-weight="700" '
+            f'fill="{r_col}">{_esc(r_txt)}</text>'
+        )
+
+    # Bottom async boundary card C
+    box_cy = col_y + 322
+    lines.append(
+        f'  <rect x="{cx0 + 14}" y="{box_cy}" width="{col_w - 28}" height="116" rx="7" '
+        f'fill="#F8FAFC" stroke="{C_BORDER}" stroke-width="1"/>'
+    )
+    c_notes = [
+        ("Async Control-vs-Evolution Boundary:", C_TEXT, True),
+        (
+            f"• Online Fast Loop: G_latency p95 = {lat_p95:.3f} ms (<= 5.0 ms)",
+            C_BLUE,
+            True,
+        ),
+        (
+            "  Instant Direct -> Guarded survival (0.0% col on Dyn-OOD)",
+            C_MUTED,
+            False,
+        ),
+        (
+            f"• Offline Slow Loop: {v4['promoted_run_elapsed_seconds']:.1f}s LLM synthesis -> "
+            f"1.02s CPU train",
+            C_PURPLE,
+            True,
+        ),
+        (
+            "  Runs asynchronously on EscalationTicket queues only",
+            C_MUTED,
+            False,
+        ),
+        (
+            "• Post-v2 Escalation Tickets on all 4 sealed suites: 0",
+            C_GREEN,
+            True,
+        ),
+    ]
+    for i, (txt, col_t, bold) in enumerate(c_notes):
+        lines.append(
+            f'  <text x="{cx0 + 22}" y="{box_cy + 18 + i * 18}" font-size="9.3" '
+            f'font-weight="{"700" if bold else "400"}" fill="{col_t}">{_esc(txt)}</text>'
+        )
+
+    # Footer Provenance Strip
+    foot_y = 608
+    lines.append(
+        f'  <rect x="28" y="{foot_y}" width="{width - 56}" height="28" rx="6" '
+        f'fill="#F8FAFC" stroke="{C_BORDER}" stroke-width="1"/>'
+    )
+    lines.append(
+        f'  <text x="42" y="{foot_y + 18}" font-size="10.1" fill="{C_MUTED}">'
+        "Source: reports/track2b_live_dual_rsi_results.json | Full Regression: 78 passed, "
+        "0 warnings | Bit-exact SHA-256 governance | Zero local absolute paths</text>"
+    )
+
+    out_path.write_text(_svg_close(lines), encoding="utf-8")
+
+
 def validate_svg_xml(svg_path: Path) -> None:
     """Parse generated SVG with xml.etree.ElementTree to guarantee valid well-formed XML."""
     tree = ET.parse(svg_path)
@@ -1745,6 +2241,13 @@ def main() -> int:
         v3_fig = fig_dir / "v030_sun_jepa_dual_rsi.svg"
         generate_v030_sun_jepa_figure(v3, v3_fig)
         outputs.append(v3_fig)
+
+    v4_path = repo_root / "reports" / "track2b_live_dual_rsi_results.json"
+    if v4_path.is_file():
+        v4 = json.loads(v4_path.read_text(encoding="utf-8"))
+        v4_fig = fig_dir / "v040_live_dual_rsi.svg"
+        generate_v040_live_dual_rsi_figure(v4, v4_fig)
+        outputs.append(v4_fig)
 
     for path in outputs:
         validate_svg_xml(path)
