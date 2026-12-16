@@ -3,8 +3,9 @@
 **[English](README.md) | [中文](README_CN.md)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v0.3.0-7C3AED.svg)](reports/v030_sun_jepa_report.md)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-47_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-71_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -124,6 +125,20 @@ Controlled cross-model comparison under identical datasets, seeds (`seed = 42`),
 
 ---
 
+## v0.3.0: Domain-Agnostic SUN-JEPA Kernel & Blind Dual-RSI (Tracks 2b / 3 / 4)
+
+`v0.3.0` abstracts the shared kernel (`IntentPolicyAdapter`, `BlindDualRSIRouter`, `EvolvableSlowLoopExecutor`, `LatencyGate`, `FuzzSafetyGate`) with zero domain-heavy imports inside `phys_harness/`, and validates three isolated convergence lanes with zero LLM API calls. Full technical report: [reports/v030_sun_jepa_report.md](reports/v030_sun_jepa_report.md) (machine-readable archive: [reports/v030_sun_jepa_results.json](reports/v030_sun_jepa_results.json)).
+
+| Lane / Track | Domain & Data Scale | Production Gates (`G_latency` p95 / `G_fuzz`) | Outer Harness RSI (Zero Retrain) | Blind Dual-RSI & Inner JEPA RSI | Sealed Hold-out Outcome |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| **Lane A** ([Track 2B](tracks/track2b_intact_closed_loop/README.md)) | Pure-CPU 4-slot INTACT+SADL closed-loop (`T = 18` steps, `4.03 s`) | `0.173 ms` · `9/9` PASS | `Obs-Visual` / `Obs-Actuator` goal `0% → 100%` (`k / q`: `0.00–0.07 → 1.55`, `0` escalations) | `Dyn-OOD` `Direct → Guarded` col **`100% → 0%`**; Gen-1 rolled back, Gen-2 promoted (`sha256_v2`) | **4/4 blind suites**: **`100%` goal, `0%` col**, conv in **`<= 1` step** |
+| **Lane B** ([Track 3](tracks/track3_sim2real_intact/README.md)) | Sim-to-Real Drop-in (`DavidSunok/SADL` & 18M `SUN-JEPA`, `5.30 s`) | `0.564 ms` · `5/5` PASS | 3 hardware interface taxes mean drop recovery **`97.6%`** (`0` false escalations) | `physical_friction_mass_shift`: $k / q = 1.39$, max innov **`5.79x`**, `9/10` Guarded, **`8` tickets** | `G_weight_frozen` & `G_id_zero_regression` PASS; strict fail-fast for `hf-intact` |
+| **Lane C** ([Track 4](tracks/track4_nuscenes_waypoint_jepa/README.md)) | **Real `nuScenes v1.0-mini`** (`10` scenes, `404` `.pcd.bin`, `7.18 s`) | `1.417 ms` · `5/5` PASS | `FRD` Flip `ADE 0.810 → 0.149 m`, `Yaw` Drift `ADE 1.195 → 0.153 m`, safety **`100%`** | Wet road: `Direct 5.9% → Guarded 94.1%` safety; `naive_no_replay` rolled back, `controlled_residual` promoted | Sealed `Pool 3` Wet: **`98.5%` safety** (`ADE 0.281 m`, `FDE 0.148 m`); `Pool 1` Dry blind: `+1.67 cm` cold-start tax |
+
+![v0.3.0 SUN-JEPA Kernel and 3-Lane Blind Dual-RSI Overview](reports/figures/v030_sun_jepa_dual_rsi.svg)
+
+---
+
 ## Three First-Principles Empirical Insights
 
 1. **Track 1 $SO(3)$ Gauge Invariance Barrier (Well-Posedness Verified)**:
@@ -143,7 +158,7 @@ Controlled cross-model comparison under identical datasets, seeds (`seed = 42`),
 
 ## 5-Minute Quickstart & Reproducibility
 
-### 1. Install & Run 47 Zero-API Unit Tests (Windows PowerShell / CPU)
+### 1. Install & Run 71 Zero-API Unit Tests (Windows PowerShell / CPU)
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -172,7 +187,12 @@ $env:PYTHONUTF8 = "1"
 # Track 2: Live LLM dual-loop (live-obs + live-dyn) benchmark
 .\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode live-all --max-cycles 5 --patience 2
 
-# Regenerate all 3 SVG figures from archived live JSON results (zero API)
+# v0.3.0 Three-Lane Zero-API Convergence Dry-Runs (Tracks 2b / 3 / 4)
+.\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode dry-run
+.\.venv\Scripts\python.exe -m tracks.track3_sim2real_intact.run_benchmark --backend mock --mode dry-run
+.\.venv\Scripts\python.exe -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --data-root data/nuscenes_mini --mode dry-run
+
+# Regenerate all 5 core + v0.3.0 SVG figures from archived JSON results (zero API)
 .\.venv\Scripts\python.exe scripts/generate_figures.py
 
 # Run standardized cross-model leaderboard (or --skip-run to rebuild reports/leaderboard.*)

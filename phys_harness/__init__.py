@@ -102,4 +102,4 @@ __all__ = [
     "validate_causal_history",
 ]
 
-__version__ = "0.3.0-kernel"
+__version__ = "0.3.0"

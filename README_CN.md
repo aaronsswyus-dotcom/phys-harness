@@ -3,8 +3,9 @@
 **[English](README.md) | [中文](README_CN.md)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v0.3.0-7C3AED.svg)](reports/v030_sun_jepa_report.md)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-47_passed-16A34A.svg)](tests/)
+[![Zero-API Tests](https://img.shields.io/badge/Zero--API_Tests-71_passed-16A34A.svg)](tests/)
 [![Clean-Room](https://img.shields.io/badge/Implementation-100%25_Clean--Room-0D9488.svg)](CONTRIBUTING.md)
 [![CPU & Zero-Docker](https://img.shields.io/badge/Runtime-Windows_CPU_%7C_Zero_Docker-64748B.svg)](pyproject.toml)
 
@@ -124,6 +125,20 @@ flowchart TD
 
 ---
 
+## v0.3.0：领域无关 SUN-JEPA 内核与盲态双 RSI（Tracks 2b / 3 / 4）
+
+`v0.3.0` 将共享内核（`IntentPolicyAdapter`、`BlindDualRSIRouter`、`EvolvableSlowLoopExecutor`、`LatencyGate`、`FuzzSafetyGate`）抽象为零重依赖的领域无关原语，并在三条隔离泳道上完成了全程零 LLM API 消耗的硬实证。完整技术报告：[reports/v030_sun_jepa_report.md](reports/v030_sun_jepa_report.md)（机器可读总档：[reports/v030_sun_jepa_results.json](reports/v030_sun_jepa_results.json)）。
+
+| 泳道 / 赛道 | 场景与数据规模 | 生产门控（`G_latency` p95 / `G_fuzz`） | 外环 Harness RSI（零权重重训） | 盲态双 RSI 兜底与内环 JEPA RSI | 密封 Hold-out 终测结果 |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| **Lane A**（[Track 2B](tracks/track2b_intact_closed_loop/README.md)） | 纯 CPU 4-slot INTACT+SADL 闭环控制（`T = 18` 步，`4.03 s`） | `0.173 ms` · `9/9` 通过 | `Obs-Visual` / `Obs-Actuator` 到达率 `0% → 100%`（$k / q$：`0.00–0.07 → 1.55`，`0` 误升级） | `Dyn-OOD` `Direct → Guarded` 碰撞 **`100% → 0%`**；Gen-1 回滚，Gen-2 晋级 `sha256_v2` | **4/4 盲态集** **`100%` 到达、`0%` 碰撞**，**`<= 1` 步** 收敛 |
+| **Lane B**（[Track 3](tracks/track3_sim2real_intact/README.md)） | Sim-to-Real Drop-in（`DavidSunok/SADL` 与 18M `SUN-JEPA`，`5.30 s`） | `0.564 ms` · `5/5` 通过 | 三类硬件接口税平均零重训挽回 **`97.6%`**（`0` 误升级） | `physical_friction_mass_shift`：$k / q = 1.39$，峰值新息 **`5.79x`**，`9/10` 步 Guarded，签发 **`8` 张工单** | `G_weight_frozen` 与 `G_id_zero_regression` 全过；`hf-intact` 严禁静默降级 |
+| **Lane C**（[Track 4](tracks/track4_nuscenes_waypoint_jepa/README.md)） | **真实 `nuScenes v1.0-mini`**（`10` 场景、`404` `.pcd.bin`，`7.18 s`） | `1.417 ms` · `5/5` 通过 | `FRD` 翻转 `ADE 0.810 → 0.149 m`、`Yaw` 漂移 `ADE 1.195 → 0.153 m`，安全率 **`100%`** | 湿滑路面：`Direct 5.9% → Guarded 94.1%`；`naive_no_replay` 回滚，`controlled_residual` 晋级 `sha256_v2` | 密封 `Pool 3` 湿滑安全率 **`98.5%`**（`ADE 0.281 m` / `FDE 0.148 m`）；`Pool 1` 干燥盲态 `+1.67 cm` 冷启动税 |
+
+![v0.3.0 SUN-JEPA 内核与三线盲态双 RSI 总览](reports/figures/v030_sun_jepa_dual_rsi.svg)
+
+---
+
 ## 三个第一性原理核心实证洞见
 
 1. **Track 1 $SO(3)$ 规范不变性势垒（已核查 100% 良定）**：
@@ -143,7 +158,7 @@ flowchart TD
 
 ## 5 分钟快速上手与复现指南
 
-### 1. 安装与运行 47 项零 API 单元测试（Windows PowerShell / 纯 CPU）
+### 1. 安装与运行 71 项零 API 单元测试（Windows PowerShell / 纯 CPU）
 
 ```powershell
 $env:PYTHONUTF8 = "1"
@@ -172,7 +187,12 @@ $env:PYTHONUTF8 = "1"
 # Track 2：实盘 LLM 双闭环（live-obs + live-dyn）
 .\.venv\Scripts\python.exe -m tracks.track2_world_model_ood.run_benchmark --mode live-all --max-cycles 5 --patience 2
 
-# 零 API 一键重绘全部 3 张矢量图
+# v0.3.0 三条新泳道零 API 干跑（Tracks 2b / 3 / 4，含真实 nuScenes-mini）
+.\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode dry-run
+.\.venv\Scripts\python.exe -m tracks.track3_sim2real_intact.run_benchmark --backend mock --mode dry-run
+.\.venv\Scripts\python.exe -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --data-root data/nuscenes_mini --mode dry-run
+
+# 零 API 一键重绘全部 5 张核心及 v0.3.0 矢量图
 .\.venv\Scripts\python.exe scripts/generate_figures.py
 
 # 运行标准化跨模型横评（或加 --skip-run 零 API 重建 reports/leaderboard.*）

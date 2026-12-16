@@ -255,11 +255,12 @@ def calibrate_encoder_ref(encoder_ref):
 """,
         encoding="utf-8",
     )
-    crash_res = verify_harness_production_gates(
-        crash_harness,
-        protected_sample_ids=sealed_ids,
-        latency_budget_ms=5.0,
-    )
+    with np.errstate(divide="ignore", invalid="ignore"):
+        crash_res = verify_harness_production_gates(
+            crash_harness,
+            protected_sample_ids=sealed_ids,
+            latency_budget_ms=5.0,
+        )
     assert crash_res.fuzz_gate.passed is False
     assert crash_res.passed is False
 

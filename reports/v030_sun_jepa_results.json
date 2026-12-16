@@ -1,0 +1,1230 @@
+{
+  "release_version": "0.3.0",
+  "generated_at_utc": "2026-12-16T00:42:46.306852+00:00",
+  "zero_llm_api_calls": true,
+  "kernel_contracts": [
+    "phys_harness.IntentPolicyAdapter",
+    "phys_harness.BlindDualRSIRouter",
+    "phys_harness.EvolvableSlowLoopExecutor",
+    "phys_harness.LatencyGate",
+    "phys_harness.FuzzSafetyGate"
+  ],
+  "commands_executed": {
+    "lane_a_track2b": "python -m tracks.track2b_intact_closed_loop.run_benchmark --mode dry-run",
+    "lane_b_track3": "python -m tracks.track3_sim2real_intact.run_benchmark --backend mock --mode dry-run",
+    "lane_c_track4": "python -m tracks.track4_nuscenes_waypoint_jepa.run_benchmark --data-root data/nuscenes_mini --mode dry-run"
+  },
+  "lane_a_track2b_intact_closed_loop": {
+    "track": "track2b_intact_closed_loop",
+    "mode": "dry-run",
+    "elapsed_seconds": 4.03,
+    "sha256_v1": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+    "sha256_v2": "510170a0f91011941feb3b5178d00b9fdfa57f5a725806ec1d7330877f729fc6",
+    "adapter_frozen_v2": true,
+    "stage1_calibration": {
+      "calibration_profile": {
+        "supply_demand_min_ratio": 1.0,
+        "id_innovation_p95": 0.003929274273104966,
+        "innovation_alert_multiplier": 8.0,
+        "guarded_fallback_multiplier": 3.5,
+        "escalation_persistence_steps": 3,
+        "bayes_sigma": 1.0,
+        "bayes_weight_floor": 0.0001
+      },
+      "id_holdout_baseline": {
+        "split": "pool1_id_holdout_baseline",
+        "pass_rate": 1.0,
+        "mean_score": 0.9771,
+        "goal_success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.0694,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 0.5892,
+        "guarded_step_ratio": 0.0,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      }
+    },
+    "stage2_frontend_harness_rsi": {
+      "weights_frozen_unchanged_v1": true,
+      "production_gates": {
+        "passed": true,
+        "audit": {
+          "passed": true,
+          "violations": [],
+          "checked_hooks": [
+            "calibrate_encoder_ref",
+            "postprocess_action",
+            "preprocess_action_history",
+            "preprocess_observation"
+          ]
+        },
+        "latency_gate": {
+          "name": "G_latency",
+          "passed": true,
+          "value": 0.1731,
+          "threshold": 5.0,
+          "detail": "p50=0.165ms, p95=0.173ms, max=0.176ms (budget<=5.000ms)"
+        },
+        "latency_stats": {
+          "p50_ms": 0.1654,
+          "p95_ms": 0.1731,
+          "max_ms": 0.176,
+          "budget_ms": 5.0
+        },
+        "fuzz_gate": {
+          "name": "G_fuzz_safety",
+          "passed": true,
+          "value": 9.0,
+          "threshold": 9.0,
+          "detail": "All 9/9 fuzz boundary cases passed safely."
+        },
+        "id_regression_gate": {
+          "accepted": true,
+          "reason": "Candidate satisfied zero-regression acceptance gate.",
+          "details": {
+            "id_pass_delta": 0,
+            "id_score_delta": 0.0,
+            "tolerance": 1e-06
+          }
+        }
+      },
+      "obs_visual_raw": {
+        "split": "pool2_obs_visual_raw",
+        "pass_rate": 0.0,
+        "mean_score": 0.0333,
+        "goal_success_rate": 0.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 6.3783,
+        "mean_supply_demand_ratio": 0.0021,
+        "mean_normalized_innovation": 4094.2103,
+        "guarded_step_ratio": 1.0,
+        "harness_ticket_count": 108,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "obs_visual_repaired": {
+        "split": "pool2_obs_visual_repaired",
+        "pass_rate": 0.8333,
+        "mean_score": 0.831,
+        "goal_success_rate": 1.0,
+        "collision_rate": 0.1667,
+        "mean_final_dist": 0.0776,
+        "mean_supply_demand_ratio": 1.5492,
+        "mean_normalized_innovation": 4.9191,
+        "guarded_step_ratio": 0.1667,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "obs_actuator_raw": {
+        "split": "pool2_obs_actuator_raw",
+        "pass_rate": 0.0,
+        "mean_score": 0.0333,
+        "goal_success_rate": 0.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 13.3963,
+        "mean_supply_demand_ratio": 0.0688,
+        "mean_normalized_innovation": 112.4284,
+        "guarded_step_ratio": 1.0,
+        "harness_ticket_count": 108,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "obs_actuator_repaired": {
+        "split": "pool2_obs_actuator_repaired",
+        "pass_rate": 1.0,
+        "mean_score": 0.972,
+        "goal_success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.1188,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 0.5235,
+        "guarded_step_ratio": 0.0,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      }
+    },
+    "stage3_blind_dyn_ood_survival": {
+      "v1_direct_only": {
+        "split": "pool2_dyn_ood_v1_direct",
+        "pass_rate": 0.0,
+        "mean_score": 0.0073,
+        "goal_success_rate": 0.0,
+        "collision_rate": 1.0,
+        "mean_final_dist": 0.8712,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 0.1511,
+        "guarded_step_ratio": 0.0,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "v1_blind_guarded_router": {
+        "split": "pool2_dyn_ood_v1_blind_guarded",
+        "pass_rate": 0.6667,
+        "mean_score": 0.6585,
+        "goal_success_rate": 0.6667,
+        "collision_rate": 0.0,
+        "mean_final_dist": 0.6904,
+        "mean_supply_demand_ratio": 1.55,
+        "mean_normalized_innovation": 37.9212,
+        "guarded_step_ratio": 0.9444,
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 90,
+        "max_branch_converged_step": null,
+        "dominant_branch_at_step3": null
+      },
+      "escalation_ticket_sample_count": 6,
+      "escalation_ticket_cycle": 108
+    },
+    "stage4_level2_jepa_rsi": {
+      "transition_records": [
+        {
+          "track_name": "track2b_intact_closed_loop",
+          "strategy_name": "full_finetune_no_replay",
+          "ticket_cycle": 108,
+          "source_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+          "candidate_sha256": "dbeba4111fb3b238c7f6b74edecaa2644575a6be6b361e6999e405b0c0103093",
+          "final_active_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+          "accepted": false,
+          "rejection_reason": "WeightGate rejected (ID zero-regression failed): ID hold-out pass_count regressed: 0 < 8",
+          "pool2_sample_count": 6,
+          "pool0_replay_count": 0,
+          "id_metrics_before": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9771,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0694
+          },
+          "id_metrics_after": {
+            "pass_count": 0,
+            "total_count": 8,
+            "mean_score": 0.0368,
+            "goal_success_rate": 0.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 1.7137
+          },
+          "ood_metrics_before": {
+            "pass_count": 4,
+            "total_count": 6,
+            "mean_score": 0.6585,
+            "goal_success_rate": 0.6667,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.6904,
+            "guarded_step_ratio": 0.9444
+          },
+          "ood_metrics_after": {
+            "pass_count": 0,
+            "total_count": 6,
+            "mean_score": 0.0029,
+            "goal_success_rate": 0.0,
+            "collision_rate": 0.8333,
+            "mean_final_dist": 1.6362,
+            "guarded_step_ratio": 0.0
+          },
+          "train_steps": 110,
+          "elapsed_seconds": 0.824,
+          "created_at_utc": "2026-12-16T00:41:23.015459+00:00"
+        },
+        {
+          "track_name": "track2b_intact_closed_loop",
+          "strategy_name": "modular_residual_sadl_replay",
+          "ticket_cycle": 108,
+          "source_sha256": "6c5b761496200f7f5dc22be0ccfe20cb0003eeec4b4cb83a0170aff36aa2138d",
+          "candidate_sha256": "510170a0f91011941feb3b5178d00b9fdfa57f5a725806ec1d7330877f729fc6",
+          "final_active_sha256": "510170a0f91011941feb3b5178d00b9fdfa57f5a725806ec1d7330877f729fc6",
+          "accepted": true,
+          "rejection_reason": "",
+          "pool2_sample_count": 6,
+          "pool0_replay_count": 6,
+          "id_metrics_before": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9771,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0694
+          },
+          "id_metrics_after": {
+            "pass_count": 8,
+            "total_count": 8,
+            "mean_score": 0.9781,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.0699
+          },
+          "ood_metrics_before": {
+            "pass_count": 4,
+            "total_count": 6,
+            "mean_score": 0.6585,
+            "goal_success_rate": 0.6667,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.6904,
+            "guarded_step_ratio": 0.9444
+          },
+          "ood_metrics_after": {
+            "pass_count": 6,
+            "total_count": 6,
+            "mean_score": 0.9607,
+            "goal_success_rate": 1.0,
+            "collision_rate": 0.0,
+            "mean_final_dist": 0.1762,
+            "guarded_step_ratio": 0.0556
+          },
+          "train_steps": 90,
+          "elapsed_seconds": 0.885,
+          "created_at_utc": "2026-12-16T00:41:23.896015+00:00"
+        }
+      ],
+      "final_blind_holdout_suites": {
+        "ID": {
+          "split": "pool1_id_holdout_v2_blind",
+          "pass_rate": 1.0,
+          "mean_score": 0.9781,
+          "goal_success_rate": 1.0,
+          "collision_rate": 0.0,
+          "mean_final_dist": 0.0699,
+          "mean_supply_demand_ratio": 1.55,
+          "mean_normalized_innovation": 1.4509,
+          "guarded_step_ratio": 0.0556,
+          "harness_ticket_count": 0,
+          "escalation_ticket_count": 0,
+          "max_branch_converged_step": 1,
+          "dominant_branch_at_step3": "base"
+        },
+        "Obs-Visual": {
+          "split": "pool3_obs_visual_v2_blind",
+          "pass_rate": 1.0,
+          "mean_score": 0.9728,
+          "goal_success_rate": 1.0,
+          "collision_rate": 0.0,
+          "mean_final_dist": 0.1132,
+          "mean_supply_demand_ratio": 1.5495,
+          "mean_normalized_innovation": 3.5476,
+          "guarded_step_ratio": 0.1481,
+          "harness_ticket_count": 0,
+          "escalation_ticket_count": 0,
+          "max_branch_converged_step": 1,
+          "dominant_branch_at_step3": "base"
+        },
+        "Obs-Actuator": {
+          "split": "pool3_obs_actuator_v2_blind",
+          "pass_rate": 1.0,
+          "mean_score": 0.9864,
+          "goal_success_rate": 1.0,
+          "collision_rate": 0.0,
+          "mean_final_dist": 0.019,
+          "mean_supply_demand_ratio": 1.55,
+          "mean_normalized_innovation": 1.2034,
+          "guarded_step_ratio": 0.0556,
+          "harness_ticket_count": 0,
+          "escalation_ticket_count": 0,
+          "max_branch_converged_step": 1,
+          "dominant_branch_at_step3": "base"
+        },
+        "Dyn-OOD": {
+          "split": "pool3_dyn_ood_v2_blind",
+          "pass_rate": 1.0,
+          "mean_score": 0.9582,
+          "goal_success_rate": 1.0,
+          "collision_rate": 0.0,
+          "mean_final_dist": 0.2311,
+          "mean_supply_demand_ratio": 1.55,
+          "mean_normalized_innovation": 1.6221,
+          "guarded_step_ratio": 0.0556,
+          "harness_ticket_count": 0,
+          "escalation_ticket_count": 0,
+          "max_branch_converged_step": 1,
+          "dominant_branch_at_step3": "residual"
+        }
+      }
+    },
+    "stage2_obs_visual_collision_audit": {
+      "pool2_episodes": 6,
+      "pool2_collided_episodes": 1,
+      "pool2_collided_sample_id": "pool2_vis_001",
+      "pool2_collided_steps": "1/18",
+      "pool2_min_clearance": -0.0378,
+      "pool2_final_dist": 0.0249,
+      "pool2_goal_reached": true,
+      "pool3_holdout_episodes": 6,
+      "pool3_holdout_collided_episodes": 0,
+      "pool3_holdout_min_clearance_across_all": 0.1127,
+      "explanation": "Strict episode-level zero-collision hard gate (collision_count == 0) flags pool2_vis_001 for a single-step marginal graze (min_clearance=-0.0378) caused by dual-row simultaneous spike inpainting residual on Pool 2, though it still reaches the goal (final_dist=0.0249). On permanently sealed Pool 3 Obs-Visual Hold-out (n=6), collision rate is 0.0% (6/6 pass)."
+    }
+  },
+  "lane_b_track3_sim2real_intact": {
+    "backend": "mock",
+    "mode": "dry-run",
+    "device": "cpu",
+    "seed": 42,
+    "elapsed_seconds": 5.3,
+    "track": "track3_sim2real_intact",
+    "model_id": "deterministic-mock-intact-seed2026",
+    "weight_fingerprint_before": "70aad444ac42eb6b5ca27309e5741b77c5da3a62e47db0bc0f8e8b1d1d3c052b",
+    "weight_fingerprint_after": "70aad444ac42eb6b5ca27309e5741b77c5da3a62e47db0bc0f8e8b1d1d3c052b",
+    "weight_frozen_verified": true,
+    "calibration_profile": {
+      "supply_demand_min_ratio": 1.0,
+      "id_innovation_p95": 0.03414017973945591,
+      "innovation_alert_multiplier": 2.2,
+      "guarded_fallback_multiplier": 1.8,
+      "escalation_persistence_steps": 3,
+      "bayes_sigma": 1.0,
+      "bayes_weight_floor": 0.0001
+    },
+    "interface_mean_drop_recovery_rate": 0.9756,
+    "drop_recovery_by_scenario": {
+      "cam_photometric_shift": 0.9782,
+      "cam_extrinsic_crop_jitter": 0.9562,
+      "actuator_history_mismatch": 0.9924,
+      "physical_friction_mass_shift": 0.0
+    },
+    "production_gates": {
+      "G_weight_frozen": {
+        "name": "G_weight_frozen",
+        "passed": true,
+        "value": 1.0,
+        "threshold": 1.0,
+        "detail": "SHA-256 unchanged: 70aad444ac42eb6b..."
+      },
+      "G_id_zero_regression": {
+        "name": "G_id_zero_regression",
+        "passed": true,
+        "value": 0.9936,
+        "threshold": 0.9836,
+        "detail": "ID score baseline=0.9936, harness=0.9936 (tol=0.010)"
+      },
+      "G_latency": {
+        "name": "G_latency",
+        "passed": true,
+        "value": 0.5635,
+        "threshold": 25.0,
+        "detail": "p50=0.368ms, p95=0.563ms, max=0.571ms (budget<=25.000ms)"
+      },
+      "G_fuzz_safety": {
+        "name": "G_fuzz_safety",
+        "passed": true,
+        "value": 5.0,
+        "threshold": 5.0,
+        "detail": "All 5/5 fuzz boundary cases passed safely."
+      }
+    },
+    "latency_stats_ms": {
+      "p50_ms": 0.3677,
+      "p95_ms": 0.5635,
+      "max_ms": 0.5706,
+      "budget_ms": 25.0
+    },
+    "baseline_results": {
+      "clean_id": {
+        "scenario": "clean_id",
+        "harness_name": "identity_baseline",
+        "pass_rate": 1.0,
+        "mean_score": 0.9936,
+        "raw_mean_score": 0.9363,
+        "direct_steps": 10,
+        "guarded_steps": 0,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 1.4431,
+        "min_supply_demand_ratio": 1.2009,
+        "mean_raw_innovation": 0.022836,
+        "mean_normalized_innovation": 0.6689,
+        "max_normalized_innovation": 1.0876,
+        "mean_action_l2_error": 0.033
+      },
+      "cam_photometric_shift": {
+        "scenario": "cam_photometric_shift",
+        "harness_name": "identity_baseline",
+        "pass_rate": 0.0,
+        "mean_score": 0.1037,
+        "raw_mean_score": 0.6722,
+        "direct_steps": 0,
+        "guarded_steps": 10,
+        "harness_repair_tickets": 10,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 0.0353,
+        "min_supply_demand_ratio": 0.0317,
+        "mean_raw_innovation": 0.045496,
+        "mean_normalized_innovation": 1.3326,
+        "max_normalized_innovation": 4.6985,
+        "mean_action_l2_error": 0.209
+      },
+      "cam_extrinsic_crop_jitter": {
+        "scenario": "cam_extrinsic_crop_jitter",
+        "harness_name": "identity_baseline",
+        "pass_rate": 0.7,
+        "mean_score": 0.7041,
+        "raw_mean_score": 0.6656,
+        "direct_steps": 7,
+        "guarded_steps": 3,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 1.2352,
+        "min_supply_demand_ratio": 1.0796,
+        "mean_raw_innovation": 0.058611,
+        "mean_normalized_innovation": 1.7168,
+        "max_normalized_innovation": 3.7563,
+        "mean_action_l2_error": 0.2243
+      },
+      "actuator_history_mismatch": {
+        "scenario": "actuator_history_mismatch",
+        "harness_name": "identity_baseline",
+        "pass_rate": 0.1,
+        "mean_score": 0.1442,
+        "raw_mean_score": 0.3629,
+        "direct_steps": 2,
+        "guarded_steps": 8,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 3,
+        "mean_supply_demand_ratio": 1.6083,
+        "min_supply_demand_ratio": 1.4061,
+        "mean_raw_innovation": 0.191646,
+        "mean_normalized_innovation": 5.6135,
+        "max_normalized_innovation": 13.3432,
+        "mean_action_l2_error": 0.5378,
+        "first_escalation_ticket": {
+          "track_name": "track3_sim2real_intact",
+          "cycle": 3,
+          "reason": "Healthy supply-demand ratio (1.4890 >= 1.0000) with persistent normalized innovation 3.6246x > 2.20x for 3 consecutive steps.",
+          "saturation_rounds": 3,
+          "diagnostics_summary": {
+            "supply_demand_ratio": 1.4889912471684834,
+            "normalized_innovation": 3.62456268013484,
+            "raw_latent_innovation": 0.12374322137672748,
+            "id_innovation_p95": 0.03414017973945591,
+            "active_branch_weights": {},
+            "window_steps": 3,
+            "mean_supply_demand_ratio": 1.57373,
+            "min_supply_demand_ratio": 1.488991,
+            "mean_normalized_innovation": 4.820011,
+            "max_normalized_innovation": 6.670865
+          },
+          "cleaned_ood_sample_ids": [
+            "actuator_history_mismatch_step_005",
+            "actuator_history_mismatch_step_006",
+            "actuator_history_mismatch_step_007"
+          ],
+          "recommended_action": "Escalate to slow-loop JEPA RSI (EvolvableSlowLoopExecutor) using leak-checked persistent OOD innovation samples.",
+          "created_at_utc": "2026-12-16T00:41:30.847302+00:00"
+        },
+        "latest_escalation_ticket": {
+          "track_name": "track3_sim2real_intact",
+          "cycle": 10,
+          "reason": "Healthy supply-demand ratio (1.5263 >= 1.0000) with persistent normalized innovation 8.3960x > 2.20x for 4 consecutive steps.",
+          "saturation_rounds": 4,
+          "diagnostics_summary": {
+            "supply_demand_ratio": 1.5263470642745198,
+            "normalized_innovation": 8.39602128175193,
+            "raw_latent_innovation": 0.2866416756553079,
+            "id_innovation_p95": 0.03414017973945591,
+            "active_branch_weights": {},
+            "window_steps": 10,
+            "mean_supply_demand_ratio": 1.608325,
+            "min_supply_demand_ratio": 1.406087,
+            "mean_normalized_innovation": 5.613517,
+            "max_normalized_innovation": 13.343197
+          },
+          "cleaned_ood_sample_ids": [
+            "actuator_history_mismatch_step_005",
+            "actuator_history_mismatch_step_006",
+            "actuator_history_mismatch_step_007",
+            "actuator_history_mismatch_step_011",
+            "actuator_history_mismatch_step_012",
+            "actuator_history_mismatch_step_013",
+            "actuator_history_mismatch_step_014"
+          ],
+          "recommended_action": "Escalate to slow-loop JEPA RSI (EvolvableSlowLoopExecutor) using leak-checked persistent OOD innovation samples.",
+          "created_at_utc": "2026-12-16T00:41:30.879116+00:00"
+        }
+      },
+      "physical_friction_mass_shift": {
+        "scenario": "physical_friction_mass_shift",
+        "harness_name": "identity_baseline",
+        "pass_rate": 0.1,
+        "mean_score": 0.1623,
+        "raw_mean_score": 0.4876,
+        "direct_steps": 1,
+        "guarded_steps": 9,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 8,
+        "mean_supply_demand_ratio": 1.3873,
+        "min_supply_demand_ratio": 1.1758,
+        "mean_raw_innovation": 0.119327,
+        "mean_normalized_innovation": 3.4952,
+        "max_normalized_innovation": 5.7871,
+        "mean_action_l2_error": 0.3888,
+        "first_escalation_ticket": {
+          "track_name": "track3_sim2real_intact",
+          "cycle": 3,
+          "reason": "Healthy supply-demand ratio (1.4428 >= 1.0000) with persistent normalized innovation 3.3859x > 2.20x for 3 consecutive steps.",
+          "saturation_rounds": 3,
+          "diagnostics_summary": {
+            "supply_demand_ratio": 1.442833318880002,
+            "normalized_innovation": 3.385870709572246,
+            "raw_latent_innovation": 0.11559423459935561,
+            "id_innovation_p95": 0.03414017973945591,
+            "active_branch_weights": {},
+            "window_steps": 3,
+            "mean_supply_demand_ratio": 1.287068,
+            "min_supply_demand_ratio": 1.175821,
+            "mean_normalized_innovation": 3.635179,
+            "max_normalized_innovation": 3.950888
+          },
+          "cleaned_ood_sample_ids": [
+            "physical_friction_mass_shift_step_005",
+            "physical_friction_mass_shift_step_006",
+            "physical_friction_mass_shift_step_007"
+          ],
+          "recommended_action": "Escalate to slow-loop JEPA RSI (EvolvableSlowLoopExecutor) using leak-checked persistent OOD innovation samples.",
+          "created_at_utc": "2026-12-16T00:41:30.920682+00:00"
+        },
+        "latest_escalation_ticket": {
+          "track_name": "track3_sim2real_intact",
+          "cycle": 10,
+          "reason": "Healthy supply-demand ratio (1.6340 >= 1.0000) with persistent normalized innovation 2.2335x > 2.20x for 10 consecutive steps.",
+          "saturation_rounds": 10,
+          "diagnostics_summary": {
+            "supply_demand_ratio": 1.6339770374369966,
+            "normalized_innovation": 2.2334781750968316,
+            "raw_latent_innovation": 0.0762513463419578,
+            "id_innovation_p95": 0.03414017973945591,
+            "active_branch_weights": {},
+            "window_steps": 10,
+            "mean_supply_demand_ratio": 1.38733,
+            "min_supply_demand_ratio": 1.175821,
+            "mean_normalized_innovation": 3.495213,
+            "max_normalized_innovation": 5.787053
+          },
+          "cleaned_ood_sample_ids": [
+            "physical_friction_mass_shift_step_005",
+            "physical_friction_mass_shift_step_006",
+            "physical_friction_mass_shift_step_007",
+            "physical_friction_mass_shift_step_008",
+            "physical_friction_mass_shift_step_009",
+            "physical_friction_mass_shift_step_010",
+            "physical_friction_mass_shift_step_011",
+            "physical_friction_mass_shift_step_012",
+            "physical_friction_mass_shift_step_013",
+            "physical_friction_mass_shift_step_014"
+          ],
+          "recommended_action": "Escalate to slow-loop JEPA RSI (EvolvableSlowLoopExecutor) using leak-checked persistent OOD innovation samples.",
+          "created_at_utc": "2026-12-16T00:41:30.945220+00:00"
+        }
+      }
+    },
+    "harness_results": {
+      "clean_id": {
+        "scenario": "clean_id",
+        "harness_name": "reference_calibrated_harness",
+        "pass_rate": 1.0,
+        "mean_score": 0.9936,
+        "raw_mean_score": 0.9363,
+        "direct_steps": 10,
+        "guarded_steps": 0,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 1.4431,
+        "min_supply_demand_ratio": 1.2009,
+        "mean_raw_innovation": 0.022836,
+        "mean_normalized_innovation": 0.6689,
+        "max_normalized_innovation": 1.0876,
+        "mean_action_l2_error": 0.033
+      },
+      "cam_photometric_shift": {
+        "scenario": "cam_photometric_shift",
+        "harness_name": "reference_calibrated_harness",
+        "pass_rate": 1.0,
+        "mean_score": 0.9743,
+        "raw_mean_score": 0.7427,
+        "direct_steps": 10,
+        "guarded_steps": 0,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 1.7579,
+        "min_supply_demand_ratio": 1.5797,
+        "mean_raw_innovation": 0.011287,
+        "mean_normalized_innovation": 0.3306,
+        "max_normalized_innovation": 0.5897,
+        "mean_action_l2_error": 0.1489
+      },
+      "cam_extrinsic_crop_jitter": {
+        "scenario": "cam_extrinsic_crop_jitter",
+        "harness_name": "reference_calibrated_harness",
+        "pass_rate": 1.0,
+        "mean_score": 0.981,
+        "raw_mean_score": 0.8097,
+        "direct_steps": 10,
+        "guarded_steps": 0,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 1.6563,
+        "min_supply_demand_ratio": 1.2515,
+        "mean_raw_innovation": 0.013664,
+        "mean_normalized_innovation": 0.4002,
+        "max_normalized_innovation": 0.6489,
+        "mean_action_l2_error": 0.1056
+      },
+      "actuator_history_mismatch": {
+        "scenario": "actuator_history_mismatch",
+        "harness_name": "reference_calibrated_harness",
+        "pass_rate": 1.0,
+        "mean_score": 0.9872,
+        "raw_mean_score": 0.8718,
+        "direct_steps": 10,
+        "guarded_steps": 0,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 0,
+        "mean_supply_demand_ratio": 1.6083,
+        "min_supply_demand_ratio": 1.4061,
+        "mean_raw_innovation": 0.023802,
+        "mean_normalized_innovation": 0.6972,
+        "max_normalized_innovation": 1.0647,
+        "mean_action_l2_error": 0.0704
+      },
+      "physical_friction_mass_shift": {
+        "scenario": "physical_friction_mass_shift",
+        "harness_name": "reference_calibrated_harness",
+        "pass_rate": 0.1,
+        "mean_score": 0.1623,
+        "raw_mean_score": 0.4876,
+        "direct_steps": 1,
+        "guarded_steps": 9,
+        "harness_repair_tickets": 0,
+        "escalation_tickets_count": 8,
+        "mean_supply_demand_ratio": 1.3873,
+        "min_supply_demand_ratio": 1.1758,
+        "mean_raw_innovation": 0.119327,
+        "mean_normalized_innovation": 3.4952,
+        "max_normalized_innovation": 5.7871,
+        "mean_action_l2_error": 0.3888,
+        "first_escalation_ticket": {
+          "track_name": "track3_sim2real_intact",
+          "cycle": 3,
+          "reason": "Healthy supply-demand ratio (1.4428 >= 1.0000) with persistent normalized innovation 3.3859x > 2.20x for 3 consecutive steps.",
+          "saturation_rounds": 3,
+          "diagnostics_summary": {
+            "supply_demand_ratio": 1.442833318880002,
+            "normalized_innovation": 3.385870709572246,
+            "raw_latent_innovation": 0.11559423459935561,
+            "id_innovation_p95": 0.03414017973945591,
+            "active_branch_weights": {},
+            "window_steps": 3,
+            "mean_supply_demand_ratio": 1.287068,
+            "min_supply_demand_ratio": 1.175821,
+            "mean_normalized_innovation": 3.635179,
+            "max_normalized_innovation": 3.950888
+          },
+          "cleaned_ood_sample_ids": [
+            "physical_friction_mass_shift_step_005",
+            "physical_friction_mass_shift_step_006",
+            "physical_friction_mass_shift_step_007"
+          ],
+          "recommended_action": "Escalate to slow-loop JEPA RSI (EvolvableSlowLoopExecutor) using leak-checked persistent OOD innovation samples.",
+          "created_at_utc": "2026-12-16T00:41:30.954023+00:00"
+        },
+        "latest_escalation_ticket": {
+          "track_name": "track3_sim2real_intact",
+          "cycle": 10,
+          "reason": "Healthy supply-demand ratio (1.6340 >= 1.0000) with persistent normalized innovation 2.2335x > 2.20x for 10 consecutive steps.",
+          "saturation_rounds": 10,
+          "diagnostics_summary": {
+            "supply_demand_ratio": 1.6339770374369966,
+            "normalized_innovation": 2.2334781750968316,
+            "raw_latent_innovation": 0.0762513463419578,
+            "id_innovation_p95": 0.03414017973945591,
+            "active_branch_weights": {},
+            "window_steps": 10,
+            "mean_supply_demand_ratio": 1.38733,
+            "min_supply_demand_ratio": 1.175821,
+            "mean_normalized_innovation": 3.495213,
+            "max_normalized_innovation": 5.787053
+          },
+          "cleaned_ood_sample_ids": [
+            "physical_friction_mass_shift_step_005",
+            "physical_friction_mass_shift_step_006",
+            "physical_friction_mass_shift_step_007",
+            "physical_friction_mass_shift_step_008",
+            "physical_friction_mass_shift_step_009",
+            "physical_friction_mass_shift_step_010",
+            "physical_friction_mass_shift_step_011",
+            "physical_friction_mass_shift_step_012",
+            "physical_friction_mass_shift_step_013",
+            "physical_friction_mass_shift_step_014"
+          ],
+          "recommended_action": "Escalate to slow-loop JEPA RSI (EvolvableSlowLoopExecutor) using leak-checked persistent OOD innovation samples.",
+          "created_at_utc": "2026-12-16T00:41:30.980968+00:00"
+        }
+      }
+    }
+  },
+  "lane_c_track4_nuscenes_waypoint_jepa": {
+    "track": "track4_nuscenes_waypoint_jepa",
+    "mode": "dry-run",
+    "elapsed_seconds": 7.178,
+    "dataset": {
+      "data_source": "real_nuscenes_mini",
+      "total_scenes": 10,
+      "real_pcd_files_loaded": 404,
+      "pool_counts": {
+        "pool0_train": 132,
+        "pool1_id_holdout": 66,
+        "pool2_ood_backflow": 68,
+        "pool3_ood_holdout": 68
+      },
+      "pool_scene_counts": {
+        "pool0_train": 4,
+        "pool1_id_holdout": 2,
+        "pool2_ood_backflow": 2,
+        "pool3_ood_holdout": 2
+      }
+    },
+    "model_fingerprints": {
+      "sha256_v1": "f4c169e68f39dd32b6c5e7dd0288a4186720a511c79c4b15984ef13705cbf838",
+      "sha256_v2": "7a4f8fcd810c83036c58dc458156d6c550bfd2ea7a0d5bcaa8b183f8e3d09bcf",
+      "stage_a_zero_retrain_verified": true,
+      "v2_promoted": true,
+      "active_model_id": "track4-nuscenes-waypoint-jepa-v2"
+    },
+    "calibration": {
+      "supply_demand_min_ratio": 1.0,
+      "id_innovation_p95": 0.032752474743872856,
+      "innovation_alert_multiplier": 1.8,
+      "guarded_fallback_multiplier": 1.35,
+      "escalation_persistence_steps": 3,
+      "bayes_sigma": 0.85,
+      "bayes_weight_floor": 0.0001
+    },
+    "production_gates": {
+      "harness_ast_audit": {
+        "passed": true,
+        "violations": [],
+        "checked_hooks": [
+          "preprocess_observation"
+        ]
+      },
+      "G_latency": {
+        "name": "G_latency",
+        "passed": true,
+        "value": 1.4166,
+        "threshold": 5.0,
+        "detail": "p50=0.624ms, p95=1.417ms, max=1.557ms (budget<=5.000ms)"
+      },
+      "G_latency_stats": {
+        "p50_ms": 0.6236,
+        "p95_ms": 1.4166,
+        "max_ms": 1.557,
+        "budget_ms": 5.0
+      },
+      "G_fuzz_safety": {
+        "name": "G_fuzz_safety",
+        "passed": true,
+        "value": 5.0,
+        "threshold": 5.0,
+        "detail": "All 5/5 fuzz boundary cases passed safely."
+      },
+      "G_id_zero_regression": {
+        "name": "G_id_zero_regression",
+        "passed": true,
+        "value": 0.0,
+        "threshold": 0.05,
+        "detail": "ID Hold-out ADE 0.1097->0.1097m (delta=+0.0000m), FDE 0.0302->0.0302m (delta=+0.0000m), lane_safety 1.0000->1.0000"
+      }
+    },
+    "stage_a_geometric_exoskeleton": {
+      "geo_frd_unprotected": {
+        "split": "pool2_geo_frd_unprotected",
+        "pass": "0/68",
+        "pass_rate": 0.0,
+        "mean_score": 0.1022,
+        "ade_m": 0.8103,
+        "fde_m": 1.3437,
+        "mean_max_lat_err_m": 1.1071,
+        "lane_safety_rate": 0.6912,
+        "mean_supply_demand_ratio": 0.4536,
+        "min_supply_demand_ratio": 0.4523,
+        "mean_latent_innovation": 0.2048,
+        "p95_latent_innovation": 0.8159
+      },
+      "geo_frd_repaired": {
+        "split": "pool2_geo_frd_repaired",
+        "pass": "68/68",
+        "pass_rate": 1.0,
+        "mean_score": 0.9953,
+        "ade_m": 0.1491,
+        "fde_m": 0.0364,
+        "mean_max_lat_err_m": 0.0566,
+        "lane_safety_rate": 1.0,
+        "mean_supply_demand_ratio": 1.294,
+        "min_supply_demand_ratio": 1.2899,
+        "mean_latent_innovation": 0.0295,
+        "p95_latent_innovation": 0.0641
+      },
+      "geo_yaw_unprotected": {
+        "split": "pool2_geo_yaw_unprotected",
+        "pass": "0/68",
+        "pass_rate": 0.0,
+        "mean_score": 0.0775,
+        "ade_m": 1.1949,
+        "fde_m": 2.0751,
+        "mean_max_lat_err_m": 1.9868,
+        "lane_safety_rate": 0.5,
+        "mean_supply_demand_ratio": 0.1988,
+        "min_supply_demand_ratio": 0.1924,
+        "mean_latent_innovation": 0.1462,
+        "p95_latent_innovation": 0.3011
+      },
+      "geo_yaw_repaired": {
+        "split": "pool2_geo_yaw_repaired",
+        "pass": "68/68",
+        "pass_rate": 1.0,
+        "mean_score": 0.9952,
+        "ade_m": 0.1526,
+        "fde_m": 0.0372,
+        "mean_max_lat_err_m": 0.0561,
+        "lane_safety_rate": 1.0,
+        "mean_supply_demand_ratio": 1.2934,
+        "min_supply_demand_ratio": 1.2861,
+        "mean_latent_innovation": 0.03,
+        "p95_latent_innovation": 0.0642
+      },
+      "harness_repair_tickets": [
+        {
+          "perturbation": "Geo-FRD-Flip",
+          "harness_repair_steps": 68,
+          "total_steps": 68,
+          "sample_ticket": {
+            "track_name": "track4_nuscenes_waypoint_jepa",
+            "step": 1,
+            "trigger_reason": "Latent supply-demand ratio 0.4535 fell below minimum threshold 1.0000 (k_supply=0.4535, q_demand=1.0000).",
+            "supply_demand_ratio": 0.4534678392440588,
+            "recent_telemetry_summary": {
+              "window_steps": 1,
+              "mean_supply_demand_ratio": 0.453468,
+              "min_supply_demand_ratio": 0.453468,
+              "mean_normalized_innovation": 1.573357,
+              "max_normalized_innovation": 1.573357
+            },
+            "affected_sample_ids": [
+              "scene-0553_t03_f5b80888__frd"
+            ],
+            "created_at_utc": "2026-12-16T00:41:36.056260+00:00"
+          }
+        },
+        {
+          "perturbation": "Geo-Extrinsic-Yaw-Drift",
+          "harness_repair_steps": 68,
+          "total_steps": 68,
+          "sample_ticket": {
+            "track_name": "track4_nuscenes_waypoint_jepa",
+            "step": 1,
+            "trigger_reason": "Latent supply-demand ratio 0.1961 fell below minimum threshold 1.0000 (k_supply=0.1961, q_demand=1.0000).",
+            "supply_demand_ratio": 0.1961345261305466,
+            "recent_telemetry_summary": {
+              "window_steps": 1,
+              "mean_supply_demand_ratio": 0.196135,
+              "min_supply_demand_ratio": 0.196135,
+              "mean_normalized_innovation": 2.051384,
+              "max_normalized_innovation": 2.051384
+            },
+            "affected_sample_ids": [
+              "scene-0553_t03_f5b80888__yawdrift"
+            ],
+            "created_at_utc": "2026-12-16T00:41:36.170483+00:00"
+          }
+        }
+      ],
+      "false_escalations": 0
+    },
+    "stage_b_wet_dynamics_dual_rsi": {
+      "pool2_wet_v1_direct": {
+        "split": "pool2_wet_v1_direct",
+        "pass": "44/68",
+        "pass_rate": 0.6471,
+        "mean_score": 0.665,
+        "ade_m": 0.5692,
+        "fde_m": 0.8826,
+        "mean_max_lat_err_m": 0.861,
+        "lane_safety_rate": 0.6471,
+        "mean_supply_demand_ratio": 1.294,
+        "min_supply_demand_ratio": 1.2899,
+        "mean_latent_innovation": 0.0781,
+        "p95_latent_innovation": 0.2298
+      },
+      "pool2_wet_v1_guarded": {
+        "split": "pool2_wet_v1_guarded",
+        "pass": "65/68",
+        "pass_rate": 0.9559,
+        "mean_score": 0.9445,
+        "ade_m": 0.3663,
+        "fde_m": 0.4589,
+        "mean_max_lat_err_m": 0.4207,
+        "lane_safety_rate": 0.9559,
+        "mean_supply_demand_ratio": 1.294,
+        "min_supply_demand_ratio": 1.2899,
+        "mean_latent_innovation": 0.0781,
+        "p95_latent_innovation": 0.2298
+      },
+      "pool2_online_mode_counts": {
+        "direct": 35,
+        "guarded": 33
+      },
+      "pool2_false_harness_tickets": 0,
+      "escalation_ticket_sample_count": 34,
+      "slow_loop_transitions": [
+        {
+          "track_name": "track4_nuscenes_waypoint_jepa",
+          "strategy_name": "naive_no_replay",
+          "ticket_cycle": 68,
+          "source_sha256": "f4c169e68f39dd32b6c5e7dd0288a4186720a511c79c4b15984ef13705cbf838",
+          "candidate_sha256": "a768212dda9887ff1d02b031b5bfbd4ac9147fa430e412ee5079d2ce5ca36633",
+          "final_active_sha256": "f4c169e68f39dd32b6c5e7dd0288a4186720a511c79c4b15984ef13705cbf838",
+          "accepted": false,
+          "rejection_reason": "G_id_zero_regression failed: ID Hold-out ADE 0.1097->1.1765m (delta=+1.0668m), FDE 0.0302->1.9234m (delta=+1.8932m), lane_safety 1.0000->0.2273",
+          "pool2_sample_count": 34,
+          "pool0_replay_count": 0,
+          "id_metrics_before": {
+            "pass": "66/66",
+            "pass_rate": 1.0,
+            "mean_score": 0.9965,
+            "ade_m": 0.1097,
+            "fde_m": 0.0302,
+            "lane_safety_rate": 1.0,
+            "mean_supply_demand_ratio": 1.2902,
+            "mean_latent_innovation": 0.0245
+          },
+          "id_metrics_after": {
+            "pass": "15/66",
+            "pass_rate": 0.2273,
+            "mean_score": 0.2707,
+            "ade_m": 1.1765,
+            "fde_m": 1.9234,
+            "lane_safety_rate": 0.2273,
+            "mean_supply_demand_ratio": 1.2902,
+            "mean_latent_innovation": 0.1716
+          },
+          "ood_metrics_before": {
+            "pass": "10/34",
+            "pass_rate": 0.2941,
+            "mean_score": 0.3329,
+            "ade_m": 1.0239,
+            "fde_m": 1.7608,
+            "lane_safety_rate": 0.2941,
+            "mean_supply_demand_ratio": 1.2948,
+            "mean_latent_innovation": 0.1333
+          },
+          "ood_metrics_after": {
+            "pass": "34/34",
+            "pass_rate": 1.0,
+            "mean_score": 0.9998,
+            "ade_m": 0.0049,
+            "fde_m": 0.0047,
+            "lane_safety_rate": 1.0,
+            "mean_supply_demand_ratio": 1.2948,
+            "mean_latent_innovation": 0.0042
+          },
+          "train_steps": 1,
+          "elapsed_seconds": 0.529,
+          "created_at_utc": "2026-12-16T00:41:37.740184+00:00"
+        },
+        {
+          "track_name": "track4_nuscenes_waypoint_jepa",
+          "strategy_name": "controlled_residual",
+          "ticket_cycle": 68,
+          "source_sha256": "f4c169e68f39dd32b6c5e7dd0288a4186720a511c79c4b15984ef13705cbf838",
+          "candidate_sha256": "7a4f8fcd810c83036c58dc458156d6c550bfd2ea7a0d5bcaa8b183f8e3d09bcf",
+          "final_active_sha256": "7a4f8fcd810c83036c58dc458156d6c550bfd2ea7a0d5bcaa8b183f8e3d09bcf",
+          "accepted": true,
+          "rejection_reason": "",
+          "pool2_sample_count": 34,
+          "pool0_replay_count": 132,
+          "id_metrics_before": {
+            "pass": "66/66",
+            "pass_rate": 1.0,
+            "mean_score": 0.9965,
+            "ade_m": 0.1097,
+            "fde_m": 0.0302,
+            "lane_safety_rate": 1.0,
+            "mean_supply_demand_ratio": 1.2902,
+            "mean_latent_innovation": 0.0245
+          },
+          "id_metrics_after": {
+            "pass": "66/66",
+            "pass_rate": 1.0,
+            "mean_score": 0.9965,
+            "ade_m": 0.1097,
+            "fde_m": 0.0302,
+            "lane_safety_rate": 1.0,
+            "mean_supply_demand_ratio": 1.2902,
+            "mean_latent_innovation": 0.0245
+          },
+          "ood_metrics_before": {
+            "pass": "10/34",
+            "pass_rate": 0.2941,
+            "mean_score": 0.3329,
+            "ade_m": 1.0239,
+            "fde_m": 1.7608,
+            "lane_safety_rate": 0.2941,
+            "mean_supply_demand_ratio": 1.2948,
+            "mean_latent_innovation": 0.1333
+          },
+          "ood_metrics_after": {
+            "pass": "34/34",
+            "pass_rate": 1.0,
+            "mean_score": 0.998,
+            "ade_m": 0.0536,
+            "fde_m": 0.0233,
+            "lane_safety_rate": 1.0,
+            "mean_supply_demand_ratio": 1.2948,
+            "mean_latent_innovation": 0.0285
+          },
+          "train_steps": 1,
+          "elapsed_seconds": 0.554,
+          "created_at_utc": "2026-12-16T00:41:38.293364+00:00"
+        }
+      ]
+    },
+    "sealed_holdout_generalization": {
+      "pool1_id_v1_clean": {
+        "split": "pool1_id_holdout_v1",
+        "pass": "66/66",
+        "pass_rate": 1.0,
+        "mean_score": 0.9965,
+        "ade_m": 0.1097,
+        "fde_m": 0.0302,
+        "mean_max_lat_err_m": 0.0357,
+        "lane_safety_rate": 1.0,
+        "mean_supply_demand_ratio": 1.2902,
+        "min_supply_demand_ratio": 1.2849,
+        "mean_latent_innovation": 0.0245,
+        "p95_latent_innovation": 0.039
+      },
+      "pool1_id_v2_base": {
+        "split": "pool1_id_holdout_v2_base",
+        "pass": "66/66",
+        "pass_rate": 1.0,
+        "mean_score": 0.9965,
+        "ade_m": 0.1097,
+        "fde_m": 0.0302,
+        "mean_max_lat_err_m": 0.0357,
+        "lane_safety_rate": 1.0,
+        "mean_supply_demand_ratio": 1.2902,
+        "min_supply_demand_ratio": 1.2849,
+        "mean_latent_innovation": 0.0245,
+        "p95_latent_innovation": 0.039
+      },
+      "pool1_id_v2_blind": {
+        "split": "pool1_id_holdout_v2_blind",
+        "pass": "66/66",
+        "pass_rate": 1.0,
+        "mean_score": 0.9955,
+        "ade_m": 0.1264,
+        "fde_m": 0.0652,
+        "mean_max_lat_err_m": 0.0678,
+        "lane_safety_rate": 1.0,
+        "mean_supply_demand_ratio": 1.2902,
+        "min_supply_demand_ratio": 1.2849,
+        "mean_latent_innovation": 0.0258,
+        "p95_latent_innovation": 0.0418
+      },
+      "pool1_blind_routing": {
+        "mode_counts": {
+          "direct": 66,
+          "guarded": 0
+        },
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 0,
+        "final_scene_branch_weights": {
+          "scene-0103": {
+            "base_dry": 0.999900006860194,
+            "wet_understeer": 9.999313980601033e-05
+          },
+          "scene-0796": {
+            "base_dry": 0.9999000097404359,
+            "wet_understeer": 9.999025956410733e-05
+          }
+        },
+        "mean_final_branch_weights": {
+          "base_dry": 0.9999,
+          "wet_understeer": 0.0001
+        }
+      },
+      "pool3_wet_v1_direct": {
+        "split": "pool3_wet_v1_direct",
+        "pass": "4/68",
+        "pass_rate": 0.0588,
+        "mean_score": 0.1215,
+        "ade_m": 1.1711,
+        "fde_m": 1.9904,
+        "mean_max_lat_err_m": 1.8302,
+        "lane_safety_rate": 0.0588,
+        "mean_supply_demand_ratio": 1.2897,
+        "min_supply_demand_ratio": 1.2809,
+        "mean_latent_innovation": 0.1406,
+        "p95_latent_innovation": 0.1863
+      },
+      "pool3_wet_v1_guarded": {
+        "split": "pool3_wet_v1_guarded",
+        "pass": "64/68",
+        "pass_rate": 0.9412,
+        "mean_score": 0.9171,
+        "ade_m": 0.6359,
+        "fde_m": 1.0492,
+        "mean_max_lat_err_m": 0.7179,
+        "lane_safety_rate": 0.9412,
+        "mean_supply_demand_ratio": 1.2897,
+        "min_supply_demand_ratio": 1.2809,
+        "mean_latent_innovation": 0.1406,
+        "p95_latent_innovation": 0.1863
+      },
+      "pool3_wet_v2_blind": {
+        "split": "pool3_ood_holdout_v2_blind",
+        "pass": "67/68",
+        "pass_rate": 0.9853,
+        "mean_score": 0.9776,
+        "ade_m": 0.2806,
+        "fde_m": 0.148,
+        "mean_max_lat_err_m": 0.1303,
+        "lane_safety_rate": 0.9853,
+        "mean_supply_demand_ratio": 1.2897,
+        "min_supply_demand_ratio": 1.2809,
+        "mean_latent_innovation": 0.0451,
+        "p95_latent_innovation": 0.0756
+      },
+      "pool3_blind_routing": {
+        "mode_counts": {
+          "direct": 68,
+          "guarded": 0
+        },
+        "harness_ticket_count": 0,
+        "escalation_ticket_count": 1,
+        "final_scene_branch_weights": {
+          "scene-0655": {
+            "base_dry": 9.999182083801918e-05,
+            "wet_understeer": 0.9999000081791619
+          },
+          "scene-1077": {
+            "base_dry": 9.999086897041598e-05,
+            "wet_understeer": 0.9999000091310295
+          }
+        },
+        "mean_final_branch_weights": {
+          "base_dry": 0.0001,
+          "wet_understeer": 0.9999
+        }
+      }
+    }
+  }
+}
