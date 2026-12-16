@@ -1,0 +1,34 @@
+name: Kernel Freeze Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  guard-phys-harness-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify phys_harness/ kernel freeze invariant
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HAS_RFC_APPROVAL: ${{ contains(github.event.pull_request.labels.*.name, 'kernel-rfc-approved') }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=0 origin "${BASE_REF}"
+          CHANGED_KERNEL_FILES="$(git diff --name-only "origin/${BASE_REF}...HEAD" -- phys_harness/)"
+          if [ -n "${CHANGED_KERNEL_FILES}" ]; then
+            echo "Detected modifications under frozen phys_harness/ kernel:"
+            echo "${CHANGED_KERNEL_FILES}"
+            if [ "${HAS_RFC_APPROVAL}" != "true" ]; then
+              echo "::error::Modifications to phys_harness/ are blocked by v0.3.0 kernel freeze. Attach the 'kernel-rfc-approved' label after RFC review to proceed."
+              exit 1
+            fi
+            echo "PR carries 'kernel-rfc-approved' label; kernel modification explicitly authorized."
+          else
+            echo "No modifications detected under phys_harness/."
+          fi

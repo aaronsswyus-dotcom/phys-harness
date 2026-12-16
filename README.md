@@ -163,6 +163,7 @@ Controlled cross-model comparison under identical datasets, seeds (`seed = 42`),
 | **Lane A** ([Track 2B](tracks/track2b_intact_closed_loop/README.md)) | Pure-CPU 4-slot INTACT+SADL closed-loop (`T = 18` steps, `4.03 s`) | `0.173 ms` · `9/9` PASS | `Obs-Visual` / `Obs-Actuator` goal `0% → 100%` (`k / q`: `0.00–0.07 → 1.55`, `0` escalations) | `Dyn-OOD` `Direct → Guarded` col **`100% → 0%`**; Gen-1 rolled back, Gen-2 promoted (`sha256_v2`) | **4/4 blind suites**: **`100%` goal, `0%` col**, conv in **`<= 1` step** |
 | **Lane B** ([Track 3](tracks/track3_sim2real_intact/README.md)) | Sim-to-Real Drop-in (`DavidSunok/SADL` & 18M `SUN-JEPA`, `5.30 s`) | `0.564 ms` · `5/5` PASS | 3 hardware interface taxes mean drop recovery **`97.6%`** (`0` false escalations) | `physical_friction_mass_shift`: $k / q = 1.39$, max innov **`5.79x`**, `9/10` Guarded, **`8` tickets** | `G_weight_frozen` & `G_id_zero_regression` PASS; strict fail-fast for `hf-intact` |
 | **Lane C** ([Track 4](tracks/track4_nuscenes_waypoint_jepa/README.md)) | **Real `nuScenes v1.0-mini`** (`10` scenes, `404` `.pcd.bin`, `7.18 s`) | `1.417 ms` · `5/5` PASS | `FRD` Flip `ADE 0.810 → 0.149 m`, `Yaw` Drift `ADE 1.195 → 0.153 m`, safety **`100%`** | Wet road: `Direct 5.9% → Guarded 94.1%` safety; `naive_no_replay` rolled back, `controlled_residual` promoted | Sealed `Pool 3` Wet: **`98.5%` safety** (`ADE 0.281 m`, `FDE 0.148 m`); `Pool 1` Dry blind: `+1.67 cm` cold-start tax |
+| **Track 5** ([Self-Driving Wet-Labs](tracks/track5_wetlab_self_driving/README.md)) | **AI Drug Discovery & 96-Well Wet-Lab** (MoleculeNet CSV / offline fixture, `rdkit` optional, `5.16 s`) | `1.715 ms` · `5/5` PASS | Suite A (`rot180`/`transpose`/`pipette+evap`/`CRO`): $Z'$ `-10..0.93 → 0.94`, `0` false escalations (`sha256_v1` frozen) | Suite B/C: safety interlocks `0% → 100%` (8-well micro-pilot); `naive_no_replay` rolled back, `controlled_residual` promoted (`sha256_v2`) | Sealed `Pool 3` Dual-Factor (Novel Scaffold + 180° Flip): MAE **`1.455 → 0.178`** (`-87.8%`, `20/20` pass); `Pool 1` `G3` exact `0.0000` reg |
 
 ![v0.3.0 SUN-JEPA Kernel and 3-Lane Blind Dual-RSI Overview](reports/figures/v030_sun_jepa_dual_rsi.svg)
 
@@ -224,6 +225,9 @@ $env:PYTHONUTF8 = "1"
 # v0.4.0 Live Dual-RSI: Zero-API 4-round adversarial sandbox & live deepseek-reasoner evolution
 .\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode dry-run-live-rsi
 .\.venv\Scripts\python.exe -m tracks.track2b_intact_closed_loop.run_benchmark --mode live-dual-rsi --model deepseek-reasoner --max-rounds 2
+
+# Track 5: AI Drug Discovery & Self-Driving Wet-Labs (Pure CPU, Zero API, Optional RDKit)
+.\.venv\Scripts\python.exe -m tracks.track5_wetlab_self_driving.run_benchmark --use-fixture --mode dry-run
 
 # Regenerate all 6 core + v0.3.0 + v0.4.0 SVG figures from archived JSON results (zero API)
 .\.venv\Scripts\python.exe scripts/generate_figures.py

@@ -1,0 +1,88 @@
+name: Clean-Room CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+jobs:
+  clean-room-check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install clean-room dependencies (no rdkit / torch / scipy / cv2)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: AST dependency purity check on phys_harness/
+        run: |
+          python - <<'PY'
+          import ast
+          import pathlib
+          import sys
+
+          allowed_top = set(sys.stdlib_module_names) | {"numpy", "phys_harness", "__future__"}
+          # phys_harness/evolver.py lazily imports openai inside OpenAICompatEvolver._get_client()
+          # matching pyproject.toml [project].dependencies (frozen kernel).
+          grandfathered_lazy = {("evolver.py", "openai")}
+
+          violations: list[str] = []
+          kernel_files = sorted(pathlib.Path("phys_harness").rglob("*.py"))
+          assert kernel_files, "No Python files found under phys_harness/"
+
+          for path in kernel_files:
+              tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+              top_nodes = set(tree.body)
+              for node in ast.walk(tree):
+                  is_top = node in top_nodes
+                  if isinstance(node, ast.Import):
+                      for alias in node.names:
+                          root = alias.name.split(".")[0]
+                          if root not in allowed_top and (
+                              is_top or (path.name, root) not in grandfathered_lazy
+                          ):
+                              violations.append(f"{path}:{node.lineno}: import {alias.name}")
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      root = node.module.split(".")[0]
+                      if root not in allowed_top and (
+                          is_top or (path.name, root) not in grandfathered_lazy
+                      ):
+                          violations.append(f"{path}:{node.lineno}: from {node.module} import ...")
+
+          if violations:
+              print("Kernel AST purity violations detected:")
+              for item in violations:
+                  print(f"  - {item}")
+              sys.exit(1)
+
+          print(f"Kernel AST purity OK ({len(kernel_files)} files checked, 0 violations).")
+          PY
+
+      - name: Lint with Ruff
+        run: ruff check phys_harness tracks tests scripts
+
+      - name: Run clean-room pytest suite (kernel + Tracks 2b / 4 / 5)
+        run: |
+          pytest -v \
+            --ignore=tests/test_track1_nuscenes_calib.py \
+            --ignore=tests/test_track2_world_model_ood.py \
+            --ignore=tests/test_slow_loop.py \
+            --ignore=tests/test_track3_sim2real_intact.py
+
+      - name: Verify Track 5 pure-CPU fixture dry-run without optional extras
+        run: |
+          python -m tracks.track5_wetlab_self_driving.run_benchmark \
+            --use-fixture --mode dry-run --workspace .run_workspace_track5_ci --seed 42
